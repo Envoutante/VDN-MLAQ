@@ -1,0 +1,2121 @@
+==== Run 0 starts ====
+============ Case 17 starts ============
+---------- Task Information ----------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel7
+yellow_trapezoid is on panel4
+
+
+Target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+
+Initial Information:
+nothing
+
+-------------------------------------
+-------------- Start 1th round imagination --------------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel7
+yellow_trapezoid is on panel4
+
+---------- Time step 0 ----------
+v4 joint_no_anchor: participants=['Alice', 'Bob', 'Chad']; fixed actions={}
+----- Use LLM -----
+Time elapsed: 7.05
+Time elapsed: 8.12
+Time elapsed: 4.06
+----- Check the action -----
+Time elapsed: 8.70
+Time elapsed: 2.78
+----- Imagine the transition -----
+Time elapsed: 9.00
+----- Check the prediction -----
+Time elapsed: 7.04
+Time elapsed: 2.66
+Imagination step 0:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel7
+yellow_trapezoid is on panel4
+
+---------- Time step 1 ----------
+v4 joint_no_anchor: participants=['Alice', 'Bob', 'Chad']; fixed actions={}
+----- Use LLM -----
+Time elapsed: 7.17
+Time elapsed: 7.72
+Time elapsed: 3.33
+----- Check the action -----
+Time elapsed: 9.82
+Time elapsed: 5.51
+----- Imagine the transition -----
+Time elapsed: 5.62
+----- Check the prediction -----
+Time elapsed: 7.39
+Time elapsed: 2.88
+Imagination step 1:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel7
+yellow_trapezoid is on panel5
+
+---------- Time step 2 ----------
+v4 joint_no_anchor: participants=['Alice', 'Bob', 'Chad']; fixed actions={}
+----- Use LLM -----
+Time elapsed: 4.06
+Time elapsed: 5.10
+Time elapsed: 3.78
+----- Check the action -----
+Time elapsed: 9.68
+Time elapsed: 2.23
+----- Imagine the transition -----
+Time elapsed: 8.25
+----- Check the prediction -----
+Time elapsed: 8.19
+Time elapsed: 2.47
+Imagination step 2:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel7
+yellow_trapezoid is on panel6
+
+---------- Time step 3 ----------
+v4 joint_no_anchor: participants=['Alice', 'Bob', 'Chad']; fixed actions={}
+----- Use LLM -----
+Time elapsed: 4.70
+Time elapsed: 5.00
+Time elapsed: 5.60
+----- Check the action -----
+Time elapsed: 7.83
+Time elapsed: 3.12
+----- Imagine the transition -----
+Time elapsed: 7.12
+----- Check the prediction -----
+Time elapsed: 8.25
+Time elapsed: 4.50
+Imagination step 3:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK pink_polygon PLACE panel5
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel5
+yellow_trapezoid is on panel6
+
+---------- Time step 4 ----------
+v4 joint_no_anchor: participants=['Alice', 'Bob', 'Chad']; fixed actions={}
+----- Use LLM -----
+Time elapsed: 8.28
+Time elapsed: 5.09
+Time elapsed: 4.26
+----- Check the action -----
+Time elapsed: 8.62
+Time elapsed: 5.18
+----- Imagine the transition -----
+Time elapsed: 9.00
+----- Check the prediction -----
+Time elapsed: 8.58
+Time elapsed: 6.22
+Imagination step 4:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Imagination reaches the target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+-------------- End 1th round imagination --------------
+
+v4 exploration result: {"context": ["[State]\n[Cube States]\nblue_square is on panel2\npink_polygon is on panel4\nyellow_trapezoid is on panel6\n", "[State]\n[Cube States]\nblue_square is on panel5\npink_polygon is on panel7\nyellow_trapezoid is on panel4\n", null], "agent": null, "mode": "joint_no_anchor", "scores": {}, "status": "success", "candidate": "EXECUTE\nNAME Alice ACTION WAIT\nNAME Bob ACTION PICK blue_square PLACE panel3\nNAME Chad ACTION WAIT\n", "proposal_tokens": {"input_token": 5950, "output_token": 1447}}
+v4 exploration result: {"context": ["[State]\n[Cube States]\nblue_square is on panel2\npink_polygon is on panel4\nyellow_trapezoid is on panel6\n", "[State]\n[Cube States]\nblue_square is on panel3\npink_polygon is on panel7\nyellow_trapezoid is on panel4\n", null], "agent": null, "mode": "joint_no_anchor", "scores": {}, "status": "success", "candidate": "EXECUTE\nNAME Alice ACTION PICK blue_square PLACE panel2\nNAME Bob ACTION PICK yellow_trapezoid PLACE panel5\nNAME Chad ACTION WAIT\n", "proposal_tokens": {"input_token": 6078, "output_token": 1708}}
+v4 exploration result: {"context": ["[State]\n[Cube States]\nblue_square is on panel2\npink_polygon is on panel4\nyellow_trapezoid is on panel6\n", "[State]\n[Cube States]\nblue_square is on panel2\npink_polygon is on panel7\nyellow_trapezoid is on panel5\n", null], "agent": null, "mode": "joint_no_anchor", "scores": {}, "status": "success", "candidate": "EXECUTE\nNAME Alice ACTION WAIT\nNAME Bob ACTION WAIT\nNAME Chad ACTION PICK yellow_trapezoid PLACE panel6\n", "proposal_tokens": {"input_token": 6160, "output_token": 1370}}
+v4 exploration result: {"context": ["[State]\n[Cube States]\nblue_square is on panel2\npink_polygon is on panel4\nyellow_trapezoid is on panel6\n", "[State]\n[Cube States]\nblue_square is on panel2\npink_polygon is on panel7\nyellow_trapezoid is on panel6\n", null], "agent": null, "mode": "joint_no_anchor", "scores": {}, "status": "success", "candidate": "EXECUTE\nNAME Alice ACTION WAIT\nNAME Bob ACTION WAIT\nNAME Chad ACTION PICK pink_polygon PLACE panel5\n", "proposal_tokens": {"input_token": 6040, "output_token": 1270}}
+v4 exploration result: {"context": ["[State]\n[Cube States]\nblue_square is on panel2\npink_polygon is on panel4\nyellow_trapezoid is on panel6\n", "[State]\n[Cube States]\nblue_square is on panel2\npink_polygon is on panel5\nyellow_trapezoid is on panel6\n", null], "agent": null, "mode": "joint_no_anchor", "scores": {}, "status": "success", "candidate": "EXECUTE\nNAME Alice ACTION WAIT\nNAME Bob ACTION PICK pink_polygon PLACE panel4\nNAME Chad ACTION WAIT\n", "proposal_tokens": {"input_token": 6119, "output_token": 1304}}
+-------------- Start testing case 0 --------------
+Initial state: [State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel7
+yellow_trapezoid is on panel4
+
+Target state: [State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+------ Step 0 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel7
+yellow_trapezoid is on panel4
+
+------ Step 1 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel7
+yellow_trapezoid is on panel5
+
+------ Step 2 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel7
+yellow_trapezoid is on panel6
+
+------ Step 3 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK pink_polygon PLACE panel5
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel5
+yellow_trapezoid is on panel6
+
+------ Step 4 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Run finished after 5 timesteps
+
+-------------- Start 2th round imagination --------------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel7
+yellow_trapezoid is on panel4
+
+---------- Time step 0 ----------
+----- Use memory -----
+Imagination step 0:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel7
+yellow_trapezoid is on panel4
+
+---------- Time step 1 ----------
+----- Use memory -----
+Imagination step 1:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel7
+yellow_trapezoid is on panel5
+
+---------- Time step 2 ----------
+----- Use memory -----
+Imagination step 2:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel7
+yellow_trapezoid is on panel6
+
+---------- Time step 3 ----------
+----- Use memory -----
+Imagination step 3:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK pink_polygon PLACE panel5
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel5
+yellow_trapezoid is on panel6
+
+---------- Time step 4 ----------
+----- Use memory -----
+Imagination step 4:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Imagination reaches the target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+-------------- End 2th round imagination --------------
+
+-------------- Start 2th round imagination --------------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel7
+yellow_trapezoid is on panel4
+
+---------- Time step 0 ----------
+----- Use memory -----
+Imagination step 0:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel7
+yellow_trapezoid is on panel4
+
+---------- Time step 1 ----------
+----- Use memory -----
+Imagination step 1:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel7
+yellow_trapezoid is on panel5
+
+---------- Time step 2 ----------
+----- Use memory -----
+Imagination step 2:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel7
+yellow_trapezoid is on panel6
+
+---------- Time step 3 ----------
+----- Use memory -----
+Imagination step 3:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK pink_polygon PLACE panel5
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel5
+yellow_trapezoid is on panel6
+
+---------- Time step 4 ----------
+----- Use memory -----
+Imagination step 4:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Imagination reaches the target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+-------------- End 2th round imagination --------------
+
+-------------- Start 2th round imagination --------------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel7
+yellow_trapezoid is on panel4
+
+---------- Time step 0 ----------
+----- Use memory -----
+Imagination step 0:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel7
+yellow_trapezoid is on panel4
+
+---------- Time step 1 ----------
+----- Use memory -----
+Imagination step 1:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel7
+yellow_trapezoid is on panel5
+
+---------- Time step 2 ----------
+----- Use memory -----
+Imagination step 2:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel7
+yellow_trapezoid is on panel6
+
+---------- Time step 3 ----------
+----- Use memory -----
+Imagination step 3:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK pink_polygon PLACE panel5
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel5
+yellow_trapezoid is on panel6
+
+---------- Time step 4 ----------
+----- Use memory -----
+Imagination step 4:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Imagination reaches the target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+-------------- End 2th round imagination --------------
+
+-------------- Start 2th round imagination --------------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel7
+yellow_trapezoid is on panel4
+
+---------- Time step 0 ----------
+----- Use memory -----
+Imagination step 0:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel7
+yellow_trapezoid is on panel4
+
+---------- Time step 1 ----------
+----- Use memory -----
+Imagination step 1:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel7
+yellow_trapezoid is on panel5
+
+---------- Time step 2 ----------
+----- Use memory -----
+Imagination step 2:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel7
+yellow_trapezoid is on panel6
+
+---------- Time step 3 ----------
+----- Use memory -----
+Imagination step 3:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK pink_polygon PLACE panel5
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel5
+yellow_trapezoid is on panel6
+
+---------- Time step 4 ----------
+----- Use memory -----
+Imagination step 4:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Imagination reaches the target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+-------------- End 2th round imagination --------------
+
+-------------- Start 2th round imagination --------------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel7
+yellow_trapezoid is on panel4
+
+---------- Time step 0 ----------
+v4 single_cold_start: participants=['Alice']; fixed actions={'Bob': 'PICK blue_square PLACE panel3', 'Chad': 'WAIT'}
+----- Use LLM -----
+Time elapsed: 5.67
+Time elapsed: 3.73
+Time elapsed: 5.01
+Time elapsed: 3.77
+Time elapsed: 7.46
+Time elapsed: 3.73
+Time elapsed: 4.03
+Time elapsed: 4.13
+Time elapsed: 3.78
+Time elapsed: 5.39
+Time elapsed: 6.44
+Time elapsed: 3.42
+Time elapsed: 5.04
+Time elapsed: 3.11
+Time elapsed: 3.52
+Time elapsed: 4.78
+Time elapsed: 4.88
+Time elapsed: 4.05
+Time elapsed: 3.76
+Time elapsed: 6.40
+Time elapsed: 3.94
+Time elapsed: 5.25
+Time elapsed: 4.14
+Time elapsed: 3.40
+Time elapsed: 3.60
+Time elapsed: 4.75
+Time elapsed: 4.90
+Time elapsed: 4.22
+Time elapsed: 4.83
+Time elapsed: 5.05
+------- Reach the action failed or prediction failed terminal state -------
+------- Restart the imagination -------
+-------------- End 2th round imagination --------------
+
+v4 exploration result: {"context": ["[State]\n[Cube States]\nblue_square is on panel2\npink_polygon is on panel4\nyellow_trapezoid is on panel6\n", "[State]\n[Cube States]\nblue_square is on panel5\npink_polygon is on panel7\nyellow_trapezoid is on panel4\n", "EXECUTE\nNAME Alice ACTION WAIT\nNAME Bob ACTION PICK blue_square PLACE panel3\nNAME Chad ACTION WAIT\n"], "agent": "Alice", "mode": "single_cold_start", "scores": {}, "status": "action_failed", "candidate": null, "proposal_tokens": {"input_token": 44702, "output_token": 2451}, "anchor_steps": 5, "candidate_steps": null, "improvement": false, "advantage": null}
+-------------- Start 3th round imagination --------------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel7
+yellow_trapezoid is on panel4
+
+---------- Time step 0 ----------
+----- Use memory -----
+Imagination step 0:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel7
+yellow_trapezoid is on panel4
+
+---------- Time step 1 ----------
+v4 single_cold_start: participants=['Alice']; fixed actions={'Bob': 'PICK yellow_trapezoid PLACE panel5', 'Chad': 'WAIT'}
+----- Use LLM -----
+Time elapsed: 4.63
+----- Check the action -----
+Time elapsed: 12.48
+Time elapsed: 5.12
+----- Imagine the transition -----
+Time elapsed: 5.22
+----- Check the prediction -----
+Time elapsed: 12.03
+Time elapsed: 4.69
+Imagination step 1:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel1
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel1
+pink_polygon is on panel7
+yellow_trapezoid is on panel5
+
+---------- Time step 2 ----------
+v4 joint_no_anchor: participants=['Alice', 'Bob', 'Chad']; fixed actions={}
+----- Use LLM -----
+Time elapsed: 5.46
+Time elapsed: 5.75
+Time elapsed: 3.82
+----- Check the action -----
+Time elapsed: 14.99
+Time elapsed: 3.66
+----- Imagine the transition -----
+Time elapsed: 5.45
+----- Check the prediction -----
+Time elapsed: 9.36
+Time elapsed: 5.51
+Imagination step 2:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel7
+yellow_trapezoid is on panel6
+
+---------- Time step 3 ----------
+v4 single_cold_start: participants=['Alice']; fixed actions={'Bob': 'WAIT', 'Chad': 'PICK pink_polygon PLACE panel5'}
+----- Use LLM -----
+Time elapsed: 4.70
+----- Check the action -----
+Time elapsed: 11.86
+Time elapsed: 5.15
+----- Imagine the transition -----
+Time elapsed: 5.55
+----- Check the prediction -----
+Time elapsed: 8.36
+Time elapsed: 2.60
+Imagination step 3:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel1
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK pink_polygon PLACE panel5
+
+[State]
+[Cube States]
+blue_square is on panel1
+pink_polygon is on panel5
+yellow_trapezoid is on panel6
+
+---------- Time step 4 ----------
+v4 joint_no_anchor: participants=['Alice', 'Bob', 'Chad']; fixed actions={}
+----- Use LLM -----
+Time elapsed: 7.71
+Time elapsed: 6.52
+Time elapsed: 6.09
+----- Check the action -----
+Time elapsed: 13.36
+Time elapsed: 6.21
+----- Imagine the transition -----
+Time elapsed: 6.01
+----- Check the prediction -----
+Time elapsed: 7.80
+Time elapsed: 3.10
+Imagination step 4:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Imagination reaches the target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+-------------- End 3th round imagination --------------
+
+v4 exploration result: {"context": ["[State]\n[Cube States]\nblue_square is on panel2\npink_polygon is on panel4\nyellow_trapezoid is on panel6\n", "[State]\n[Cube States]\nblue_square is on panel3\npink_polygon is on panel7\nyellow_trapezoid is on panel4\n", "EXECUTE\nNAME Alice ACTION PICK blue_square PLACE panel2\nNAME Bob ACTION PICK yellow_trapezoid PLACE panel5\nNAME Chad ACTION WAIT\n"], "agent": "Alice", "mode": "single_cold_start", "scores": {}, "status": "success", "candidate": "EXECUTE\nNAME Alice ACTION PICK blue_square PLACE panel1\nNAME Bob ACTION PICK yellow_trapezoid PLACE panel5\nNAME Chad ACTION WAIT\n", "proposal_tokens": {"input_token": 3781, "output_token": 1374}, "anchor_steps": 4, "candidate_steps": 4, "improvement": false, "advantage": 0.0}
+v4 exploration result: {"context": ["[State]\n[Cube States]\nblue_square is on panel2\npink_polygon is on panel4\nyellow_trapezoid is on panel6\n", "[State]\n[Cube States]\nblue_square is on panel1\npink_polygon is on panel7\nyellow_trapezoid is on panel5\n", null], "agent": null, "mode": "joint_no_anchor", "scores": {}, "status": "success", "candidate": "EXECUTE\nNAME Alice ACTION PICK blue_square PLACE panel2\nNAME Bob ACTION WAIT\nNAME Chad ACTION PICK yellow_trapezoid PLACE panel6\n", "proposal_tokens": {"input_token": 6176, "output_token": 1617}}
+v4 exploration result: {"context": ["[State]\n[Cube States]\nblue_square is on panel2\npink_polygon is on panel4\nyellow_trapezoid is on panel6\n", "[State]\n[Cube States]\nblue_square is on panel2\npink_polygon is on panel7\nyellow_trapezoid is on panel6\n", "EXECUTE\nNAME Alice ACTION WAIT\nNAME Bob ACTION WAIT\nNAME Chad ACTION PICK pink_polygon PLACE panel5\n"], "agent": "Alice", "mode": "single_cold_start", "scores": {}, "status": "success", "candidate": "EXECUTE\nNAME Alice ACTION PICK blue_square PLACE panel1\nNAME Bob ACTION WAIT\nNAME Chad ACTION PICK pink_polygon PLACE panel5\n", "proposal_tokens": {"input_token": 3829, "output_token": 1368}, "anchor_steps": 2, "candidate_steps": 2, "improvement": false, "advantage": 0.0}
+v4 exploration result: {"context": ["[State]\n[Cube States]\nblue_square is on panel2\npink_polygon is on panel4\nyellow_trapezoid is on panel6\n", "[State]\n[Cube States]\nblue_square is on panel1\npink_polygon is on panel5\nyellow_trapezoid is on panel6\n", null], "agent": null, "mode": "joint_no_anchor", "scores": {}, "status": "success", "candidate": "EXECUTE\nNAME Alice ACTION PICK blue_square PLACE panel2\nNAME Bob ACTION PICK pink_polygon PLACE panel4\nNAME Chad ACTION WAIT\n", "proposal_tokens": {"input_token": 6336, "output_token": 1647}}
+-------------- Start 4th round imagination --------------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel7
+yellow_trapezoid is on panel4
+
+---------- Time step 0 ----------
+v4 single_cold_start: participants=['Bob']; fixed actions={'Alice': 'WAIT', 'Chad': 'WAIT'}
+----- Use LLM -----
+Time elapsed: 7.82
+----- Check the action -----
+Time elapsed: 8.84
+Time elapsed: 3.03
+----- Imagine the transition -----
+Time elapsed: 5.39
+----- Check the prediction -----
+Time elapsed: 7.58
+Time elapsed: 3.16
+Imagination step 0:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel7
+yellow_trapezoid is on panel3
+
+---------- Time step 1 ----------
+v4 joint_no_anchor: participants=['Alice', 'Bob', 'Chad']; fixed actions={}
+----- Use LLM -----
+Time elapsed: 9.78
+Time elapsed: 6.65
+Time elapsed: 7.08
+Time elapsed: 4.96
+----- Check the action -----
+Time elapsed: 21.49
+Time elapsed: 2.57
+----- Imagine the transition -----
+Time elapsed: 10.36
+----- Check the prediction -----
+Time elapsed: 8.93
+Time elapsed: 2.25
+Imagination step 1:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel1
+NAME Bob ACTION PICK blue_square PLACE panel4
+NAME Chad ACTION PICK pink_polygon PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel4
+pink_polygon is on panel6
+yellow_trapezoid is on panel1
+
+---------- Time step 2 ----------
+v4 joint_no_anchor: participants=['Alice', 'Bob', 'Chad']; fixed actions={}
+----- Use LLM -----
+Time elapsed: 11.99
+Time elapsed: 5.38
+Time elapsed: 6.33
+----- Check the action -----
+Time elapsed: 11.83
+Time elapsed: 2.35
+----- Imagine the transition -----
+Time elapsed: 6.69
+----- Check the prediction -----
+Time elapsed: 8.42
+Time elapsed: 2.29
+Imagination step 2:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION PICK pink_polygon PLACE panel5
+
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel5
+yellow_trapezoid is on panel1
+
+---------- Time step 3 ----------
+v4 joint_no_anchor: participants=['Alice', 'Bob', 'Chad']; fixed actions={}
+----- Use LLM -----
+Time elapsed: 5.33
+Time elapsed: 4.77
+Time elapsed: 6.00
+----- Check the action -----
+Time elapsed: 12.26
+Time elapsed: 3.13
+----- Imagine the transition -----
+Time elapsed: 9.30
+----- Check the prediction -----
+Time elapsed: 7.09
+Time elapsed: 4.14
+Imagination step 3:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+---------- Time step 4 ----------
+v4 joint_no_anchor: participants=['Alice', 'Bob', 'Chad']; fixed actions={}
+----- Use LLM -----
+Time elapsed: 7.93
+Time elapsed: 3.43
+Time elapsed: 4.90
+----- Check the action -----
+Time elapsed: 9.48
+Time elapsed: 2.42
+----- Imagine the transition -----
+Time elapsed: 6.37
+----- Check the prediction -----
+Time elapsed: 10.27
+Time elapsed: 3.70
+Imagination step 4:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel3
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+---------- Time step 5 ----------
+v4 joint_no_anchor: participants=['Alice', 'Bob', 'Chad']; fixed actions={}
+----- Use LLM -----
+Time elapsed: 5.18
+Time elapsed: 8.34
+Time elapsed: 4.91
+----- Check the action -----
+Time elapsed: 13.40
+Time elapsed: 5.07
+----- Imagine the transition -----
+Time elapsed: 5.84
+----- Check the prediction -----
+Time elapsed: 7.36
+Time elapsed: 4.07
+Imagination step 5:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel5
+
+---------- Time step 6 ----------
+v4 joint_no_anchor: participants=['Alice', 'Bob', 'Chad']; fixed actions={}
+----- Use LLM -----
+Time elapsed: 3.92
+Time elapsed: 5.32
+Time elapsed: 5.16
+----- Check the action -----
+Time elapsed: 9.02
+Time elapsed: 5.59
+----- Imagine the transition -----
+Time elapsed: 6.99
+----- Check the prediction -----
+Time elapsed: 9.27
+Time elapsed: 3.84
+Imagination step 6:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Imagination reaches the target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+-------------- End 4th round imagination --------------
+
+v4 exploration result: {"context": ["[State]\n[Cube States]\nblue_square is on panel2\npink_polygon is on panel4\nyellow_trapezoid is on panel6\n", "[State]\n[Cube States]\nblue_square is on panel5\npink_polygon is on panel7\nyellow_trapezoid is on panel4\n", "EXECUTE\nNAME Alice ACTION WAIT\nNAME Bob ACTION PICK blue_square PLACE panel3\nNAME Chad ACTION WAIT\n"], "agent": "Bob", "mode": "single_cold_start", "scores": {}, "status": "success", "candidate": "EXECUTE\nNAME Alice ACTION WAIT\nNAME Bob ACTION PICK yellow_trapezoid PLACE panel3\nNAME Chad ACTION WAIT\n", "proposal_tokens": {"input_token": 3726, "output_token": 1223}, "anchor_steps": 5, "candidate_steps": 7, "improvement": false, "advantage": -0.009776991268734325}
+v4 exploration result: {"context": ["[State]\n[Cube States]\nblue_square is on panel2\npink_polygon is on panel4\nyellow_trapezoid is on panel6\n", "[State]\n[Cube States]\nblue_square is on panel5\npink_polygon is on panel7\nyellow_trapezoid is on panel3\n", null], "agent": null, "mode": "joint_no_anchor", "scores": {}, "status": "success", "candidate": "EXECUTE\nNAME Alice ACTION PICK yellow_trapezoid PLACE panel1\nNAME Bob ACTION PICK blue_square PLACE panel4\nNAME Chad ACTION PICK pink_polygon PLACE panel6\n", "proposal_tokens": {"input_token": 7406, "output_token": 2210}}
+v4 exploration result: {"context": ["[State]\n[Cube States]\nblue_square is on panel2\npink_polygon is on panel4\nyellow_trapezoid is on panel6\n", "[State]\n[Cube States]\nblue_square is on panel4\npink_polygon is on panel6\nyellow_trapezoid is on panel1\n", null], "agent": null, "mode": "joint_no_anchor", "scores": {}, "status": "success", "candidate": "EXECUTE\nNAME Alice ACTION WAIT\nNAME Bob ACTION PICK blue_square PLACE panel3\nNAME Chad ACTION PICK pink_polygon PLACE panel5\n", "proposal_tokens": {"input_token": 6193, "output_token": 1808}}
+v4 exploration result: {"context": ["[State]\n[Cube States]\nblue_square is on panel2\npink_polygon is on panel4\nyellow_trapezoid is on panel6\n", "[State]\n[Cube States]\nblue_square is on panel3\npink_polygon is on panel5\nyellow_trapezoid is on panel1\n", null], "agent": null, "mode": "joint_no_anchor", "scores": {}, "status": "success", "candidate": "EXECUTE\nNAME Alice ACTION PICK blue_square PLACE panel2\nNAME Bob ACTION PICK pink_polygon PLACE panel4\nNAME Chad ACTION WAIT\n", "proposal_tokens": {"input_token": 6303, "output_token": 1559}}
+v4 exploration result: {"context": ["[State]\n[Cube States]\nblue_square is on panel2\npink_polygon is on panel4\nyellow_trapezoid is on panel6\n", "[State]\n[Cube States]\nblue_square is on panel2\npink_polygon is on panel4\nyellow_trapezoid is on panel1\n", null], "agent": null, "mode": "joint_no_anchor", "scores": {}, "status": "success", "candidate": "EXECUTE\nNAME Alice ACTION PICK yellow_trapezoid PLACE panel3\nNAME Bob ACTION WAIT\nNAME Chad ACTION WAIT\n", "proposal_tokens": {"input_token": 6370, "output_token": 1458}}
+v4 exploration result: {"context": ["[State]\n[Cube States]\nblue_square is on panel2\npink_polygon is on panel4\nyellow_trapezoid is on panel6\n", "[State]\n[Cube States]\nblue_square is on panel2\npink_polygon is on panel4\nyellow_trapezoid is on panel3\n", null], "agent": null, "mode": "joint_no_anchor", "scores": {}, "status": "success", "candidate": "EXECUTE\nNAME Alice ACTION WAIT\nNAME Bob ACTION PICK yellow_trapezoid PLACE panel5\nNAME Chad ACTION WAIT\n", "proposal_tokens": {"input_token": 6296, "output_token": 1429}}
+v4 exploration result: {"context": ["[State]\n[Cube States]\nblue_square is on panel2\npink_polygon is on panel4\nyellow_trapezoid is on panel6\n", "[State]\n[Cube States]\nblue_square is on panel2\npink_polygon is on panel4\nyellow_trapezoid is on panel5\n", null], "agent": null, "mode": "joint_no_anchor", "scores": {}, "status": "success", "candidate": "EXECUTE\nNAME Alice ACTION WAIT\nNAME Bob ACTION WAIT\nNAME Chad ACTION PICK yellow_trapezoid PLACE panel6\n", "proposal_tokens": {"input_token": 6542, "output_token": 1393}}
+-------------- Start 5th round imagination --------------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel7
+yellow_trapezoid is on panel4
+
+---------- Time step 0 ----------
+----- Use memory -----
+Imagination step 0:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel7
+yellow_trapezoid is on panel3
+
+---------- Time step 1 ----------
+----- Use memory -----
+Imagination step 1:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel1
+NAME Bob ACTION PICK blue_square PLACE panel4
+NAME Chad ACTION PICK pink_polygon PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel4
+pink_polygon is on panel6
+yellow_trapezoid is on panel1
+
+---------- Time step 2 ----------
+----- Use memory -----
+Imagination step 2:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION PICK pink_polygon PLACE panel5
+
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel5
+yellow_trapezoid is on panel1
+
+---------- Time step 3 ----------
+----- Use memory -----
+Imagination step 3:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+---------- Time step 4 ----------
+----- Use memory -----
+Imagination step 4:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel3
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+---------- Time step 5 ----------
+----- Use memory -----
+Imagination step 5:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel5
+
+---------- Time step 6 ----------
+v4 joint_periodic: participants=['Alice', 'Bob', 'Chad']; fixed actions={}
+----- Use LLM -----
+Time elapsed: 4.99
+Time elapsed: 7.25
+Time elapsed: 7.40
+----- Check the action -----
+Time elapsed: 17.26
+Time elapsed: 7.68
+----- Imagine the transition -----
+Time elapsed: 7.33
+----- Check the prediction -----
+Time elapsed: 9.70
+Time elapsed: 2.09
+Imagination step 6:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel1
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel1
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+---------- Time step 7 ----------
+v4 joint_no_anchor: participants=['Alice', 'Bob', 'Chad']; fixed actions={}
+----- Use LLM -----
+Time elapsed: 6.25
+Time elapsed: 7.62
+Time elapsed: 4.88
+----- Check the action -----
+Time elapsed: 11.66
+Time elapsed: 3.68
+----- Imagine the transition -----
+Time elapsed: 5.50
+----- Check the prediction -----
+Time elapsed: 8.16
+Time elapsed: 3.38
+Imagination step 7:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Imagination reaches the target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+-------------- End 5th round imagination --------------
+
+v4 exploration result: {"context": ["[State]\n[Cube States]\nblue_square is on panel2\npink_polygon is on panel4\nyellow_trapezoid is on panel6\n", "[State]\n[Cube States]\nblue_square is on panel2\npink_polygon is on panel4\nyellow_trapezoid is on panel5\n", "EXECUTE\nNAME Alice ACTION WAIT\nNAME Bob ACTION WAIT\nNAME Chad ACTION PICK yellow_trapezoid PLACE panel6\n"], "agent": null, "mode": "joint_periodic", "scores": {}, "status": "success", "candidate": "EXECUTE\nNAME Alice ACTION PICK blue_square PLACE panel1\nNAME Bob ACTION WAIT\nNAME Chad ACTION PICK yellow_trapezoid PLACE panel6\n", "proposal_tokens": {"input_token": 6990, "output_token": 1590}}
+v4 exploration result: {"context": ["[State]\n[Cube States]\nblue_square is on panel2\npink_polygon is on panel4\nyellow_trapezoid is on panel6\n", "[State]\n[Cube States]\nblue_square is on panel1\npink_polygon is on panel4\nyellow_trapezoid is on panel6\n", null], "agent": null, "mode": "joint_no_anchor", "scores": {}, "status": "success", "candidate": "EXECUTE\nNAME Alice ACTION PICK blue_square PLACE panel2\nNAME Bob ACTION WAIT\nNAME Chad ACTION WAIT\n", "proposal_tokens": {"input_token": 6389, "output_token": 1243}}
+-------------- Start 6th round imagination --------------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel7
+yellow_trapezoid is on panel4
+
+---------- Time step 0 ----------
+----- Use memory -----
+Imagination step 0:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel7
+yellow_trapezoid is on panel3
+
+---------- Time step 1 ----------
+----- Use memory -----
+Imagination step 1:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel1
+NAME Bob ACTION PICK blue_square PLACE panel4
+NAME Chad ACTION PICK pink_polygon PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel4
+pink_polygon is on panel6
+yellow_trapezoid is on panel1
+
+---------- Time step 2 ----------
+----- Use memory -----
+Imagination step 2:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION PICK pink_polygon PLACE panel5
+
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel5
+yellow_trapezoid is on panel1
+
+---------- Time step 3 ----------
+----- Use memory -----
+Imagination step 3:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+---------- Time step 4 ----------
+----- Use memory -----
+Imagination step 4:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel3
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+---------- Time step 5 ----------
+----- Use memory -----
+Imagination step 5:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel5
+
+---------- Time step 6 ----------
+----- Use memory -----
+Imagination step 6:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel1
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel1
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+---------- Time step 7 ----------
+v4 single_cold_start: participants=['Alice']; fixed actions={'Bob': 'WAIT', 'Chad': 'WAIT'}
+----- Use LLM -----
+Time elapsed: 4.32
+----- Check the action -----
+Time elapsed: 11.89
+Time elapsed: 5.05
+----- Imagine the transition -----
+Time elapsed: 5.60
+----- Check the prediction -----
+Time elapsed: 9.77
+Time elapsed: 3.38
+Imagination step 7:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel3
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+---------- Time step 8 ----------
+v4 joint_no_anchor: participants=['Alice', 'Bob', 'Chad']; fixed actions={}
+----- Use LLM -----
+Time elapsed: 4.09
+Time elapsed: 4.67
+Time elapsed: 2.39
+----- Check the action -----
+Time elapsed: 10.87
+Time elapsed: 3.10
+----- Imagine the transition -----
+Time elapsed: 5.63
+----- Check the prediction -----
+Time elapsed: 8.81
+Time elapsed: 3.07
+Imagination step 8:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Imagination reaches the target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+-------------- End 6th round imagination --------------
+
+v4 exploration result: {"context": ["[State]\n[Cube States]\nblue_square is on panel2\npink_polygon is on panel4\nyellow_trapezoid is on panel6\n", "[State]\n[Cube States]\nblue_square is on panel1\npink_polygon is on panel4\nyellow_trapezoid is on panel6\n", "EXECUTE\nNAME Alice ACTION PICK blue_square PLACE panel2\nNAME Bob ACTION WAIT\nNAME Chad ACTION WAIT\n"], "agent": "Alice", "mode": "single_cold_start", "scores": {}, "status": "success", "candidate": "EXECUTE\nNAME Alice ACTION PICK blue_square PLACE panel3\nNAME Bob ACTION WAIT\nNAME Chad ACTION WAIT\n", "proposal_tokens": {"input_token": 3940, "output_token": 1193}, "anchor_steps": 1, "candidate_steps": 2, "improvement": false, "advantage": -0.0050000000000000044}
+v4 exploration result: {"context": ["[State]\n[Cube States]\nblue_square is on panel2\npink_polygon is on panel4\nyellow_trapezoid is on panel6\n", "[State]\n[Cube States]\nblue_square is on panel3\npink_polygon is on panel4\nyellow_trapezoid is on panel6\n", null], "agent": null, "mode": "joint_no_anchor", "scores": {}, "status": "success", "candidate": "EXECUTE\nNAME Alice ACTION PICK blue_square PLACE panel2\nNAME Bob ACTION WAIT\nNAME Chad ACTION WAIT\n", "proposal_tokens": {"input_token": 6642, "output_token": 1296}}
+-------------- Start 7th round imagination --------------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel7
+yellow_trapezoid is on panel4
+
+---------- Time step 0 ----------
+----- Use memory -----
+Imagination step 0:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel7
+yellow_trapezoid is on panel3
+
+---------- Time step 1 ----------
+----- Use memory -----
+Imagination step 1:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel1
+NAME Bob ACTION PICK blue_square PLACE panel4
+NAME Chad ACTION PICK pink_polygon PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel4
+pink_polygon is on panel6
+yellow_trapezoid is on panel1
+
+---------- Time step 2 ----------
+----- Use memory -----
+Imagination step 2:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION PICK pink_polygon PLACE panel5
+
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel5
+yellow_trapezoid is on panel1
+
+---------- Time step 3 ----------
+----- Use memory -----
+Imagination step 3:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+---------- Time step 4 ----------
+----- Use memory -----
+Imagination step 4:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel3
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+---------- Time step 5 ----------
+----- Use memory -----
+Imagination step 5:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel5
+
+---------- Time step 6 ----------
+----- Use memory -----
+Imagination step 6:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel1
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel1
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+---------- Time step 7 ----------
+----- Use memory -----
+Imagination step 7:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel3
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+---------- Time step 8 ----------
+v4 single_cold_start: participants=['Alice']; fixed actions={'Bob': 'WAIT', 'Chad': 'WAIT'}
+----- Use LLM -----
+Time elapsed: 4.09
+----- Check the action -----
+Time elapsed: 6.80
+Time elapsed: 3.24
+----- Re-plan the action -----
+Time elapsed: 3.48
+----- Check the action -----
+Time elapsed: 8.24
+Time elapsed: 7.96
+----- Imagine the transition -----
+Time elapsed: 5.11
+----- Check the prediction -----
+Time elapsed: 8.29
+Time elapsed: 2.16
+Imagination step 8:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel1
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel1
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+---------- Time step 9 ----------
+----- Use memory -----
+Imagination step 9:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel3
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+---------- Time step 10 ----------
+----- Use memory -----
+Imagination step 10:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel1
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel1
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+---------- Time step 11 ----------
+----- Use memory -----
+Imagination step 11:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel3
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+---------- Time step 12 ----------
+----- Use memory -----
+Imagination step 12:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel1
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel1
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+---------- Time step 13 ----------
+----- Use memory -----
+Imagination step 13:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel3
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+---------- Time step 14 ----------
+v4 single_cold_start: participants=['Bob']; fixed actions={'Alice': 'PICK blue_square PLACE panel2', 'Chad': 'WAIT'}
+----- Use LLM -----
+Time elapsed: 5.66
+----- Check the action -----
+Time elapsed: 9.93
+Time elapsed: 4.16
+----- Imagine the transition -----
+Time elapsed: 5.65
+----- Check the prediction -----
+Time elapsed: 7.63
+Time elapsed: 5.50
+Imagination step 14:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION PICK pink_polygon PLACE panel5
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel5
+yellow_trapezoid is on panel6
+
+---------- Time step 15 ----------
+v4 single_cold_start: participants=['Alice']; fixed actions={'Bob': 'PICK pink_polygon PLACE panel4', 'Chad': 'WAIT'}
+----- Use LLM -----
+Time elapsed: 3.76
+----- Check the action -----
+Time elapsed: 10.19
+Time elapsed: 3.30
+----- Imagine the transition -----
+Time elapsed: 4.80
+----- Check the prediction -----
+Time elapsed: 8.64
+Time elapsed: 3.64
+Imagination step 15:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel1
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel1
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+---------- Time step 16 ----------
+----- Use memory -----
+Imagination step 16:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel3
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+---------- Time step 17 ----------
+----- Use memory -----
+Imagination step 17:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION PICK pink_polygon PLACE panel5
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel5
+yellow_trapezoid is on panel6
+
+---------- Time step 18 ----------
+v4 joint_periodic: participants=['Alice', 'Bob', 'Chad']; fixed actions={}
+----- Use LLM -----
+Time elapsed: 4.67
+Time elapsed: 4.16
+Time elapsed: 4.26
+----- Check the action -----
+Time elapsed: 10.10
+Time elapsed: 2.81
+----- Imagine the transition -----
+Time elapsed: 5.03
+----- Check the prediction -----
+Time elapsed: 7.10
+Time elapsed: 3.22
+Imagination step 18:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel3
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+---------- Time step 19 ----------
+v4 single_cold_start: participants=['Chad']; fixed actions={'Alice': 'PICK blue_square PLACE panel2', 'Bob': 'WAIT'}
+----- Use LLM -----
+Time elapsed: 4.62
+----- Check the action -----
+Time elapsed: 10.19
+Time elapsed: 3.78
+----- Imagine the transition -----
+Time elapsed: 4.91
+----- Check the prediction -----
+Time elapsed: 7.32
+Time elapsed: 3.33
+Imagination step 19:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel7
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel7
+
+---------- Time step 20 ----------
+v4 joint_no_anchor: participants=['Alice', 'Bob', 'Chad']; fixed actions={}
+----- Use LLM -----
+Time elapsed: 7.46
+Time elapsed: 4.22
+Time elapsed: 3.71
+----- Check the action -----
+Time elapsed: 7.53
+Time elapsed: 4.91
+----- Imagine the transition -----
+Time elapsed: 6.31
+----- Check the prediction -----
+Time elapsed: 9.08
+Time elapsed: 2.61
+Imagination step 20:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Imagination reaches the target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+-------------- End 7th round imagination --------------
+
+v4 exploration result: {"context": ["[State]\n[Cube States]\nblue_square is on panel2\npink_polygon is on panel4\nyellow_trapezoid is on panel6\n", "[State]\n[Cube States]\nblue_square is on panel3\npink_polygon is on panel4\nyellow_trapezoid is on panel6\n", "EXECUTE\nNAME Alice ACTION PICK blue_square PLACE panel2\nNAME Bob ACTION WAIT\nNAME Chad ACTION WAIT\n"], "agent": "Alice", "mode": "single_cold_start", "scores": {}, "status": "success", "candidate": "EXECUTE\nNAME Alice ACTION PICK blue_square PLACE panel1\nNAME Bob ACTION WAIT\nNAME Chad ACTION WAIT\n", "proposal_tokens": {"input_token": 6421, "output_token": 1527}, "anchor_steps": 1, "candidate_steps": 2, "improvement": false, "advantage": -0.0050000000000000044}
+v4 exploration result: {"context": ["[State]\n[Cube States]\nblue_square is on panel2\npink_polygon is on panel4\nyellow_trapezoid is on panel6\n", "[State]\n[Cube States]\nblue_square is on panel3\npink_polygon is on panel4\nyellow_trapezoid is on panel6\n", "EXECUTE\nNAME Alice ACTION PICK blue_square PLACE panel2\nNAME Bob ACTION WAIT\nNAME Chad ACTION WAIT\n"], "agent": "Bob", "mode": "single_cold_start", "scores": {}, "status": "success", "candidate": "EXECUTE\nNAME Alice ACTION PICK blue_square PLACE panel2\nNAME Bob ACTION PICK pink_polygon PLACE panel5\nNAME Chad ACTION WAIT\n", "proposal_tokens": {"input_token": 4192, "output_token": 1410}, "anchor_steps": 1, "candidate_steps": 2, "improvement": false, "advantage": -0.0050000000000000044}
+v4 exploration result: {"context": ["[State]\n[Cube States]\nblue_square is on panel2\npink_polygon is on panel4\nyellow_trapezoid is on panel6\n", "[State]\n[Cube States]\nblue_square is on panel2\npink_polygon is on panel5\nyellow_trapezoid is on panel6\n", "EXECUTE\nNAME Alice ACTION WAIT\nNAME Bob ACTION PICK pink_polygon PLACE panel4\nNAME Chad ACTION WAIT\n"], "agent": "Alice", "mode": "single_cold_start", "scores": {}, "status": "success", "candidate": "EXECUTE\nNAME Alice ACTION PICK blue_square PLACE panel1\nNAME Bob ACTION PICK pink_polygon PLACE panel4\nNAME Chad ACTION WAIT\n", "proposal_tokens": {"input_token": 4184, "output_token": 1350}, "anchor_steps": 1, "candidate_steps": 2, "improvement": false, "advantage": -0.0050000000000000044}
+v4 exploration result: {"context": ["[State]\n[Cube States]\nblue_square is on panel2\npink_polygon is on panel4\nyellow_trapezoid is on panel6\n", "[State]\n[Cube States]\nblue_square is on panel2\npink_polygon is on panel5\nyellow_trapezoid is on panel6\n", "EXECUTE\nNAME Alice ACTION WAIT\nNAME Bob ACTION PICK pink_polygon PLACE panel4\nNAME Chad ACTION WAIT\n"], "agent": null, "mode": "joint_periodic", "scores": {}, "status": "success", "candidate": "EXECUTE\nNAME Alice ACTION PICK blue_square PLACE panel3\nNAME Bob ACTION PICK pink_polygon PLACE panel4\nNAME Chad ACTION WAIT\n", "proposal_tokens": {"input_token": 7939, "output_token": 1513}}
+v4 exploration result: {"context": ["[State]\n[Cube States]\nblue_square is on panel2\npink_polygon is on panel4\nyellow_trapezoid is on panel6\n", "[State]\n[Cube States]\nblue_square is on panel3\npink_polygon is on panel4\nyellow_trapezoid is on panel6\n", "EXECUTE\nNAME Alice ACTION PICK blue_square PLACE panel2\nNAME Bob ACTION WAIT\nNAME Chad ACTION WAIT\n"], "agent": "Chad", "mode": "single_cold_start", "scores": {}, "status": "success", "candidate": "EXECUTE\nNAME Alice ACTION PICK blue_square PLACE panel2\nNAME Bob ACTION WAIT\nNAME Chad ACTION PICK yellow_trapezoid PLACE panel7\n", "proposal_tokens": {"input_token": 4398, "output_token": 1407}, "anchor_steps": 1, "candidate_steps": 2, "improvement": false, "advantage": -0.0050000000000000044}
+v4 exploration result: {"context": ["[State]\n[Cube States]\nblue_square is on panel2\npink_polygon is on panel4\nyellow_trapezoid is on panel6\n", "[State]\n[Cube States]\nblue_square is on panel2\npink_polygon is on panel4\nyellow_trapezoid is on panel7\n", null], "agent": null, "mode": "joint_no_anchor", "scores": {}, "status": "success", "candidate": "EXECUTE\nNAME Alice ACTION WAIT\nNAME Bob ACTION WAIT\nNAME Chad ACTION PICK yellow_trapezoid PLACE panel6\n", "proposal_tokens": {"input_token": 7747, "output_token": 1447}}
+-------------- Start testing case 1 --------------
+Initial state: [State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel7
+yellow_trapezoid is on panel4
+
+Target state: [State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+------ Step 0 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel7
+yellow_trapezoid is on panel4
+
+------ Step 1 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel7
+yellow_trapezoid is on panel5
+
+------ Step 2 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel7
+yellow_trapezoid is on panel6
+
+------ Step 3 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK pink_polygon PLACE panel5
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel5
+yellow_trapezoid is on panel6
+
+------ Step 4 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Run finished after 5 timesteps
+
+-------------- Start 8th round imagination --------------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel7
+yellow_trapezoid is on panel4
+
+---------- Time step 0 ----------
+----- Use memory -----
+Imagination step 0:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel7
+yellow_trapezoid is on panel3
+
+---------- Time step 1 ----------
+----- Use memory -----
+Imagination step 1:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel1
+NAME Bob ACTION PICK blue_square PLACE panel4
+NAME Chad ACTION PICK pink_polygon PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel4
+pink_polygon is on panel6
+yellow_trapezoid is on panel1
+
+---------- Time step 2 ----------
+----- Use memory -----
+Imagination step 2:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION PICK pink_polygon PLACE panel5
+
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel5
+yellow_trapezoid is on panel1
+
+---------- Time step 3 ----------
+----- Use memory -----
+Imagination step 3:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+---------- Time step 4 ----------
+----- Use memory -----
+Imagination step 4:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel3
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+---------- Time step 5 ----------
+----- Use memory -----
+Imagination step 5:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel5
+
+---------- Time step 6 ----------
+v4 single_cold_start: participants=['Alice']; fixed actions={'Bob': 'WAIT', 'Chad': 'PICK yellow_trapezoid PLACE panel6'}
+----- Use LLM -----
+Time elapsed: 5.25
+----- Check the action -----
+Time elapsed: 10.38
+Time elapsed: 3.36
+----- Imagine the transition -----
+Time elapsed: 6.86
+----- Check the prediction -----
+Time elapsed: 7.63
+Time elapsed: 3.73
+Imagination step 6:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel3
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+---------- Time step 7 ----------
+----- Use memory -----
+Imagination step 7:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel7
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel7
+
+---------- Time step 8 ----------
+v4 single_cold_start: participants=['Alice']; fixed actions={'Bob': 'WAIT', 'Chad': 'PICK yellow_trapezoid PLACE panel6'}
+----- Use LLM -----
+Time elapsed: 3.93
+----- Check the action -----
+Time elapsed: 15.36
+Time elapsed: 7.04
+----- Imagine the transition -----
+Time elapsed: 5.05
+----- Check the prediction -----
+Time elapsed: 8.78
+Time elapsed: 8.15
+Imagination step 8:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel3
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+---------- Time step 9 ----------
+----- Use memory -----
+Imagination step 9:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel7
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel7
+
+---------- Time step 10 ----------
+v4 single_cold_start: participants=['Bob']; fixed actions={'Alice': 'WAIT', 'Chad': 'PICK yellow_trapezoid PLACE panel6'}
+----- Use LLM -----
+Time elapsed: 4.43
+----- Check the action -----
+Time elapsed: 11.53
+Time elapsed: 2.51
+----- Imagine the transition -----
+Time elapsed: 6.30
+----- Check the prediction -----
+Time elapsed: 8.72
+Time elapsed: 2.41
+Imagination step 10:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK pink_polygon PLACE panel3
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel3
+yellow_trapezoid is on panel6
+
+---------- Time step 11 ----------
+v4 joint_no_anchor: participants=['Alice', 'Bob', 'Chad']; fixed actions={}
+----- Use LLM -----
+Time elapsed: 5.14
+Time elapsed: 7.93
+Time elapsed: 4.33
+----- Check the action -----
+Time elapsed: 8.65
+Time elapsed: 2.77
+----- Imagine the transition -----
+Time elapsed: 4.94
+----- Check the prediction -----
+Time elapsed: 7.50
+Time elapsed: 2.96
+Imagination step 11:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Imagination reaches the target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+-------------- End 8th round imagination --------------
+
+v4 exploration result: {"context": ["[State]\n[Cube States]\nblue_square is on panel2\npink_polygon is on panel4\nyellow_trapezoid is on panel6\n", "[State]\n[Cube States]\nblue_square is on panel2\npink_polygon is on panel4\nyellow_trapezoid is on panel5\n", "EXECUTE\nNAME Alice ACTION WAIT\nNAME Bob ACTION WAIT\nNAME Chad ACTION PICK yellow_trapezoid PLACE panel6\n"], "agent": "Alice", "mode": "single_cold_start", "scores": {}, "status": "success", "candidate": "EXECUTE\nNAME Alice ACTION PICK blue_square PLACE panel3\nNAME Bob ACTION WAIT\nNAME Chad ACTION PICK yellow_trapezoid PLACE panel6\n", "proposal_tokens": {"input_token": 3991, "output_token": 1389}, "anchor_steps": 1, "candidate_steps": 2, "improvement": false, "advantage": -0.0050000000000000044}
+v4 exploration result: {"context": ["[State]\n[Cube States]\nblue_square is on panel2\npink_polygon is on panel4\nyellow_trapezoid is on panel6\n", "[State]\n[Cube States]\nblue_square is on panel2\npink_polygon is on panel4\nyellow_trapezoid is on panel7\n", "EXECUTE\nNAME Alice ACTION WAIT\nNAME Bob ACTION WAIT\nNAME Chad ACTION PICK yellow_trapezoid PLACE panel6\n"], "agent": "Alice", "mode": "single_cold_start", "scores": {}, "status": "success", "candidate": "EXECUTE\nNAME Alice ACTION PICK blue_square PLACE panel3\nNAME Bob ACTION WAIT\nNAME Chad ACTION PICK yellow_trapezoid PLACE panel6\n", "proposal_tokens": {"input_token": 4010, "output_token": 1469}, "anchor_steps": 1, "candidate_steps": 2, "improvement": false, "advantage": -0.0050000000000000044}
+v4 exploration result: {"context": ["[State]\n[Cube States]\nblue_square is on panel2\npink_polygon is on panel4\nyellow_trapezoid is on panel6\n", "[State]\n[Cube States]\nblue_square is on panel2\npink_polygon is on panel4\nyellow_trapezoid is on panel7\n", "EXECUTE\nNAME Alice ACTION WAIT\nNAME Bob ACTION WAIT\nNAME Chad ACTION PICK yellow_trapezoid PLACE panel6\n"], "agent": "Bob", "mode": "single_cold_start", "scores": {}, "status": "success", "candidate": "EXECUTE\nNAME Alice ACTION WAIT\nNAME Bob ACTION PICK pink_polygon PLACE panel3\nNAME Chad ACTION PICK yellow_trapezoid PLACE panel6\n", "proposal_tokens": {"input_token": 4125, "output_token": 1398}, "anchor_steps": 1, "candidate_steps": 2, "improvement": false, "advantage": -0.0050000000000000044}
+v4 exploration result: {"context": ["[State]\n[Cube States]\nblue_square is on panel2\npink_polygon is on panel4\nyellow_trapezoid is on panel6\n", "[State]\n[Cube States]\nblue_square is on panel2\npink_polygon is on panel3\nyellow_trapezoid is on panel6\n", null], "agent": null, "mode": "joint_no_anchor", "scores": {}, "status": "success", "candidate": "EXECUTE\nNAME Alice ACTION WAIT\nNAME Bob ACTION PICK pink_polygon PLACE panel4\nNAME Chad ACTION WAIT\n", "proposal_tokens": {"input_token": 6859, "output_token": 1316}}
+-------------- Start testing case 2 --------------
+Initial state: [State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel7
+yellow_trapezoid is on panel4
+
+Target state: [State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+------ Step 0 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel7
+yellow_trapezoid is on panel4
+
+------ Step 1 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel7
+yellow_trapezoid is on panel5
+
+------ Step 2 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel7
+yellow_trapezoid is on panel6
+
+------ Step 3 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK pink_polygon PLACE panel5
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel5
+yellow_trapezoid is on panel6
+
+------ Step 4 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Run finished after 5 timesteps
+
+============ Case 17 ends ============
+
+

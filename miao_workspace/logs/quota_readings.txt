@@ -1,0 +1,17 @@
+2026-11-25 09:25:29 total_used 15316459 ($30.63) validation launch 09:24
+2026-11-25 11:57:32 total_used 30151667 ($60.30) validation +2.5h: v4/v2 d6 done, rerun done, 6 runs in progress
+2026-11-25 13:15:02 total_used 35154525 ($70.31) validation round so far +$39.68 since 09:25; remaining: v5 d4
+2026-11-25 13:59:16 total_used 36841960 ($73.68) round-2 validation launch 13:58 (v6, langmarl_v4 x d4-d6)
+2026-11-25 15:22:05 total_used 41926617 ($83.85) round-2 validation + full runs (v4, langmarl_v3) in progress
+2026-11-26 08:23:02 total_used 92268659 ($184.54) all runs finished (round-2 validation, full v4 & langmarl_v3)
+2026-11-26 16:52:11 total_used 102014434 ($204.03) v7 full (d3) + langmarl_v4 full (d5) in progress; v1 full stopped 13:42
+2026-11-26 18:25:27 total_used 105483897 ($210.97) v7 full (d4 8/30) + langmarl_v4 full (d5 26/30) in progress
+2026-11-27 06:48:12 total_used 118922935 ($237.85) v7 full + langmarl_v4 full both finished
+2026-11-27 15:37:25 total_used 136368776 ($272.74) 11/27 probes done; 6 validation runs + 4 fairness-control runs in progress
+2026-11-28 12:10:31 total_used 142471577 ($284.94) all 11/27 validation and fairness-control runs finished
+2026-11-29 06:17:42 total_used 157744479 ($315.49) v5 + v5_cert full runs finished (11/28 13:58 start)
+2026-11-30 10:44:55 total_used 168754973 ($337.51) v4_cert full + v5_cert rep2 full finished (11/29 12:14 start)
+2026-12-02 08:19:26 total_used 168754973 ($337.51) before launch of fair-baseline full run (mlaq_tipfix) + 47-case extensions (20261202_0819)
+2026-12-03 08:49:18 total_used 176774628 ($353.55) fair-baseline full run stopped 12-02 12:47 at d3 case 29 (77/162 done, process gone, likely session teardown); base/C2 r1/C2 r2 47-case extensions finished 12-02 11:29; endpoint returned empty streams on 12-02 (~25% in today's batches), probe 12-03: 1/12 empty
+2026-12-03 17:56:56 total_used 176869006 ($353.74) before 12/03 reruns (client empty-reply retry fix; FB full + FB ext d3-d5 + base/C2 r1/C2 r2 ext d4-d5 rerun)
+2026-12-04 13:35:25 total_used 191069130 ($382.14) 12/03 reruns all finished (FB full 20261203_1757 + FB ext d3-d5 + base/C2 r1/C2 r2 ext d4-d5 rerun1203); since launch $28.40

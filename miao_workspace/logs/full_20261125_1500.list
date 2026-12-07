@@ -1,0 +1,2 @@
+vdn_mlaq_v4 full d1-d6 vdn_mlaq_v4/20261125_1500_gpt61sol_full $D/logs/full_vdn_mlaq_v4_20261125_1500.log
+mlaq_langmarl_v3 full d1-d6 mlaq_langmarl_v3/20261125_1500_gpt61sol_full $D/logs/full_mlaq_langmarl_v3_20261125_1500.log

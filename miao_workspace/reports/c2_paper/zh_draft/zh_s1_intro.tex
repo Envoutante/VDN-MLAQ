@@ -1,0 +1,121 @@
+% 第 1 节 引言（大纲 ¶1.1--¶1.8 与贡献列表）
+\section{引言}\label{sec:intro}
+
+\PT{1.1}%
+大语言模型（LLM）智能体不经训练，就能通过对话协商联合动作，合作完成多机器人任务~\cite{mandi2024roco}。
+这种零样本能力来自 LLM 的常识先验和语言能力，但它有明显的上限。
+需要精确协调的动作，LLM 很少主动想到：例如一台机械臂取走某块面板上的方块的同一步，另一台把自己的方块放上这块面板（我们称之为\emph{同一步交接}）。
+失败之后，冻结的 LLM 也不会自己改进。
+在我们复现的基线上，\Nb{n_cases} 个 case 中有 \Nb{base_first}（\Nb{base_first_pct}）个第一次执行就达到最优步数；但在最优路线必须交接的 \Nb{n_hand} 个 case 中，基线最终只解出 \Nb{base_hand} 个。
+多智能体强化学习（MARL）研究的正是多个智能体怎样从经验中改进联合行为：价值函数与 Bellman 回传给出长期评价，信用分配回答“谁该改”，探索与利用的权衡回答“在哪里试”。
+因此，把 LLM 智能体放进 MARL 的框架，是让它们从经验中学会协作的一条自然路线。
+我们把这一方向称为 \emph{MARL 赋能 LLM}，它的目标是：不训练 LLM，也让 MARL 的这些原则在 LLM 智能体上成立。
+
+\PT{1.2}%
+现有工作大致沿两条路线，把 MARL 的机制交给 LLM 智能体。
+\emph{数值路线}把 LLM 当作提议者和世界模型，在它想象出的状态图上维护价值，按价值选择动作。
+MLAQ~\cite{mlaq} 在 LLM 想象出的记忆图上做 Q 学习，其上还可以叠加值分解等多智能体信用分配方法~\cite{sunehag2018vdn,rashid2018qmix}；单智能体方面的对应工作有在上下文中做策略迭代的 ICPI~\cite{brooks2023icpi}，以及用 Q 值引导逐步搜索的 QLASS~\cite{lin2025qlass} 与逐步 Q 值模型~\cite{zhai2024steplevelq}。
+\emph{语言路线}让一个集中的评审读完整条联合轨迹，用自然语言告诉每个智能体哪里该改：LangMARL~\cite{langmarl} 是多智能体的代表，Reflexion~\cite{shinn2023reflexion} 是单智能体的代表。
+两条路线有一个共同点：它们保留 MARL 机制原有的\emph{形式}，即数值形式的信用、按访问次数分配的探索、写进提示的反馈，只把执行者换成了 LLM。
+本文以 MLAQ 作为实现框架和基线，以值分解和 LangMARL 式评审分别作为两条路线的代表，在同一框架内比较（第~\ref{sec:exp} 节）。
+
+\PT{1.3}%
+我们的论点是：MARL 的机制是为另一种学习者设计的，原样移植到冻结的 LLM 智能体上会失效；需要保留的是原则，而不是形式。
+MARL 的机制有三条默认前提：
+样本便宜，可以大量试错；
+动作可以枚举，因而可以计数，也可以对每个动作估值；
+策略可以用梯度更新，信用信号最终变成参数的改变。
+LLM 智能体在这三条上恰好相反：每次提议都是一次昂贵的 LLM 调用；动作由语言开放生成，无法枚举；策略被冻结，接收不到梯度。
+于是 MARL 的两根支柱，信用分配与探索，在原来的形式下失去了作用对象。
+表~\ref{tab:mismatch} 对比了价值估计、信用分配、探索三种机制在传统条件与 LLM 条件下的形式，以及 \Csq 采用的形式；第~\ref{sec:mismatch} 节逐行解读。
+我们称这种现象为\emph{机制错配}\en{mechanism mismatch}。
+
+\begin{table}[t]
+\centering\small
+\caption{机制错配：MARL 的三种核心机制在传统条件与冻结 LLM 条件下的形式}
+\label{tab:mismatch}
+\begin{tabular}{L{1.6cm}L{4.1cm}L{4.4cm}L{4.6cm}}
+\toprule
+机制 & 传统 MARL 的形式 & 冻结 LLM 条件下的问题 & \Csq 的形式 \\
+\midrule
+价值估计 & 用时序差分从大量样本中学习价值函数 & 样本昂贵；但环境确定，LLM 能预测转移 & 在记忆图上做价值迭代，精确计算（沿用实现框架） \\
+信用分配 & 把联合回报分给个体（值分解、反事实基线），再变成梯度 & 策略冻结，梯度无处可去；数值只能在已提出的动作中排序（定理~\ref{thm:support}） & 评审写出反事实修正，编译、验证后进入记忆，由 Bellman 价值决定是否采用（组件 A） \\
+探索 & 按访问次数分配（UCB），访问够多后自然转向利用 & 动作开放生成，计数永不饱和；LLM 调用持续漏进已解决的状态（定理~\ref{thm:ucb}） & 按上下界之差分配；上下界相等的状态由证书关闭（组件 B） \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\PT{1.4}%
+第一根支柱是信用分配。它在冻结的 LLM 上表现为两种失败。
+其一，\emph{数值信用推不动冻结的提议者}：价值与值分解只能在 LLM 已经提出的动作之间排序，无法让 LLM 提出它没有想到的动作。
+定理~\ref{thm:support} 把这一点形式化：若在最优路线必须经过的状态上，LLM 提出最优动作的概率不超过 $\varepsilon$，那么在这些状态上展开 $K$ 次之后，记忆中出现最优路线的概率不超过 $K\varepsilon$，与使用什么价值函数无关。
+实验上，我们在实现框架上原样移植值分解，两个版本最终分别解出 \Nb{vdn4_final} 和 \Nb{v7_final} 个 case，都没有超过基线的 \Nb{base_final}，LLM 调用反而多 \Nb{v7_calls_more}--\Nb{vdn4_calls_more}。
+其二，\emph{语言信用说了，却没有做到}：评审其实知道该怎么改。在必须交接的状态上，按评审建议拼出的联合动作有 \Nb{must_L4_advice} 是交接；
+但建议只写进提示时，\Nb{f_v2_added} 条建议最后只有 \Nb{f_v2_executed_edges} 次变成被执行的转移。
+
+\PT{1.5}%
+第二根支柱是探索与利用的权衡。它在开放的动作空间里失去了停止条件。
+按访问次数分配探索的方法，例如 UCB~\cite{auer2002ucb,kocsis2006uct}，默认动作可以枚举完：一个节点被访问得足够多以后，探索奖励衰减，搜索自然转向利用。
+LLM 的动作空间是开放的，没有一个状态会被“探索完”。实现框架用一个计数固定的虚拟子节点代表“再请 LLM 提一个新动作”，这个子节点永远不会耗尽。
+定理~\ref{thm:ucb} 证明：只要访问次数趋于无穷，UCB 就会在已经解决的状态上无穷多次地调用 LLM。
+实验上，基线有 \Nb{leak_base} 的 LLM 展开落在已有最优路线的状态上；在没有达到最优的 case 中，有 \Nb{capfail_base} 是因为临时搜索树撞上节点上限而提前结束。
+
+\PT{1.6}%
+这两个困境并不独立，而是互相放大。
+修正越多，越需要预算去验证和执行它们；预算漏进已解决的状态，修正就来不及生效。
+反过来，只省下预算而没有好的修正，省下的预算也无处可用。
+由此可以预先推断：只解决其中一个困境，收益有限（命题~\ref{prop:mult}）。第~\ref{sec:exp-ablation} 节的 2$\times$2 消融检验了这一推断。
+
+\PT{1.7}%
+我们提出 \Csq（Critique + Certification）：保留 MARL 的三条原则——Bellman 一致性、信用分配、探索与利用的权衡——按 LLM 的条件重新设计它们的实现形式（图~\ref{fig:loops}）。
+\begin{itemize}[leftmargin=1.4em]
+\item \textbf{组件 A：经验证的反事实修正}\en{verified counterfactual corrections}。每次执行之后，评审读完整条联合轨迹，提出两种反事实修正：哪个智能体在哪一步应当换成什么动作；以及一条从第一处应修改的步骤直到目标的多步修正计划。
+修正不写进提示，而是被编译成联合转移，由检查器和预测器逐步验证后写入记忆；是否改变执行，完全由 Bellman 价值决定。
+信用分配的形式由“给数值”变为“给可以验证的反事实”。
+\item \textbf{组件 B：价值认证探索}\en{value-certified exploration}。记忆中的最短路线给出到目标步数的上界，已知的最优步数沿记忆边传播出下界；上下界相等的状态被证书关闭，不再调用 LLM。
+探索的依据由“访问了几次”变为“价值确定到什么程度”。
+\end{itemize}
+一句话概括：\emph{LLM 提出反事实修正，Bellman 价值决定取舍，证书决定在哪里停止探索。}两个组件都不训练 LLM，也不训练任何价值网络。
+
+\PT{1.8}%
+理论上，新的形式重新满足了 Bellman 原则：
+证书等于 Bellman 最优值，并且永久有效（定理~\ref{thm:cert}）；
+在已认证的状态上停止调用 LLM，不会损失任何最短路线（定理~\ref{thm:prune}）；
+修正不会让执行变差（定理~\ref{thm:mono}）；
+评审给出正确的多步计划时，一轮就能修到最优（定理~\ref{thm:oneround}）。
+实验上，\Csq 两次独立运行分别有 \Nb{v5c_final} 和 \Nb{v5c2_final} 个 case 达到最优步数，基线为 \Nb{base_final}；逐 case 配对分别为 \Nb{pair_v5c_base} 和 \Nb{pair_v5c2_base}（均为 \Nb{pp_v5c_base}），LLM 调用少 \Nb{v5c2_save_base}--\Nb{v5c_save_base}（表~\ref{tab:main}）。
+把基线提示中一条与环境不一致的规则改正之后，公平基线解出 \Nb{fb_final} 个；\Csq 对它仍为 \Nb{pw_v5c_fb}:\Nb{pl_v5c_fb} 和 \Nb{pw_v5c2_fb}:\Nb{pl_v5c2_fb}（第~\ref{sec:exp-fair} 节）。
+在开发中没有用过的 \Nb{lib_untested} 个 case 上，\Csq 解出 \Nb{n47_v5c_final} 和 \Nb{n47_v5c2_final} 个，公平基线 \Nb{n47_fb_final} 个（第~\ref{sec:exp-ext} 节）。
+2$\times$2 消融显示，在逐人修正之上单加一个组件只多 \Nb{gain_B}--\Nb{gain_A} 个 case，两个都加多 \Nb{gain_AB2}--\Nb{gain_AB1} 个（表~\ref{tab:2x2}）。
+我们还在数据上逐条检验了理论所依赖的每一条假设（第~\ref{sec:exp-assump} 节）。
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[xbar, bar shift=0pt, width=0.5\textwidth, height=7.8cm, xmin=105, xmax=168, bar width=9pt,
+  ytick={1,2,3,4,5,6,7,8,9}, y dir=reverse, enlarge y limits=0.07,
+  yticklabels={{基线 MLAQ（\Nb{base_callsfmt}）},{公平基线（\Nb{fb_callsfmt}）},{VDN 值分解（\Nb{vdn4_callsfmt}）},{值分解修复版（\Nb{v7_callsfmt}）},
+    {建议写进提示（\Nb{L3_callsfmt}）},{逐人修正（\Nb{L4_callsfmt}）},{+ 多步修正（\Nb{v5_callsfmt}）},
+    {\Csq 第一次（\Nb{v5c_callsfmt}）},{\Csq 第二次（\Nb{v5c2_callsfmt}）}},
+  yticklabel style={font=\small, align=right}, xlabel={最终达到最优步数的 case 数（共 \Nb{n_cases}）；括号内为 LLM 调用次数},
+  xlabel style={font=\small}, nodes near coords, nodes near coords style={font=\small}, xmajorgrids, axis x line*=bottom, axis y line*=left]
+\addplot[fill=gray!35, draw=gray!60] coordinates {(\Nx{base_finalraw},1) (\Nx{fb_finalraw},2)};
+\addplot[fill=gray!55, draw=gray!70] coordinates {(\Nx{vdn4_finalraw},3) (\Nx{v7_finalraw},4)};
+\addplot[fill=gray!35, draw=gray!60] coordinates {(\Nx{L3_finalraw},5)};
+\addplot[fill=blue!25, draw=blue!45] coordinates {(\Nx{L4_finalraw},6) (\Nx{v5_finalraw},7)};
+\addplot[fill=blue!65, draw=blue!80] coordinates {(\Nx{v5c_finalraw},8) (\Nx{v5c2_finalraw},9)};
+\end{axis}
+\end{tikzpicture}
+\caption{从原样移植到重新设计的阶梯。灰色：基线、公平基线（改正提示中一条与环境不一致的规则）、原样移植的值分解、只把建议写进提示（两条现有路线的代表）；浅蓝：\Csq 的逐级重新设计；深蓝：\Csq。
+原样移植没有带来提升；第一处显著提升来自把建议编译成经过验证的动作；两个组件合在一起时提升最大，调用也最少。}
+\label{fig:ladder}
+\end{figure}
+
+\paragraph{贡献。}本文的贡献有四点。
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+\item \textbf{诊断。}我们指出 LLM 与 MARL 结合时的机制错配，并给出形式化证明：提议者冻结时，价值造不出新的候选（定理~\ref{thm:support}、命题~\ref{prop:joint}）；计数式探索在已解决的状态上永不停止（定理~\ref{thm:ucb}）。
+\item \textbf{方法。}我们提出 \Csq，它由经验证的反事实修正（组件 A）和价值认证探索（组件 B）组成，两者都是对实现框架的最小改动。
+\item \textbf{保证。}证书正确且永久（定理~\ref{thm:cert}）；剪枝无损（定理~\ref{thm:prune}）；修正不倒退（定理~\ref{thm:mono}）；多步计划一轮修复（定理~\ref{thm:oneround}）；我们还刻画了修复深度与两个组件的互补性（命题~\ref{prop:depth}、\ref{prop:mult}），并给出不用标注的推广（命题~\ref{prop:pdb}）。
+\item \textbf{实验。}九个配置、十次完整实验（含改正提示规则后的公平基线，\Csq 独立运行两次），全部逐 case 配对比较；在开发中没有用过的 \Nb{lib_untested} 个 case 上补测基线、公平基线与 \Csq；2$\times$2 消融与公平性对照；以及对每条理论假设的逐条数据检验。
+\end{enumerate}
+\todo{引言中关于“研究方向”的论断，至少需要两个环境的结果才能站稳；目前只有 Sort。第二个环境的结果补齐后，在 ¶1.8 增加一句。}

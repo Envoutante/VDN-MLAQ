@@ -416,6 +416,10 @@ class LLMRunner:
                 self.prompter.lang_tree.tree_path,
                 path.join(self.prompter.case_dir, "lang_tree.pth")
             )
+            # 同时保存永久错误记忆的快照，供从某个 case/难度热启动时与 lang_tree 配套使用
+            if hasattr(self.prompter, 'memory'):
+                import torch
+                torch.save(self.prompter.memory, path.join(self.prompter.case_dir, "memory.pth"))
 
         # —— case 正常收尾：写 finished 标记 ——
         # case_result.json 在循环内每轮都会写，故用 finished 区分"跑完"与"中途中断"，

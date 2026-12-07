@@ -1,0 +1,349 @@
+Retrieving notices: ...working... done
+Channels:
+ - conda-forge
+ - defaults
+Platform: linux-64
+Collecting package metadata (repodata.json): ...working... done
+Solving environment: ...working... done
+
+## Package Plan ##
+
+  environment location: $D/envs/mlaq
+
+  added / updated specs:
+    - python=3.8
+
+
+The following packages will be downloaded:
+
+    package                    |            build
+    ---------------------------|-----------------
+    _openmp_mutex-4.5          |           20_gnu          28 KB  conda-forge
+    bzip2-1.0.8                |      hda65f42_10         252 KB  conda-forge
+    ca-certificates-2026.11.20 |       hbd8a1cb_0         121 KB  conda-forge
+    ld_impl_linux-64-2.46.1    |default_hbd61a6d_103         725 KB  conda-forge
+    libffi-3.7.0               |       h81df57d_1          66 KB  conda-forge
+    libgcc-16.2.0              |       ha9f2e26_7         1.0 MB  conda-forge
+    libgomp-16.2.0             |       he0feb66_7         626 KB  conda-forge
+    liblzma-5.8.3              |       hb03c661_1         110 KB  conda-forge
+    liblzma-devel-5.8.3        |       hb03c661_1         480 KB  conda-forge
+    libnsl-2.0.1               |       hb9d3cd8_1          33 KB  conda-forge
+    libsqlite-3.54.1           |     h0737f62_101         958 KB  conda-forge
+    libuuid-2.42.4             |       hcfc3c73_1          35 KB  conda-forge
+    libxcrypt-4.4.38           |       h280c20c_0         100 KB  conda-forge
+    libzlib-1.3.2              |       h25fd6f3_3          62 KB  conda-forge
+    ncurses-6.6                |       hdb14827_1         890 KB  conda-forge
+    openssl-3.6.5              |       h781a0a9_0         3.0 MB  conda-forge
+    pip-24.3.1                 |     pyh8b19718_0         1.2 MB  conda-forge
+    python-3.8.20              |h4a871b0_2_cpython        21.1 MB  conda-forge
+    readline-8.3               |       hd6e31c0_1         341 KB  conda-forge
+    setuptools-75.3.0          |     pyhd8ed1ab_0         761 KB  conda-forge
+    tk-8.6.13                  | noxft_h1df4ec4_4         3.4 MB  conda-forge
+    wheel-0.45.1               |     pyhd8ed1ab_0          62 KB  conda-forge
+    xz-5.8.3                   |       ha02ee65_1          23 KB  conda-forge
+    xz-gpl-tools-5.8.3         |       ha02ee65_1          39 KB  conda-forge
+    xz-tools-5.8.3             |       hb03c661_1          94 KB  conda-forge
+    zstd-1.5.7                 |       hb78ec9c_7         587 KB  conda-forge
+    ------------------------------------------------------------
+                                           Total:        36.0 MB
+
+The following NEW packages will be INSTALLED:
+
+  _openmp_mutex      conda-forge/linux-64::_openmp_mutex-4.5-20_gnu 
+  bzip2              conda-forge/linux-64::bzip2-1.0.8-hda65f42_10 
+  ca-certificates    conda-forge/noarch::ca-certificates-2026.11.20-hbd8a1cb_0 
+  ld_impl_linux-64   conda-forge/linux-64::ld_impl_linux-64-2.46.1-default_hbd61a6d_103 
+  libffi             conda-forge/linux-64::libffi-3.7.0-h81df57d_1 
+  libgcc             conda-forge/linux-64::libgcc-16.2.0-ha9f2e26_7 
+  libgomp            conda-forge/linux-64::libgomp-16.2.0-he0feb66_7 
+  liblzma            conda-forge/linux-64::liblzma-5.8.3-hb03c661_1 
+  liblzma-devel      conda-forge/linux-64::liblzma-devel-5.8.3-hb03c661_1 
+  libnsl             conda-forge/linux-64::libnsl-2.0.1-hb9d3cd8_1 
+  libsqlite          conda-forge/linux-64::libsqlite-3.54.1-h0737f62_101 
+  libuuid            conda-forge/linux-64::libuuid-2.42.4-hcfc3c73_1 
+  libxcrypt          conda-forge/linux-64::libxcrypt-4.4.38-h280c20c_0 
+  libzlib            conda-forge/linux-64::libzlib-1.3.2-h25fd6f3_3 
+  ncurses            conda-forge/linux-64::ncurses-6.6-hdb14827_1 
+  openssl            conda-forge/linux-64::openssl-3.6.5-h781a0a9_0 
+  pip                conda-forge/noarch::pip-24.3.1-pyh8b19718_0 
+  python             conda-forge/linux-64::python-3.8.20-h4a871b0_2_cpython 
+  readline           conda-forge/linux-64::readline-8.3-hd6e31c0_1 
+  setuptools         conda-forge/noarch::setuptools-75.3.0-pyhd8ed1ab_0 
+  tk                 conda-forge/linux-64::tk-8.6.13-noxft_h1df4ec4_4 
+  wheel              conda-forge/noarch::wheel-0.45.1-pyhd8ed1ab_0 
+  xz                 conda-forge/linux-64::xz-5.8.3-ha02ee65_1 
+  xz-gpl-tools       conda-forge/linux-64::xz-gpl-tools-5.8.3-ha02ee65_1 
+  xz-tools           conda-forge/linux-64::xz-tools-5.8.3-hb03c661_1 
+  zstd               conda-forge/linux-64::zstd-1.5.7-hb78ec9c_7 
+
+
+
+Downloading and Extracting Packages: ...working... done
+Preparing transaction: ...working... done
+Verifying transaction: ...working... done
+Executing transaction: ...working... WARNING conda.conda_pypi.main:notify_conda_pypi_tip(158): 
+  Did you know? You can install many PyPI packages with conda
+  using conda-pypi. Get started:
+    https://bit.ly/4xXYt0B
+
+done
+#
+# To activate this environment, use
+#
+#     $ conda activate $D/envs/mlaq
+#
+# To deactivate an active environment, use
+#
+#     $ conda deactivate
+
+Requirement already satisfied: pip<25 in $D/envs/mlaq/lib/python3.8/site-packages (24.3.1)
+Collecting mujoco==2.3.0
+  Downloading mujoco-2.3.0-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (36 kB)
+Collecting dm_control==1.0.8
+  Downloading dm_control-1.0.8-py3-none-any.whl.metadata (1.3 kB)
+Collecting absl-py (from mujoco==2.3.0)
+  Downloading absl_py-2.3.1-py3-none-any.whl.metadata (3.3 kB)
+Collecting glfw (from mujoco==2.3.0)
+  Downloading glfw-2.11.0-py2.py3-none-manylinux_2_28_x86_64.whl.metadata (5.5 kB)
+Collecting numpy (from mujoco==2.3.0)
+  Downloading numpy-1.24.4-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (5.6 kB)
+Collecting pyopengl (from mujoco==2.3.0)
+  Downloading pyopengl-3.1.10-py3-none-any.whl.metadata (3.3 kB)
+Collecting dm-env (from dm_control==1.0.8)
+  Downloading dm_env-1.6-py3-none-any.whl.metadata (966 bytes)
+Collecting dm-tree!=0.1.2 (from dm_control==1.0.8)
+  Downloading dm_tree-0.1.8-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (1.9 kB)
+Collecting labmaze (from dm_control==1.0.8)
+  Downloading labmaze-1.0.6-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (303 bytes)
+Collecting lxml (from dm_control==1.0.8)
+  Downloading lxml-6.1.3-cp38-cp38-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl.metadata (3.0 kB)
+Collecting protobuf>=3.19.4 (from dm_control==1.0.8)
+  Downloading protobuf-5.29.6-cp38-abi3-manylinux2014_x86_64.whl.metadata (592 bytes)
+Collecting pyparsing<3.0.0 (from dm_control==1.0.8)
+  Downloading pyparsing-2.4.7-py2.py3-none-any.whl.metadata (3.6 kB)
+Collecting requests (from dm_control==1.0.8)
+  Downloading requests-2.32.4-py3-none-any.whl.metadata (4.9 kB)
+Requirement already satisfied: setuptools!=50.0.0 in $D/envs/mlaq/lib/python3.8/site-packages (from dm_control==1.0.8) (75.3.0)
+Collecting scipy (from dm_control==1.0.8)
+  Downloading scipy-1.10.1-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (58 kB)
+Collecting tqdm (from dm_control==1.0.8)
+  Downloading tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+Collecting charset_normalizer<4,>=2 (from requests->dm_control==1.0.8)
+  Downloading charset_normalizer-3.5.3-cp37-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+Collecting idna<4,>=2.5 (from requests->dm_control==1.0.8)
+  Downloading idna-3.15-py3-none-any.whl.metadata (7.7 kB)
+Collecting urllib3<3,>=1.21.1 (from requests->dm_control==1.0.8)
+  Downloading urllib3-2.2.3-py3-none-any.whl.metadata (6.5 kB)
+Collecting certifi>=2017.4.17 (from requests->dm_control==1.0.8)
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Downloading mujoco-2.3.0-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.9/3.9 MB 2.8 MB/s eta 0:00:00
+Downloading dm_control-1.0.8-py3-none-any.whl (39.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 39.3/39.3 MB 4.7 MB/s eta 0:00:00
+Downloading absl_py-2.3.1-py3-none-any.whl (135 kB)
+Downloading dm_tree-0.1.8-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (152 kB)
+Downloading numpy-1.24.4-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (17.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 17.3/17.3 MB 3.5 MB/s eta 0:00:00
+Downloading protobuf-5.29.6-cp38-abi3-manylinux2014_x86_64.whl (320 kB)
+Downloading pyopengl-3.1.10-py3-none-any.whl (3.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.2/3.2 MB 433.6 kB/s eta 0:00:00
+Downloading pyparsing-2.4.7-py2.py3-none-any.whl (67 kB)
+Downloading dm_env-1.6-py3-none-any.whl (26 kB)
+Downloading glfw-2.11.0-py2.py3-none-manylinux_2_28_x86_64.whl (248 kB)
+Downloading labmaze-1.0.6-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (4.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 522.2 kB/s eta 0:00:00
+Downloading lxml-6.1.3-cp38-cp38-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (5.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.2/5.2 MB 1.1 MB/s eta 0:00:00
+Downloading requests-2.32.4-py3-none-any.whl (64 kB)
+Downloading scipy-1.10.1-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (34.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 34.5/34.5 MB 2.4 MB/s eta 0:00:00
+Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+Downloading charset_normalizer-3.5.3-cp37-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (234 kB)
+Downloading idna-3.15-py3-none-any.whl (72 kB)
+Downloading urllib3-2.2.3-py3-none-any.whl (126 kB)
+Installing collected packages: pyopengl, glfw, dm-tree, urllib3, tqdm, pyparsing, protobuf, numpy, lxml, idna, charset_normalizer, certifi, absl-py, scipy, requests, mujoco, labmaze, dm-env, dm_control
+Successfully installed absl-py-2.3.1 certifi-2026.11.20 charset_normalizer-3.5.3 dm-env-1.6 dm-tree-0.1.8 dm_control-1.0.8 glfw-2.11.0 idna-3.15 labmaze-1.0.6 lxml-6.1.3 mujoco-2.3.0 numpy-1.24.4 protobuf-5.29.6 pyopengl-3.1.10 pyparsing-2.4.7 requests-2.32.4 scipy-1.10.1 tqdm-4.70.1 urllib3-2.2.3
+Collecting matplotlib==3.5.1
+  Downloading matplotlib-3.5.1-cp38-cp38-manylinux_2_5_x86_64.manylinux1_x86_64.whl.metadata (6.7 kB)
+Collecting natsort==8.0.2
+  Downloading natsort-8.0.2-py3-none-any.whl.metadata (21 kB)
+Collecting numpy==1.22.0
+  Downloading numpy-1.22.0-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (2.0 kB)
+Collecting opencv-python==4.5.5.64
+  Downloading opencv_python-4.5.5.64-cp36-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (18 kB)
+Collecting pyquaternion==0.9.9
+  Downloading pyquaternion-0.9.9-py3-none-any.whl.metadata (1.4 kB)
+Collecting transforms3d==0.4.1
+  Downloading transforms3d-0.4.1-py3-none-any.whl.metadata (2.8 kB)
+Collecting scipy==1.8.0
+  Downloading scipy-1.8.0-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (2.2 kB)
+Collecting seaborn==0.11.2
+  Downloading seaborn-0.11.2-py3-none-any.whl.metadata (2.3 kB)
+Collecting pydantic==1.10.4
+  Downloading pydantic-1.10.4-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (142 kB)
+Collecting cycler>=0.10 (from matplotlib==3.5.1)
+  Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting fonttools>=4.22.0 (from matplotlib==3.5.1)
+  Downloading fonttools-4.57.0-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (102 kB)
+Collecting kiwisolver>=1.0.1 (from matplotlib==3.5.1)
+  Downloading kiwisolver-1.4.7-cp38-cp38-manylinux_2_5_x86_64.manylinux1_x86_64.whl.metadata (6.3 kB)
+Collecting packaging>=20.0 (from matplotlib==3.5.1)
+  Downloading packaging-26.2-py3-none-any.whl.metadata (3.5 kB)
+Collecting pillow>=6.2.0 (from matplotlib==3.5.1)
+  Downloading pillow-10.4.0-cp38-cp38-manylinux_2_28_x86_64.whl.metadata (9.2 kB)
+Requirement already satisfied: pyparsing>=2.2.1 in $D/envs/mlaq/lib/python3.8/site-packages (from matplotlib==3.5.1) (2.4.7)
+Collecting python-dateutil>=2.7 (from matplotlib==3.5.1)
+  Downloading python_dateutil-3.0.0-py2.py3-none-any.whl.metadata (8.2 kB)
+Collecting pandas>=0.23 (from seaborn==0.11.2)
+  Downloading pandas-2.0.3-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (18 kB)
+Collecting typing-extensions>=4.2.0 (from pydantic==1.10.4)
+  Downloading typing_extensions-4.13.2-py3-none-any.whl.metadata (3.0 kB)
+Collecting pytz>=2020.1 (from pandas>=0.23->seaborn==0.11.2)
+  Downloading pytz-2026.6-py2.py3-none-any.whl.metadata (22 kB)
+Collecting tzdata>=2022.1 (from pandas>=0.23->seaborn==0.11.2)
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting six>=1.6 (from python-dateutil>=2.7->matplotlib==3.5.1)
+  Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+Downloading matplotlib-3.5.1-cp38-cp38-manylinux_2_5_x86_64.manylinux1_x86_64.whl (11.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.3/11.3 MB 4.0 MB/s eta 0:00:00
+Downloading natsort-8.0.2-py3-none-any.whl (37 kB)
+Downloading numpy-1.22.0-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (16.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.8/16.8 MB 3.2 MB/s eta 0:00:00
+Downloading opencv_python-4.5.5.64-cp36-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (60.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 60.5/60.5 MB 3.6 MB/s eta 0:00:00
+Downloading pyquaternion-0.9.9-py3-none-any.whl (14 kB)
+Downloading transforms3d-0.4.1-py3-none-any.whl (1.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 1.9 MB/s eta 0:00:00
+Downloading scipy-1.8.0-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (41.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 41.6/41.6 MB 3.4 MB/s eta 0:00:00
+Downloading seaborn-0.11.2-py3-none-any.whl (292 kB)
+Downloading pydantic-1.10.4-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.2/3.2 MB 2.1 MB/s eta 0:00:00
+Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Downloading fonttools-4.57.0-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (4.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.7/4.7 MB 2.8 MB/s eta 0:00:00
+Downloading kiwisolver-1.4.7-cp38-cp38-manylinux_2_5_x86_64.manylinux1_x86_64.whl (1.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 1.9 MB/s eta 0:00:00
+Downloading packaging-26.2-py3-none-any.whl (100 kB)
+Downloading pandas-2.0.3-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (12.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.4/12.4 MB 3.5 MB/s eta 0:00:00
+Downloading pillow-10.4.0-cp38-cp38-manylinux_2_28_x86_64.whl (4.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.5/4.5 MB 3.6 MB/s eta 0:00:00
+Downloading python_dateutil-3.0.0-py2.py3-none-any.whl (94 kB)
+Downloading typing_extensions-4.13.2-py3-none-any.whl (45 kB)
+Downloading pytz-2026.6-py2.py3-none-any.whl (506 kB)
+Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Installing collected packages: pytz, tzdata, typing-extensions, transforms3d, six, pillow, packaging, numpy, natsort, kiwisolver, fonttools, cycler, scipy, python-dateutil, pyquaternion, pydantic, opencv-python, pandas, matplotlib, seaborn
+  Attempting uninstall: numpy
+    Found existing installation: numpy 1.24.4
+    Uninstalling numpy-1.24.4:
+      Successfully uninstalled numpy-1.24.4
+  Attempting uninstall: scipy
+    Found existing installation: scipy 1.10.1
+    Uninstalling scipy-1.10.1:
+      Successfully uninstalled scipy-1.10.1
+Successfully installed cycler-0.12.1 fonttools-4.57.0 kiwisolver-1.4.7 matplotlib-3.5.1 natsort-8.0.2 numpy-1.22.0 opencv-python-4.5.5.64 packaging-26.2 pandas-2.0.3 pillow-10.4.0 pydantic-1.10.4 pyquaternion-0.9.9 python-dateutil-3.0.0 pytz-2026.6 scipy-1.8.0 seaborn-0.11.2 six-1.17.0 transforms3d-0.4.1 typing-extensions-4.13.2 tzdata-2026.6
+Collecting openai<2,>=1.40
+  Downloading openai-1.109.1-py3-none-any.whl.metadata (29 kB)
+Collecting tiktoken
+  Downloading tiktoken-0.7.0-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.6 kB)
+Collecting pyyaml
+  Downloading PyYAML-6.0.3-cp38-cp38-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.1 kB)
+Requirement already satisfied: tqdm in $D/envs/mlaq/lib/python3.8/site-packages (4.70.1)
+Requirement already satisfied: pillow in $D/envs/mlaq/lib/python3.8/site-packages (10.4.0)
+Collecting tarski
+  Downloading tarski-0.8.2-py3-none-any.whl.metadata (4.3 kB)
+Collecting anyio<5,>=3.5.0 (from openai<2,>=1.40)
+  Downloading anyio-4.5.2-py3-none-any.whl.metadata (4.7 kB)
+Collecting distro<2,>=1.7.0 (from openai<2,>=1.40)
+  Downloading distro-1.9.0-py3-none-any.whl.metadata (6.8 kB)
+Collecting httpx<1,>=0.23.0 (from openai<2,>=1.40)
+  Downloading httpx-0.28.1-py3-none-any.whl.metadata (7.1 kB)
+Collecting jiter<1,>=0.4.0 (from openai<2,>=1.40)
+  Downloading jiter-0.9.1-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (5.2 kB)
+Requirement already satisfied: pydantic<3,>=1.9.0 in $D/envs/mlaq/lib/python3.8/site-packages (from openai<2,>=1.40) (1.10.4)
+Collecting sniffio (from openai<2,>=1.40)
+  Downloading sniffio-1.3.1-py3-none-any.whl.metadata (3.9 kB)
+Requirement already satisfied: typing-extensions<5,>=4.11 in $D/envs/mlaq/lib/python3.8/site-packages (from openai<2,>=1.40) (4.13.2)
+Collecting regex>=2022.1.18 (from tiktoken)
+  Downloading regex-2024.11.6-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (40 kB)
+Requirement already satisfied: requests>=2.26.0 in $D/envs/mlaq/lib/python3.8/site-packages (from tiktoken) (2.32.4)
+Collecting multipledispatch (from tarski)
+  Downloading multipledispatch-1.0.0-py3-none-any.whl.metadata (3.8 kB)
+Collecting antlr4-python3-runtime==4.7.2 (from tarski)
+  Downloading antlr4-python3-runtime-4.7.2.tar.gz (112 kB)
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Collecting psutil (from tarski)
+  Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl.metadata (22 kB)
+Requirement already satisfied: idna>=2.8 in $D/envs/mlaq/lib/python3.8/site-packages (from anyio<5,>=3.5.0->openai<2,>=1.40) (3.15)
+Collecting exceptiongroup>=1.0.2 (from anyio<5,>=3.5.0->openai<2,>=1.40)
+  Downloading exceptiongroup-1.3.2-py3-none-any.whl.metadata (7.1 kB)
+Requirement already satisfied: certifi in $D/envs/mlaq/lib/python3.8/site-packages (from httpx<1,>=0.23.0->openai<2,>=1.40) (2026.11.20)
+Collecting httpcore==1.* (from httpx<1,>=0.23.0->openai<2,>=1.40)
+  Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+Collecting h11>=0.16 (from httpcore==1.*->httpx<1,>=0.23.0->openai<2,>=1.40)
+  Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Requirement already satisfied: charset_normalizer<4,>=2 in $D/envs/mlaq/lib/python3.8/site-packages (from requests>=2.26.0->tiktoken) (3.5.3)
+Requirement already satisfied: urllib3<3,>=1.21.1 in $D/envs/mlaq/lib/python3.8/site-packages (from requests>=2.26.0->tiktoken) (2.2.3)
+Downloading openai-1.109.1-py3-none-any.whl (948 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 948.6/948.6 kB 2.1 MB/s eta 0:00:00
+Downloading tiktoken-0.7.0-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (1.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.1/1.1 MB 5.0 MB/s eta 0:00:00
+Downloading PyYAML-6.0.3-cp38-cp38-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (806 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 806.0/806.0 kB 22.1 MB/s eta 0:00:00
+Downloading tarski-0.8.2-py3-none-any.whl (213 kB)
+Downloading anyio-4.5.2-py3-none-any.whl (89 kB)
+Downloading distro-1.9.0-py3-none-any.whl (20 kB)
+Downloading httpx-0.28.1-py3-none-any.whl (73 kB)
+Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+Downloading jiter-0.9.1-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (344 kB)
+Downloading regex-2024.11.6-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (785 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 785.1/785.1 kB 14.5 MB/s eta 0:00:00
+Downloading sniffio-1.3.1-py3-none-any.whl (10 kB)
+Downloading multipledispatch-1.0.0-py3-none-any.whl (12 kB)
+Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl (155 kB)
+Downloading exceptiongroup-1.3.2-py3-none-any.whl (16 kB)
+Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+Building wheels for collected packages: antlr4-python3-runtime
+  Building wheel for antlr4-python3-runtime (setup.py): started
+  Building wheel for antlr4-python3-runtime (setup.py): finished with status 'done'
+  Created wheel for antlr4-python3-runtime: filename=antlr4_python3_runtime-4.7.2-py3-none-any.whl size=140931 sha256=8e67d6c583ae535daba6ea6272a106ef2bc7a46c3fcbe4c83e3cf927342bc43f
+  Stored in directory: $D/.cache/pip/wheels/63/93/52/480c17789fbf685f5d0e33e83c311f4a844cd6e2f5cf036c03
+Successfully built antlr4-python3-runtime
+Installing collected packages: multipledispatch, antlr4-python3-runtime, sniffio, regex, pyyaml, psutil, jiter, h11, exceptiongroup, distro, tiktoken, tarski, httpcore, anyio, httpx, openai
+Successfully installed antlr4-python3-runtime-4.7.2 anyio-4.5.2 distro-1.9.0 exceptiongroup-1.3.2 h11-0.16.0 httpcore-1.0.9 httpx-0.28.1 jiter-0.9.1 multipledispatch-1.0.0 openai-1.109.1 psutil-7.2.2 pyyaml-6.0.3 regex-2024.11.6 sniffio-1.3.1 tarski-0.8.2 tiktoken-0.7.0
+Looking in indexes: https://download.pytorch.org/whl/cpu
+Collecting torch==2.4.1
+  Downloading https://download-r2.pytorch.org/whl/cpu/torch-2.4.1%2Bcpu-cp38-cp38-linux_x86_64.whl (194.9 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 194.9/194.9 MB 3.9 MB/s eta 0:00:00
+Collecting filelock (from torch==2.4.1)
+  Downloading filelock-3.16.1-py3-none-any.whl.metadata (2.9 kB)
+Requirement already satisfied: typing-extensions>=4.8.0 in $D/envs/mlaq/lib/python3.8/site-packages (from torch==2.4.1) (4.13.2)
+Collecting sympy (from torch==2.4.1)
+  Downloading sympy-1.13.3-py3-none-any.whl.metadata (12 kB)
+Collecting networkx (from torch==2.4.1)
+  Downloading networkx-3.1-py3-none-any.whl.metadata (5.3 kB)
+Collecting jinja2 (from torch==2.4.1)
+  Downloading https://download.pytorch.org/whl/jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting fsspec (from torch==2.4.1)
+  Downloading fsspec-2025.3.0-py3-none-any.whl.metadata (11 kB)
+Collecting MarkupSafe>=2.0 (from jinja2->torch==2.4.1)
+  Downloading https://download.pytorch.org/whl/MarkupSafe-2.1.5-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (26 kB)
+Collecting mpmath<1.4,>=1.1.0 (from sympy->torch==2.4.1)
+  Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+Downloading filelock-3.16.1-py3-none-any.whl (16 kB)
+Downloading fsspec-2025.3.0-py3-none-any.whl (193 kB)
+Downloading https://download.pytorch.org/whl/jinja2-3.1.6-py3-none-any.whl (134 kB)
+Downloading networkx-3.1-py3-none-any.whl (2.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 2.3 MB/s eta 0:00:00
+Downloading sympy-1.13.3-py3-none-any.whl (6.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.2/6.2 MB 3.7 MB/s eta 0:00:00
+Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 1.6 MB/s eta 0:00:00
+Installing collected packages: mpmath, sympy, networkx, MarkupSafe, fsspec, filelock, jinja2, torch
+Successfully installed MarkupSafe-2.1.5 filelock-3.16.1 fsspec-2025.3.0 jinja2-3.1.6 mpmath-1.3.0 networkx-3.1 sympy-1.13.3 torch-2.4.1+cpu
+ERROR: $D/MLAQ is not a valid editable requirement. It should either be a path to a local project or a VCS URL (beginning with bzr+http, bzr+https, bzr+ssh, bzr+sftp, bzr+ftp, bzr+lp, bzr+file, git+http, git+https, git+ssh, git+git, git+file, hg+file, hg+http, hg+https, hg+ssh, hg+static-http, svn+ssh, svn+http, svn+https, svn+svn, svn+file).
+OK mujoco 2.3.0 numpy 1.22.0 openai 1.109.1 torch 2.4.1+cpu

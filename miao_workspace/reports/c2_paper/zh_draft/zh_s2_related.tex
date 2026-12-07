@@ -1,0 +1,68 @@
+% 第 2 节 相关工作（大纲 ¶2.1--¶2.4 与表 2）
+\section{相关工作}\label{sec:related}
+
+\PT{2.1}%
+\textbf{MARL 中的信用分配。}
+合作 MARL 用值分解和反事实基线解决信用分配问题。
+VDN~\cite{sunehag2018vdn} 把联合价值分解为个体价值之和，QMIX~\cite{rashid2018qmix} 把它推广为单调组合；
+COMA~\cite{foerster2018coma} 用反事实基线衡量单个智能体的贡献：固定其他智能体的动作，把这个智能体的动作换掉，看价值如何变化。
+这些方法有两个共同点：它们需要枚举个体动作，才能求和、取最大或计算基线；它们的终点都是梯度更新，个体价值或反事实优势最终变成策略参数的改变。
+\Csq 保留了“反事实”的思想，但改变了它的形式：反事实动作由评审直接用语言写出，验证之后在记忆图上精确评估，既不需要梯度，也不需要枚举动作（注~\ref{rem:coma}）。
+
+\PT{2.2}%
+\textbf{探索、已解标记与上下界。}
+“什么时候停止探索一个状态”，在规划领域已有成熟的答案。
+UCB 与 UCT~\cite{auer2002ucb,kocsis2006uct} 按访问次数分配探索；
+LRTDP~\cite{bonet2003lrtdp} 给已经收敛的状态打上“已解”标记，此后不再更新；
+Bounded RTDP~\cite{mcmahan2005brtdp} 同时维护价值的上下界，两者足够接近时停止；
+MCTS-Solver~\cite{winands2008mctssolver} 在搜索树中传播已经证明的值。
+A*~\cite{hart1968astar} 与模式数据库~\cite{culberson1998pdb} 则提供可采纳的启发式下界。
+\Csq 的组件 B 继承了“上下界相等即可停止”的思想，但有三点不同。
+第一，这些方法的子节点可以枚举，“已解”要靠检查所有动作才能得到；LLM 的动作空间是开放的，我们的证书来自“外部给出的下界”加上“真实走出的、与之相等的路线”。
+第二，证书写在跨 case 共享的记忆上，可以复用。
+第三，证书省下的是 LLM 调用，而不是计算量。
+
+\PT{2.3}%
+\textbf{LLM 智能体与上下文中的强化学习。}
+单智能体方面，已有许多工作让 LLM 从反馈中改进，它们同样可以分为数值和语言两类。
+数值类中，ICPI~\cite{brooks2023icpi} 在上下文中做策略迭代；QLASS~\cite{lin2025qlass} 与逐步 Q 值模型~\cite{zhai2024steplevelq} 训练 Q 值模型来引导逐步搜索；
+JitRL~\cite{li2026jitrl} 与 Reward Is Enough~\cite{song2026rewardenough} 不更新参数，在推理时利用奖励改进行为。
+语言类中，Reflexion~\cite{shinn2023reflexion} 用语言反思改写下一次尝试。
+另一方面，已有研究表明 LLM 的自我验证与自我批评并不可靠~\cite{stechly2024selfverification}。这正是 \Csq 让验证器和价值来裁决修正、而不让 LLM 自己判断修正好坏的原因。
+与这些工作相比，\Csq 有三点不同：它处理多智能体的联合动作；它不训练价值模型，价值就是记忆图上的精确距离；语言反馈只负责提议，不负责裁决。
+
+\PT{2.4}%
+\textbf{LLM 多机器人协作与 LLM-MARL。}
+与本文最接近的，是把 LLM 放进多机器人协作或 MARL 框架的几项工作。
+RoCo~\cite{mandi2024roco} 让 LLM 通过对话协商联合动作，本文的任务和对话式提议者都来自它。
+MLAQ~\cite{mlaq} 在 LLM 想象出的记忆图上做 Q 学习，是本文的实现框架和基线。
+LangMARL~\cite{langmarl} 用集中评审以语言做信用分配，是语言路线的代表。
+我们指出，这两条路线各缺一半：数值路线缺少新的候选，语言路线缺少落地与停止。
+\Csq 给出统一的修正与停止机制：语言负责提出候选，验证负责落地，价值负责取舍，证书负责停止。
+表~\ref{tab:position} 从训练、智能体数目、价值来源、记忆内容是否验证、停止探索的方式、是否报告成本六个方面对比了这些方法。
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{与相关工作的定位对比。“待核实”的条目需在定稿前对照原文确认。}
+\label{tab:position}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{L{2.6cm}L{1.9cm}L{1.05cm}L{2.7cm}L{2.6cm}L{2.45cm}L{1.3cm}}
+\toprule
+方法 & 训练 & 智能体 & 价值从哪里来 & 记忆中的内容是否验证 & 停止探索 / 剪枝 & 报告成本 \\
+\midrule
+VDN、QMIX、COMA~\cite{sunehag2018vdn,rashid2018qmix,foerster2018coma} & 梯度训练 & 多 & 值分解或反事实基线 & 与环境真实交互 & 按访问次数探索 & --- \\
+UCB/UCT、LRTDP、Bounded RTDP、MCTS-Solver & 不涉及 LLM & 单 & 已知模型上的动态规划或搜索 & 模型已知 & 计数、已解标记或上下界；需枚举动作 & --- \\
+ICPI~\cite{brooks2023icpi} & 无，提示中做策略迭代 & 单 & 单次想象推演的折扣回报 & 存真实交互；推演中的预测不验证 & 无 & 未报告 \\
+QLASS~\cite{lin2025qlass} & 微调策略并训练 Q 网络 & 单 & 自探索树上的 Bellman 回传，再回归 & 训练时与环境真实交互 & 启发式停止展开，无保证 & token 与性能曲线 \\
+逐步 Q 值模型~\cite{zhai2024steplevelq} & 逐步 DPO 训练 Q 模型 & 单 & MCTS 回报均值 & 训练时与环境真实交互 & 无 & 仅定性 \\
+JitRL~\cite{li2026jitrl} & 无梯度，改写输出概率 & 单 & LLM 评估器打分后的近邻回报均值 & 存评估器打分，不验证 & 无（乐观奖励渐近衰减） & 美元成本 \\
+Reward Is Enough~\cite{song2026rewardenough} & 无 & 单 & 上下文中的标量奖励，无显式价值 & 存带奖励的历史尝试 & 无 & 美元成本 \\
+RoCo~\cite{mandi2024roco} & 无 & 多 & 无显式价值（对话协商） & 不存记忆（待核实） & 无 & 待核实 \\
+MLAQ~\cite{mlaq} & 无 & 多 & 记忆图上的价值迭代 & 存 LLM 预测的转移，经 LLM 检查器检查 & 无 & 待核实 \\
+LangMARL~\cite{langmarl} & 待核实 & 多 & 集中评审的语言反馈 & 反馈直接进入提示 & 无 & 待核实 \\
+\textbf{\Csq（本文）} & \textbf{无} & \textbf{多（联合动作）} & \textbf{经验证记忆图上的精确最短距离} & \textbf{存逐步验证过的转移，实测全部正确} & \textbf{有，证书来自真实执行（定理~\ref{thm:cert}、\ref{thm:prune}）} & \textbf{LLM 调用与 token} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\todo{核实 MLAQ、LangMARL、Stechly 等条目的书目信息（\texttt{refs.bib} 中标为“待核实”）；补充近两年 LLM-MARL 与 LLM 多智能体协作的代表工作；核实表~\ref{tab:position} 中标“待核实”的格子。}

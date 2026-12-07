@@ -107,6 +107,7 @@ def main():
     llm = LLM_SOURCE
     epoch = None
     compare_q = False
+    no_video = False
     i = 1
     while i < len(sys.argv):
         arg = sys.argv[i]
@@ -124,6 +125,8 @@ def main():
             epoch = arg.split("=")[1]
         elif arg == "--compare_q":
             compare_q = True
+        elif arg == "--no_video":
+            no_video = True
         else:
             raise ValueError(f'Unknown argument: {arg}')
         i += 1
@@ -153,6 +156,8 @@ def main():
     ]
     if compare_q:
         base_args.append("--compare_q")
+    if no_video:
+        base_args.append("--no_video")
 
     for opt in range(resume_run_id + 1, max_opt + 1):
         run_id = opt - 1

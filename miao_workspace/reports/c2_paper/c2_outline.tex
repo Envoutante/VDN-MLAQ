@@ -1,0 +1,976 @@
+% C² 论文大纲（工作稿）。编译：latexmk -xelatex c2_outline.tex
+% 全部实验数字经 \Nb{键} 读自 numbers.tex（由 c2_paper_numbers.py 从批次数据生成），正文不手写实验数字。
+\documentclass[11pt,a4paper]{article}
+\usepackage[UTF8,fontset=fandol]{ctex}
+\usepackage[margin=2cm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,longtable,tabularx,array,multirow,makecell}
+\usepackage{graphicx,xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,decorations.pathreplacing}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=green!35!black,urlcolor=blue!45!black,
+            bookmarksnumbered=true]{hyperref}
+
+% ---------------------------------------------------------------- numbers
+\makeatletter
+\newcommand{\NumDef}[2]{\expandafter\def\csname c2n@#1\endcsname{#2}}
+\newcommand{\Nb}[1]{\ifcsname c2n@#1\endcsname\csname c2n@#1\endcsname\else\PackageError{c2}{Undefined number: #1}{}\fi}
+% pgfplots coordinates need a purely expandable reader; \NxCheck validates the keys first
+\newcommand{\Nx}[1]{\csname c2n@#1\endcsname}
+\newcommand{\NxCheck}[1]{\ifcsname c2n@#1\endcsname\else\PackageError{c2}{Undefined number: #1}{}\fi}
+\makeatother
+\input{numbers.tex}
+
+% ---------------------------------------------------------------- styling
+\definecolor{RoleC}{RGB}{0,105,110}
+\definecolor{GapC}{RGB}{190,30,45}
+\definecolor{OursC}{RGB}{31,98,190}
+\newcommand{\Csq}{C\ensuremath{^{2}}}
+\newcommand{\role}[1]{\par\smallskip\noindent{\small\textcolor{RoleC}{\textbf{在论文中的作用：}#1}}\par\medskip}
+\newcommand{\todo}[1]{\textcolor{GapC}{\textbf{【待补】}#1}}
+\newcommand{\ex}[1]{\hyperref[ex:#1]{\textsf{〔#1〕}}}
+\newcounter{excount}
+\newcommand{\exitem}[1]{\refstepcounter{excount}\label{ex:#1}\textbf{#1}}
+\newcommand{\purpose}[1]{\noindent\textbf{目的与篇幅：}#1\par\smallskip}
+\newcommand{\uses}[1]{\par\smallskip\noindent\textbf{用到的图表与结论：}#1\par}
+\newcommand{\gaps}[1]{\noindent\textbf{缺口：}#1\par\medskip}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.18}
+\setlist{itemsep=2pt,topsep=3pt}
+\captionsetup{font=small,labelfont=bf}
+\urlstyle{tt}
+
+% ---------------------------------------------------------------- paragraph-level outline (Part 1)
+\newcommand{\PSec}[1]{\section*{#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\PSub}[1]{\subsection*{#1}\addcontentsline{toc}{subsection}{#1}}
+\newcommand{\PH}[3]{\par\medskip\noindent{\large\textcolor{OursC}{¶#1}}\enspace\textbf{#2}\enspace{\small\textcolor{black!55}{（#3）}}\par\nopagebreak[4]\smallskip}
+\newcommand{\RowLabel}[1]{\noindent\hangindent=3em\hangafter=1\makebox[3em][l]{\small\textbf{\textcolor{RoleC}{#1}}}}
+\newcommand{\TS}[1]{\RowLabel{主旨}「#1」\par}
+\newcommand{\EV}[1]{\RowLabel{证据}#1\par}
+\newcommand{\TR}[1]{\RowLabel{衔接}#1\par}
+\newenvironment{DV}{\RowLabel{展开}\par\vspace{-\baselineskip}\vspace{-\parskip}%
+  \begin{enumerate}[label=(\arabic*),leftmargin=4.9em,labelsep=0.45em,itemsep=0pt,topsep=0pt,partopsep=0pt,parsep=0pt]}{\end{enumerate}}
+\newcommand{\secgoal}[3]{\par\noindent\colorbox{gray!9}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small
+  \textbf{本节目的：}#1\par\vspace{1pt}\textbf{篇幅：}#2\par\vspace{1pt}\textbf{读完本节，读者应接受：}#3}}\par\medskip}
+
+% ---------------------------------------------------------------- theorems
+\newtheoremstyle{cnplain}{6pt}{6pt}{\normalfont}{}{\bfseries}{.}{0.6em}{}
+\theoremstyle{cnplain}
+\newtheorem{theorem}{定理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{lemma}{引理}
+\newtheorem{corollary}{推论}[theorem]
+\theoremstyle{definition}
+\newtheorem{definition}{定义}
+\newtheorem{assumption}{假设}
+\renewcommand{\theassumption}{A\arabic{assumption}}
+\theoremstyle{remark}
+\newtheorem{remark}{注}
+\renewcommand{\proofname}{证明}
+\algrenewcommand\algorithmicrequire{\textbf{输入：}}
+\algrenewcommand\algorithmicensure{\textbf{输出：}}
+\algrenewcommand\algorithmicif{\textbf{若}}
+\algrenewcommand\algorithmicthen{\textbf{则}}
+\algrenewcommand\algorithmicelse{\textbf{否则}}
+\algrenewcommand\algorithmicfor{\textbf{对}}
+\algrenewcommand\algorithmicdo{\textbf{执行}}
+\algrenewcommand\algorithmicwhile{\textbf{当}}
+\algrenewcommand\algorithmicreturn{\textbf{返回}}
+\floatname{algorithm}{算法}
+
+% ---------------------------------------------------------------- math shorthands
+\newcommand{\dstar}{d^{\star}}
+\newcommand{\Vstar}{V^{\star}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\Out}{\operatorname{Out}}
+\newcommand{\Bell}{\mathfrak{B}}
+\newcommand{\Astar}{\cA^{\star}}
+
+\hypersetup{pdftitle={C2 论文大纲}, pdfauthor={（作者待定）}}
+\renewcommand{\partname}{}
+\renewcommand{\thepart}{第\chinese{part}部分}
+
+\begin{document}
+
+% ================================================================ 0. 首页
+\begin{titlepage}
+\centering
+\vspace*{1.2cm}
+{\small 论文大纲（工作稿）\quad·\quad 作者：（作者待定）}\par\vspace{1.4cm}
+{\LARGE\bfseries \Csq：经验证的反事实修正与价值认证探索\par}
+\vspace{0.4cm}
+{\Large ——让多智能体强化学习的原则在冻结 LLM 智能体上成立\par}
+\vspace{0.8cm}
+{\large\itshape \Csq: Verified Counterfactual Corrections and Value-Certified Exploration\\[2pt]
+Making Multi-Agent Reinforcement Learning Principles Hold for Frozen LLM Agents\par}
+\vspace{1.0cm}
+\begin{minipage}{0.86\textwidth}
+\small
+\textbf{方法名：}\Csq（Critique + Certification，暂定）。实现框架与基线为 MLAQ（在 LLM 想象出的记忆图上做 Q 学习）。\\[3pt]
+\textbf{截至：}2026 年 11 月 30 日。\textbf{数据截止：}同日完成的最后两个完整实验（逐人修正 + 认证；\Csq 第二次运行）；
+累计 API 花费 \$\Nb{spend_total}（截至 \Nb{spend_asof}）。\\[3pt]
+\textbf{数字口径：}本文所有实验数字都由脚本 \texttt{c2\_paper\_numbers.py} 从批次数据生成到 \texttt{numbers.tex}，正文经宏读取；
+标“记录”的条目来自工作区记录文件（原始数据不在本机），已注明。
+\end{minipage}
+\vspace{0.9cm}
+
+\begin{minipage}{0.86\textwidth}
+\noindent\textbf{摘要草稿（五句）}\par\smallskip
+\small
+把大语言模型（LLM）放进多智能体强化学习（MARL）框架，有望同时获得 LLM 的先验与 MARL 的价值、信用分配和探索理论。
+但 MARL 的机制默认样本便宜、动作可枚举、策略可以用梯度更新，冻结的 LLM 智能体三条都不满足：数值信用推不动冻结的提议者，
+语言反馈说了不等于做了，按访问次数分配的探索把昂贵的 LLM 调用持续漏进已经解决的状态。
+我们提出 \Csq：保留 Bellman 一致性、信用分配和探索与利用的权衡这三条原则，把信用分配改写为经验证的反事实修正
+（评审的修正被编译成经过验证的联合转移，只在 Bellman 价值严格变好时采纳），把探索改写为价值认证探索（上下界相等的状态被证书关闭，不再调用 LLM）。
+我们证明原样移植的两类失败（支撑受限、计数探索永不停止），以及 \Csq 的证书正确且永久、剪枝无损、修正不倒退和多步计划一轮修复等保证。
+在 RoCoBench Sort 的 \Nb{n_cases} 个 case 上，\Csq 两次运行分别有 \Nb{v5c_final} 和 \Nb{v5c2_final} 个 case 达到最优步数（基线 \Nb{base_final}，公平基线 \Nb{fb_final}），
+LLM 调用比公平基线少 \Nb{v5c2_save_fb}--\Nb{v5c_save_fb}；在开发中没有用过的 \Nb{lib_untested} 个 case 上解出 \Nb{n47_v5c_final}/\allowbreak\Nb{n47_v5c2_final} 个（公平基线 \Nb{n47_fb_final}）；2$\times$2 消融显示两个组件互补。
+\end{minipage}
+\vspace{0.7cm}
+
+\begin{minipage}{0.86\textwidth}
+\noindent\textbf{论点（一段）}\par\smallskip
+\small
+MARL 赋能 LLM，不等于把 MARL 的算法原样搬到 LLM 智能体上——我们把值分解原样移植过来，结果没有任何提升；
+而是保留它的原则，按 LLM 的条件重新设计实现形式：让 LLM 用语言提出反事实修正，让 Bellman 价值决定取舍，让证书决定在哪里停止探索。
+信用分配与探索这两根支柱，在新形式下仍然满足 Bellman 原则（第二部分的定理 4、5、7），而原样移植的形式在冻结的 LLM 上可证地失效（定理 1、3）。
+\end{minipage}
+\end{titlepage}
+
+\tableofcontents
+\clearpage
+
+% ================================================================ reading guide
+\section*{本大纲的组成与读法}
+\addcontentsline{toc}{section}{本大纲的组成与读法}
+本大纲回答三件事：论文每一节、每一段写什么；理论怎样陈述和证明；现有实验能支撑什么。
+\begin{itemize}
+\item \textbf{第一部分　论文逐段大纲}：按论文顺序，逐节、逐段写出每一段要叙述什么：主旨句草稿、段内依次展开的要点、用到的数字与定理和图表、支撑它的已有实验（以 \ex{a1} 这样的编号指向第三部分的清单），以及段与段之间的衔接；缺口标为 \todo{}。
+\item \textbf{第二部分　数学理论}：设定、记号、假设 A1--A3，全部引理、定理与命题的精确陈述和证明（较长的证明放在大纲附录~\ref{app:proofs}），每条结论后注明它在论文中的作用。
+\item \textbf{第三部分　已有实验清单}：按六条线整理的全部实验，共 \ref*{ex:f17} 项，以及汇总的主结果表、2$\times$2 表、阶梯图、漏斗表和泄漏表。
+\item \textbf{第四部分　图表规划}，\textbf{第五部分　缺失实验与待办}，\textbf{第六部分　附录}（版本代号对照、复现脚本、较长证明）。
+\end{itemize}
+术语统一：组件 A「经验证的反事实修正」，组件 B「价值认证探索」；正文不出现内部版本代号（对照见附录~\ref{app:codes}）。
+显示名称与内部代号的对应：基线 MLAQ = \texttt{mlaq}；VDN 值分解 = \texttt{vdn\_mlaq\_v4}，其修复版 = \texttt{v7}；
+LangMARL 式评审（建议写进提示）= \texttt{langmarl\_v3}；逐人修正 = \texttt{langmarl\_v4}；+ 多步修正 = \texttt{v5}；+ 认证 = \texttt{*\_cert}；\Csq = \texttt{v5\_cert}。
+
+% ================================================================ Part 1（逐段大纲，分三个文件）
+\input{part1a_front_intro_related.tex}
+\input{part1b_setting_failure_method.tex}
+\input{part1c_theory_experiments_end.tex}
+
+% ================================================================ Part 2
+\part{数学理论}
+
+\section{设定、记号与假设}\label{sec:setting}
+
+\begin{definition}[合作多智能体确定性到达问题]
+$M=(\cN,\cS,\{\cA_i\}_{i\in\cN},T,g)$：智能体 $\cN=\{1,\dots,n\}$；联合动作 $a=(a_1,\dots,a_n)\in\cA=\prod_i\cA_i$，每个 $\cA_i$ 可数且开放（由语言生成）；
+转移 $T:\cS\times\cA\to\cS\cup\{\bot\}$ 是确定的，$\bot$ 表示不合法或失败；$g$ 为吸收的目标状态；每一步代价为 $1$。
+从 $s$ 出发的一条\emph{路线}是 $s_0=s,a_0,s_1,\dots,s_L=g$，满足 $T(s_k,a_k)=s_{k+1}\in\cS$。
+\end{definition}
+
+记 $\dstar(s)$ 为从 $s$ 到 $g$ 的最短路线长度（不可达为 $\infty$），$\Vstar(s)=\gamma^{\dstar(s)}$，$\gamma\in(0,1)$（实现取 $\gamma=\Nb{gamma}$，约定 $\gamma^{\infty}=0$）。Bellman 方程为
+\begin{gather*}
+\dstar(g)=0,\qquad \dstar(s)=1+\min_{a:\,T(s,a)\in\cS}\dstar\bigl(T(s,a)\bigr)\quad(s\ne g),\\
+\Vstar(g)=1,\qquad \Vstar(s)=\gamma\max_{a:\,T(s,a)\in\cS}\Vstar\bigl(T(s,a)\bigr)\quad(s\ne g).
+\end{gather*}
+
+\paragraph{LLM 预言机（冻结）。}提议者 $\pi(\cdot\mid s,c)$ 在状态 $s$、上下文 $c$（可含评审建议）下给出联合动作的分布；检查器 $\chi:\cS\times\cA\to\{0,1\}$；预测器 $f:\cS\times\cA\to\cS\cup\{\bot\}$；
+评审 $\kappa(\tau)$ 读一次执行轨迹 $\tau$，输出逐人修正与一条多步修正计划。验证器 $(\chi,f)$ 称为
+\begin{itemize}
+\item \textbf{可靠}，若 $\chi(s,a)=1\wedge f(s,a)=s'\in\cS\ \Rightarrow\ T(s,a)=s'$；
+\item \textbf{完备}，若 $T(s,a)\in\cS\ \Rightarrow\ \chi(s,a)=1\wedge f(s,a)=T(s,a)$。
+\end{itemize}
+
+\paragraph{记忆图与价值。}记忆图 $G_t=(\cV_t,\cE_t)$，$\cE_t\subseteq\cS\times\cA\times\cS$，只增不删（$\cE_t\subseteq\cE_{t+1}$）；边由经验证的展开、修正计划与执行写入。
+$\delta_G(x,y)$ 为 $G$ 中 $x$ 到 $y$ 的最短路长度，$U_t(s):=\delta_{G_t}(s,g)$。价值迭代算子
+\[
+(\Bell V)(g)=1,\qquad (\Bell V)(s)=\gamma\max_{(s,a,s')\in\cE}V(s')\quad(s\ne g,\ \text{空集上的最大值取 }0).
+\]
+\paragraph{预算。}每个 case 的临时搜索树至多 $B=\Nb{budget_nodes}$ 个节点（几次执行共用），至多 \Nb{budget_rounds} 轮想象、每轮至多 \Nb{budget_expand} 次展开，至多 \Nb{budget_execs} 次执行。
+
+\begin{assumption}[确定性与单位代价]\label{as:det} $T$ 确定，每个联合动作耗时一步。\end{assumption}
+\begin{assumption}[记忆可靠]\label{as:sound} 对所有 $t$，$(s,a,s')\in\cE_t\Rightarrow T(s,a)=s'$。验证器可靠时成立；真实执行写入的边按构造成立。\end{assumption}
+\begin{assumption}[可采纳下界]\label{as:lb} 每个 case 起点 $s_0$ 有已知的 $\ell(s_0)\le\dstar(s_0)$（基准中取标注最优步数，此时取等）；更一般地给定可采纳启发式 $0\le h\le\dstar$（未给定时取 $h\equiv0$）。\end{assumption}
+
+\begin{table}[h]
+\centering\small
+\caption{记号（论文表 3）}
+\begin{tabular}{L{4.2cm}L{11.2cm}}
+\toprule
+记号 & 含义 \\
+\midrule
+$\cN,\ \cA=\prod_i\cA_i$ & 智能体集合；联合动作空间（开放、可数） \\
+$T,\ g,\ \bot$ & 确定性转移；目标；不合法或失败 \\
+$\dstar(s),\ \Vstar(s)=\gamma^{\dstar(s)}$ & 最优剩余步数；最优价值 \\
+$\pi,\ \chi,\ f,\ \kappa$ & 提议者；检查器；预测器；评审（均为冻结的 LLM） \\
+$G_t=(\cV_t,\cE_t),\ \delta_{G}$ & 第 $t$ 时刻的永久记忆图；图上最短路长度 \\
+$U_t(s)=\delta_{G_t}(s,g)$ & 上界：记忆中真实可走的最短路线长度 \\
+$\ell(s_0),\ h,\ b(u)$ & 起点下界（标注）；可采纳启发式；$b(u)=\max\{h(u),\ell(u)\}$ \\
+$L_t(s)$ & 下界：$\max_{u}[\,b(u)-\delta_{G_t}(u,s)\,]$（定义 2） \\
+$\cC_t$ & 已认证集合 $\{s:U_t(s)=L_t(s)<\infty\}$ \\
+$\Astar(s)$ & 最优动作 $\{a:T(s,a)\in\cS,\ \dstar(T(s,a))=\dstar(s)-1\}$ \\
+$B$ & 临时搜索树节点上限 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lemma}[记忆图上的价值迭代]\label{lem:vi}
+从 $V^0(s)=\mathbb{1}[s=g]$ 出发、$V^{k+1}=\Bell V^k$，则 $V^k(s)=\gamma^{\delta(s,g)}$（若 $\delta(s,g)\le k$），否则 $V^k(s)=0$。
+因此至多 $|\cV|$ 次迭代收敛到 $V_t=\gamma^{U_t}$；$s$ 上的贪心边恰是满足 $U_t(s')=U_t(s)-1$ 的边。
+\end{lemma}
+\begin{proof}
+对 $k$ 归纳。$k=0$ 显然。设对 $k$ 成立，取 $s\ne g$。若某个后继 $s'$ 满足 $\delta(s',g)\le k$，由于 $\gamma^x$ 关于 $x$ 递减，
+$\max_{s'}V^k(s')=\gamma^{\min_{s'}\delta(s',g)}=\gamma^{\delta(s,g)-1}$，故 $V^{k+1}(s)=\gamma^{\delta(s,g)}$ 且 $\delta(s,g)\le k+1$；
+否则 $\delta(s,g)\ge k+2$，$V^{k+1}(s)=0$。有限距离不超过 $|\cV|-1$，得收敛；贪心边使 $V$ 最大，即使 $\delta(s',g)$ 最小，等于 $U_t(s)-1$。
+\end{proof}
+\role{把实现框架的价值读作记忆图上的最短距离；之后的结论都用 $U_t$ 表述。实现中迭代轮数大于 Sort 记忆图中出现的最大有限距离。}
+
+\begin{definition}[最优动作与最优路线割集]
+$\Astar(s)=\{a: T(s,a)\in\cS,\ \dstar(T(s,a))=\dstar(s)-1\}$。非目标状态集合 $\cB$ 称为 $s_0$ 的\emph{最优路线割集}，若从 $s_0$ 出发、长度为 $\dstar(s_0)$ 的每条路线都经过 $\cB$ 中某个状态。
+沿最优路线 $s_0,\dots,s_L$ 有 $\dstar(s_k)=L-k$（后缀给出 $\le$，前缀加上 $\dstar(s_0)=L$ 给出 $\ge$），因此路线上每一步的动作都属于 $\Astar$。
+\end{definition}
+
+\section{为什么原样移植会失败}
+
+\begin{theorem}[支撑受限：价值造不出候选]\label{thm:support}
+设 \ref{as:det}--\ref{as:sound} 成立；新边只来自提议者展开（在 $b$ 上按 $\pi(\cdot\mid b,c)$ 抽取 $a$，写入 $(b,a,f(b,a))$），执行只沿记忆边进行；初始记忆不含从 $\cB$ 出发、动作属于 $\Astar$ 的边。
+若对所有 $b\in\cB$ 与方法可能构造的所有上下文 $c$ 有 $\pi(\Astar(b)\mid b,c)\le\varepsilon$，则对任意选择规则与任意价值函数（联合或分解），只要在 $\cB$ 上的提议者展开不超过 $K$ 次，
+\[
+\Pr\bigl[\exists t:\ U_t(s_0)=\dstar(s_0)\bigr]\ \le\ 1-(1-\varepsilon)^K\ \le\ K\varepsilon .
+\]
+特别地，$\varepsilon=0$ 时几乎必然对所有 $t$ 有 $U_t(s_0)>\dstar(s_0)$。
+\end{theorem}
+\begin{proof}
+若 $U_t(s_0)=\dstar(s_0)<\infty$，记忆中有一条长为 $\dstar(s_0)$ 的路线；由 \ref{as:sound} 它是真实路线，因而最优，经过某个 $b\in\cB$，且离开 $b$ 的边 $(b,a,s')$ 满足 $a\in\Astar(b)$。
+按假设，这条边只能由一次在 $b$ 上抽到 $\Astar(b)$ 中动作的提议者展开写入。无论历史如何，每次这样的抽取成功的条件概率至多 $\varepsilon$，
+由链式法则 $K$ 次全失败的概率至少 $(1-\varepsilon)^K$；最后用 Bernoulli 不等式。
+\end{proof}
+\role{形式化“数值信用推不动冻结的 LLM”：选择规则与价值分解只改变在哪里展开、执行哪条已有边，不改变 $\pi$ 的支撑；冻结的 $\pi$ 也接收不到数值信用的梯度。
+它说明修正必须绕过提议者进入记忆（组件 A，命题 6）。经验对应：必须交接的状态上对话提议 \Nb{must_L4_dialog} 交接 \ex{f6}。}
+
+\begin{proposition}[同一记忆上联合价值不劣于任何分解]\label{prop:joint}
+设 \ref{as:det}--\ref{as:sound}。任何只沿记忆边选择的规则 $\sigma$，从 $s_0$ 执行到达 $g$ 的路线长度不小于 $U_t(s_0)$；等号成立当且仅当 $\sigma$ 每一步都选使 $U_t$ 下降 $1$ 的边，联合价值的贪心规则正是如此（引理~\ref{lem:vi}）。
+因此在同一记忆上，任何价值分解（例如按 $\sum_iQ_i$ 取 argmax）都不能缩短执行路线。
+\end{proposition}
+\begin{proof}
+执行轨迹是 $G_t$ 中的一条路，长度不小于最短路 $U_t(s_0)$。对边 $(s,a,s')$ 有 $U_t(s)\le1+U_t(s')$，即每步 $U_t$ 至多下降 $1$；
+在 $U_t(s_0)$ 步内降到 $0$ 当且仅当每步恰好下降 $1$。由 \ref{as:det}--\ref{as:sound}，沿记忆边执行得到的真实状态与记忆一致。
+\end{proof}
+\role{解释值分解原样移植为什么不提升：在记忆上它最多与联合价值打平。修复版在 \Nb{vdn_dec} 次决策中只有 \Nb{vdn_dis} 次与联合价值不同 \ex{f17}；值分解的两次完整实验 \Nb{vdn4_final}、\Nb{v7_final} 对基线 \Nb{base_final} \ex{b8}\ex{b10}。}
+
+\begin{theorem}[计数式探索在已解决状态上永不停止]\label{thm:ucb}
+考虑节点 $s$ 上的 UCB 选择：子节点 $a$ 的指标 $I(a)=Q(s,a)+c\sqrt{\ln N(s)/n(s,a)}$，$c>0$，$Q\in[-1,1]$。虚拟子节点 $v$ 的 $Q_v\in[-1,1]$ 与 $n_v\ge1$ 固定（实现中为 \Nb{virt_q} 与 \Nb{virt_n}），在 $s$ 被标记为动作已穷尽之前一直存在，选中 $v$ 即一次 LLM 展开。
+设除通过 $v$ 的展开外，$s$ 的真实子节点只增加有限次。若 $N(s)\to\infty$ 且 $s$ 从不被标记为已穷尽，则 $v$ 被选中无穷多次。
+\end{theorem}
+\begin{proof}[证明梗概（完整证明见附录~\ref{app:proofs}）]
+反设 $v$ 只被选中有限次，则此后真实子节点集合有限（设 $K$ 个）。计数 $m\ge4n_v$ 的子节点要胜过 $v$，需 $1+c\sqrt{\ln N}/(2\sqrt{n_v})\ge-1+c\sqrt{\ln N}/\sqrt{n_v}$，即 $\ln N\le16n_v/c^2$。
+所以 $N>\exp(16n_v/c^2)$ 后只有计数小于 $4n_v$ 的子节点能被选中，至多再选 $4n_vK$ 次，与 $N(s)\to\infty$ 矛盾。
+\end{proof}
+\begin{corollary}[预算泄漏无界]\label{cor:leak}
+结合定理~\ref{thm:prune}：在已认证状态 $s$ 上的每次 LLM 展开只能加入离开 $s$ 的边，不改变任何状态的 $U$；若 $s$ 被访问无穷多次而不被关闭，浪费在它上面的 LLM 调用无穷多。
+\end{corollary}
+\role{形式化“预算泄漏”：计数式探索需要一个外部的停止信号，这就是组件 B 的证书。经验对应：\Nb{leak_base}/\allowbreak\Nb{leak_L4}/\allowbreak\Nb{leak_v5} 的展开落在已解决状态；失败中撞上限 \Nb{capfail_base}、\Nb{capfail_L4}、\Nb{capfail_v5} \ex{f9}。}
+
+\section{上下界与证书}
+
+\begin{lemma}[上界单调]\label{lem:ub}
+在 \ref{as:det}--\ref{as:sound} 下，$\dstar(s)\le U_t(s)$，且 $U_{t+1}\le U_t$。
+\end{lemma}
+\begin{proof}记忆中长为 $U_t(s)$ 的路由 \ref{as:sound} 是真实路线；记忆只增不删，最短路只会变短。\end{proof}
+
+\begin{definition}[下界]\label{def:lb}
+令 $b(u)=\max\{h(u),\ell(u)\}$（$u$ 不是带标注的起点时 $\ell(u)=-\infty$），
+\[
+L_t(s)=\max_{u:\ \delta_{G_t}(u,s)<\infty}\bigl[\,b(u)-\delta_{G_t}(u,s)\,\bigr].
+\]
+它包含 $u=s$ 一项，故 $L_t\ge h\ge0$。实现只用起点标注（$h\equiv0$）；把已认证状态 $s$ 的证书沿记忆最短路线传给后继，正是这一定义中的传播。
+\end{definition}
+
+\begin{lemma}[下界传播]\label{lem:lb}
+在 \ref{as:det} 下，$T(s,a)=s'\in\cS\Rightarrow\dstar(s')\ge\dstar(s)-1$；若 $s'$ 可在 $k$ 步真实转移内从 $s$ 到达，则 $\dstar(s')\ge\dstar(s)-k$。
+因此在 \ref{as:det}--\ref{as:lb} 下 $L_t\le\dstar$，并且 $L_t$ 关于 $t$ 单调不减。
+\end{lemma}
+\begin{proof}
+$\dstar(s)\le1+\dstar(s')$，再归纳。若 $\delta_{G_t}(u,s)=k<\infty$，由 \ref{as:sound} $s$ 可在 $k$ 步真实转移内从 $u$ 到达，故 $\dstar(s)\ge\dstar(u)-k\ge b(u)-k$（\ref{as:lb}）。
+记忆只增不删使 $\delta_{G_t}(u,s)$ 不增、可用的 $u$ 不减，所以 $L_t$ 不减。
+\end{proof}
+
+\begin{definition}[已认证集合] $\cC_t=\{s:\ U_t(s)=L_t(s)<\infty\}$。\end{definition}
+
+\begin{theorem}[证书即 Bellman 最优值，且永久有效]\label{thm:cert}
+在 \ref{as:det}--\ref{as:lb} 下，若 $s\in\cC_t$，则 (i) $\dstar(s)=U_t(s)$，即 $\Vstar(s)=V_t(s)$；(ii) 按 $V_t$ 贪心行动，从 $s$ 恰好 $\dstar(s)$ 步真实到达 $g$；(iii) 对所有 $t'\ge t$，$s\in\cC_{t'}$ 且 $U_{t'}(s)=\dstar(s)$。
+\end{theorem}
+\begin{proof}
+(i) $L_t(s)\le\dstar(s)\le U_t(s)=L_t(s)$（引理~\ref{lem:ub}、\ref{lem:lb}）。(ii) 贪心边使 $U_t$ 每步下降 $1$（引理~\ref{lem:vi}），沿记忆边 $U_t(s)$ 步到达 $g$；由 \ref{as:det}--\ref{as:sound} 真实执行经过同样的状态。
+(iii) $\dstar(s)\le U_{t'}(s)\le U_t(s)=L_t(s)\le L_{t'}(s)\le\dstar(s)$，全部取等。
+\end{proof}
+\begin{corollary}[由真实执行得到的证书，不需要 \ref{as:sound}]\label{cor:exec}
+在 \ref{as:det} 与 \ref{as:lb} 下，若一次真实执行 $s_0,s_1,\dots,s_L=g$ 恰好用了 $L=\ell(s_0)$ 步，则对每个 $k$ 有 $\dstar(s_k)=L-k$。
+\end{corollary}
+\begin{proof}后缀是长 $L-k$ 的真实路线，故 $\dstar(s_k)\le L-k$；又 $L=\ell(s_0)\le\dstar(s_0)\le k+\dstar(s_k)$，故 $\dstar(s_k)\ge L-k$。\end{proof}
+\role{证书的正确性来自真实执行，而不依赖 LLM 的预测。实现取记忆中的贪心路线：其上 $U_t(s_k)=\ell-k\le L_t(s_k)$，所以它是 $\cC_t$ 的子集；
+三次带认证的运行中，证书集合与真实执行的最优状态完全相同（\Nb{v5c_certs}、\Nb{v5c2_certs}、\Nb{L4c_certs} 条），全部 \Nb{chk_certs_all} 条与 BFS 一致 \ex{f13}。}
+
+\begin{theorem}[剪枝无损]\label{thm:prune}
+设 \ref{as:det}--\ref{as:lb}，$C\subseteq\cC_t$，$E^{+}$ 是任意一组真实转移，$\Out(C)=\{(s,a,s')\in E^{+}:\ s\in C\}$。则对所有 $x$，
+\[
+\delta_{G_t\cup E^{+}}(x,g)=\delta_{G_t\cup(E^{+}\setminus\Out(C))}(x,g).
+\]
+\end{theorem}
+\begin{proof}[证明梗概（完整证明见附录~\ref{app:proofs}）]
+删边只会让距离变长，只需证另一方向。取全图中 $x$ 到 $g$ 的最短路 $P$，令 $s$ 为 $P$ 上第一个属于 $C$ 的状态（若无，$P$ 不用 $\Out(C)$ 的边）。$s$ 之前的前缀不用 $\Out(C)$ 的边；
+后缀是真实路线，长度至少 $\dstar(s)$；把后缀换成记忆中从 $s$ 出发、长为 $\dstar(s)$ 的路线（定理~\ref{thm:cert}），得到不更长、且不用 $\Out(C)$ 的路。
+\end{proof}
+\role{在已认证状态上停止调用 LLM，不会让任何状态能找到的最短路线变差；与定理~\ref{thm:ucb} 合起来：停止探索既必要又无损。数据：第一次运行拿掉 \Nb{v5c_vremoved} 个虚拟子节点、接入 \Nb{v5c_spliced} 条记忆边 \ex{d4}。}
+
+\section{修正的保证}
+
+\begin{proposition}[编译的修正绕过提议者]\label{prop:compile}
+若评审在 $s$ 上给出的修正动作 $a$（或计划中的一步）是真实转移，该修正之后被算法 2 处理（即其后还有一次想象；若它是计划中的一步，计划中它之前的各步也都是真实转移），且验证器在这些步上完备，则 $(s,a,T(s,a))$ 以概率 $1$ 进入 $\cE_{t+1}$，与 $\pi$ 无关。于是产生边的过程的支撑变为 $\operatorname{supp}\pi\cup\operatorname{supp}\kappa$。
+\end{proposition}
+\begin{proof}由算法 2：已知边直接沿用；否则检查通过（完备）、预测为真实后继（完备），写入记忆。整个过程不调用 $\pi$。\end{proof}
+\begin{corollary}[突破支撑限制]\label{cor:break}
+在定理~\ref{thm:support} 的割集 $\cB$ 上，若每次评审以至少 $\eta$ 的条件概率在某个 $b\in\cB$ 上给出 $\Astar(b)$ 中的修正，这些修正都满足命题~\ref{prop:compile} 的处理条件，且验证器在其上完备，则 $R$ 次评审后记忆含有从 $\cB$ 出发的最优边的概率至少 $1-(1-\eta)^R$，与 $\pi$ 无关。
+\end{corollary}
+\role{把“说了不等于做了”变成“说了就进入候选”。漏斗数据：只写进提示 \Nb{f_v2_added}$\to$\Nb{f_v2_executed_edges}，定向展开 \Nb{f_v3_directed_expansions}$\to$\Nb{f_v3_executed_edges}，编译后 \Nb{f_v4_directed_expansions}$\to$\Nb{f_v4_executed_edges} \ex{f7}；
+验证器的经验性质：可靠，记忆边 \Nb{chk_edges_all} 条全部为真 \ex{f12}；不完备，\Nb{rej_n} 次否决中 \Nb{rej_false} 次误拒合法动作（多为交接）\ex{f8}。}
+
+\begin{theorem}[修正单调、不倒退、有限次改进]\label{thm:mono}
+在 \ref{as:det}--\ref{as:sound} 下：(i) 加入通过验证的计划边不会使任何状态的 $U$ 变大；(ii) 从 $s_0$ 的贪心执行长度等于 $U_t(s_0)$，因此执行路线的长度只在 $U_t(s_0)$ 严格下降时改变，而且只会变短；
+(iii) 各次执行的路线长度单调不增；(iv) 自 $U_t(s_0)$ 首次有限起，它至多严格下降 $U(s_0)-\dstar(s_0)$ 次。
+\end{theorem}
+\begin{proof}(i) 引理~\ref{lem:ub}。(ii) 命题~\ref{prop:joint}：贪心执行长度为 $U_t(s_0)$，平局时可能换成等长的另一条路线，长度不变。(iii) 由 (i)(ii)。(iv) $U_t(s_0)$ 是整数、不增、下界为 $\dstar(s_0)$（引理~\ref{lem:ub}）。\end{proof}
+\role{错误的修正最多浪费几次验证调用，不会让执行变差（以 \ref{as:sound} 为前提）。注意：它不保证收敛到最优，后者取决于提议与评审能否给出最优路线上的转移。
+\textbf{本大纲对原陈述的修正：}原写法“计划只有在严格降低 $U(x)$ 时才改变 $x$ 处的贪心选择”在平局时不成立（新边可能给出等长的替代），改为关于执行长度的陈述 (ii)。}
+
+\begin{theorem}[多步计划的一轮修复]\label{thm:oneround}
+设 \ref{as:det}--\ref{as:sound}，验证器在计划各步上可靠且完备。若在一次执行 $\tau$（状态依次为 $s_0,\dots,s_L$）之后还有下一次执行，评审给出从 $\tau$ 的前缀状态 $s_j$ 出发、长为 $\dstar(s_j)\le8$ 的真实路线作为计划，且 $j+\dstar(s_j)=\dstar(s_0)$，
+则 VerifyPlan 与价值迭代之后 $U(s_0)=\dstar(s_0)$，下一次执行是最优的。
+\end{theorem}
+\begin{proof}
+$\tau$ 沿记忆边执行，前缀 $s_0\to s_j$ 的 $j$ 条边都在记忆中。VerifyPlan 逐步沿用已知边或在完备、可靠的验证下写入真实转移，从不在途中停下，于是记忆含有长 $j+\dstar(s_j)=\dstar(s_0)$ 的路线，
+$U(s_0)\le\dstar(s_0)$；结合引理~\ref{lem:ub} 取等。下一次执行沿贪心路线，长度为 $U(s_0)$（定理~\ref{thm:mono}）。
+\end{proof}
+\role{说明多步计划为什么能在执行次数有限时修好需要多次交接的 case：一次评审修好整条后缀。经验对应：探针 A 中 \Nb{prA_cases} 个多次交接 case 有 \Nb{prA_cases_optplan} 个至少得到一条最优计划 \ex{f1}；实例 case 25 \ex{d4}。}
+
+\begin{proposition}[修复深度下界]\label{prop:depth}
+记 $D_t=\min_{\rho}\bigl|\{k:\ \text{记忆中没有从 }s_k\text{ 到 }s_{k+1}\text{ 的边}\}\bigr|$，最小值取遍从 $s_0$ 出发的最优路线 $\rho=(s_0,\dots,s_L)$。
+若提议者不贡献最优路线上的边，每轮修复至多写入 $m$ 条边，则达到 $U(s_0)=\dstar(s_0)$ 至少需要 $\lceil D_t/m\rceil$ 轮。执行次数为 $E$ 时至多有 $E-1$ 轮修复，所以 $m=1$ 的逐步修复在 $D_t>E-1$ 时不可能完成，而一条至多 8 步的计划可以在一轮内完成。
+\end{proposition}
+\begin{proof}$U(s_0)=\dstar(s_0)$ 当且仅当记忆含有某条最优路线的全部步（\ref{as:sound}），即 $D=0$；每写入一条边，每条 $\rho$ 的缺失数至多减一，故 $D$ 至多减一。第 $e$ 次执行后的评审只能影响第 $e+1$ 次执行。\end{proof}
+\role{解释逐人修正为何在需要多次交接的 case 上不够：逐人修正挂在已执行的状态上，第一处修正改变路线后，后面的修正对不上新状态，等效的 $m$ 很小。经验：多次交接 case 逐人修正 \Nb{L4_h2}/\allowbreak\Nb{n_h2}，\Csq \Nb{v5c_h2} 与 \Nb{v5c2_h2} \ex{c9}\ex{d4}\ex{d5}。这是观察而非定理。}
+
+\section{互补与推广}
+
+\begin{proposition}[互补性的乘法模型]\label{prop:mult}
+设一个失败 case 被修复当且仅当产生正确修正（概率 $p$）且预算足以验证并执行它（概率 $q$），两者独立。组件 A 把 $p$ 提高到 $p'$，组件 B 把 $q$ 提高到 $q'$。则
+\[
+\underbrace{p'q'-pq}_{\text{A+B}}=\underbrace{(p'-p)q}_{\text{A}}+\underbrace{p(q'-q)}_{\text{B}}+(p'-p)(q'-q),
+\]
+交互项为正。
+\end{proposition}
+\begin{proof}展开即得。\end{proof}
+\role{这是解释 2$\times$2 的风格化模型，不预测大小：在逐人修正（\Nb{L4_final}）之上，单加多步修正 +\Nb{gain_A}，单加认证 +\Nb{gain_B}，两者都加 +\Nb{gain_AB1}/+\Nb{gain_AB2}，观察到的交互项 \Nb{inter1}/\allowbreak\Nb{inter2} 为正 \ex{c9}\ex{c12}\ex{d3}\ex{d4}\ex{d5}。}
+
+\begin{proposition}[不用标注的可采纳下界]\label{prop:pdb}
+对方块子集 $K$，投影问题 $M_K$（同样的机械臂与规则，只保留 $K$ 中的方块）满足 $\dstar_{M_K}(\mathrm{proj}_K s)\le\dstar(s)$。因此 $h_{\mathrm{PDB}}(s)=\max_K\dstar_{M_K}(\mathrm{proj}_Ks)$ 可采纳，前述结论在 $h=h_{\mathrm{PDB}}$、不用标注时全部成立。
+\end{proposition}
+\begin{proof}[证明梗概（完整证明见附录~\ref{app:proofs}）]把一条最优路线的每一步投影到 $K$：搬动 $K$ 外方块的机械臂改为等待。投影后的一步要么合法，要么是空步（删去）；合法性的每条约束在 $M_K$ 中都更弱。所以得到 $M_K$ 中不更长的路线。\end{proof}
+\role{回应“依赖标注”的质疑。离线数据：两两模式数据库在 \Nb{pdb_tight_total} 个状态中 \Nb{pdb_tight_n} 个精确（\Nb{pdb_tight}），可认证 \Nb{pdb_v5c_free}/\allowbreak\Nb{pdb_v5c2_free}/\allowbreak\Nb{pdb_L4c_free} 个（标注版 \Nb{pdb_v5c_label}/\allowbreak\Nb{pdb_v5c2_label}/\allowbreak\Nb{pdb_L4c_label}），零错误；尚未在线运行 \ex{f15}。}
+
+\begin{remark}[与 COMA 的关系]COMA 的反事实优势需要枚举智能体的动作并作为梯度信号；这里评审直接用语言提出反事实动作 $a_i'$，再由验证与 Bellman 评估在图上精确打分。两者思路相近，并不等价。\end{remark}
+\begin{remark}[$\varepsilon$-认证]若 $U_t(s)-L_t(s)\le\varepsilon$，记忆中的路线至多比最优多 $\varepsilon$ 步，因为 $U_t-\dstar\le U_t-L_t$。可用于近似下界或预算更紧的场景。\end{remark}
+\begin{remark}[理论与实现的差距]\ref{as:sound} 依赖验证器可靠，实测成立 \ex{f12}；验证器不完备 \ex{f8} 只会让修正少进入记忆，不影响定理 4、5、7 的正确性，但会削弱推论~\ref{cor:break} 与定理~\ref{thm:oneround} 的前提；记忆只增不删在全部运行中成立（没有纠错记录）。\end{remark}
+
+% ================================================================ Part 3
+\part{已有实验清单}
+
+\section{总览}
+本部分整理到 \Nb{spend_asof} 为止的全部实验，共 \ref*{ex:f17} 项，分六条线：（a）基线复现 6 项，（b）VDN 线 10 项，（c）LangMARL 线 12 项，（d）价值认证 6 项，（e）其他对照 6 项，（f）探针与离线诊断 17 项。
+每项给出目的、配置、代号（对照见附录~\ref{app:codes}）、关键结果、状态与论文中的角色。除标“记录”的条目外，数字都由脚本从批次数据重算。
+gpt 指 \Nb{llm}（温度 1、推理强度 low，11 月 24 日起）；ds 指 deepseek-v4-flash（温度 0，7--11 月），两个模型的采样条件不同，只在同一模型内比较。
+“热启动”指从某个完整实验在某难度之前的记忆快照出发，只跑一个难度，与原完整实验逐 case 配对；“a:b”表示只有本方做到 a 个、只有对照做到 b 个。
+
+\newcommand{\invhead}{%
+\toprule
+编号 & 实验与目的 & 配置与代号 & 关键结果 & 状态 & 论文中的角色 \\
+\midrule}
+\newcolumntype{Z}{L{0.75cm}L{3.3cm}L{3.0cm}L{4.55cm}L{0.9cm}L{2.55cm}}
+
+\subsection{（a）基线复现}
+{\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{Z}
+\invhead
+\endhead
+\exitem{a1} & 基线完整实验：复现 MLAQ，作为全部比较的基准 & gpt；\Nb{n_cases} 例，d1--d6，空记忆；\texttt{base-full} &
+首优 \Nb{base_first}，终优 \Nb{base_final}；调用 \Nb{base_callsfmt}；撞上限 \Nb{base_capraw}；多次交接 \Nb{base_h2}/\allowbreak\Nb{n_h2}，交接 case 共 \Nb{base_hand}/\allowbreak\Nb{n_hand} & 完成 & 正文 §7.2 主表基线；§4 诊断的数据源 \\
+\exitem{a2} & 冒烟与试点：确认接口与流程 & gpt；冒烟 d1 一例，试点 d1、d2 各五例；\texttt{base-smoke}、\texttt{base-pilot} &
+冒烟 \Nb{sm_smokebase_final}/\allowbreak\Nb{sm_smokebase_n}；试点首优 \Nb{sm_pilot_first}/\allowbreak\Nb{sm_pilot_n} & 完成 & 不用（流程验证） \\
+\exitem{a3} & 基线重跑：同一快照的噪声底 & gpt；热启动 d\Nb{ws_rep_ds}，\Nb{ws_rep_n} 例；\texttt{base-rep-ws} &
+终优 \Nb{ws_rep_f} 对 \Nb{ws_rep_rf}（\Nb{ws_rep_w}:\Nb{ws_rep_l}） & 完成 & 附录（说明配对比较的噪声底） \\
+\exitem{a4} & 基线完整实验两次（记录） & ds；\Nb{n_cases} 例，两组 &
+首优/终优 \Nb{dsmlaqone_first}/\allowbreak\Nb{dsmlaqone_final} 与 \Nb{dsmlaqtwo_first}/\allowbreak\Nb{dsmlaqtwo_final} & 记录 & 附录（跨模型参照；原始数据不在本机） \\
+\exitem{a5} & 基线部分批次（记录） & MiniMax-M3；\Nb{mmmlaq_n} 例 & 首优 \Nb{mmmlaq_first}，终优 \Nb{mmmlaq_final} & 部分 & 不用（部分批次、不同模型） \\
+\exitem{a6} & 厨房基线：Overcooked Forced Coordination 上的 MLAQ 与直接交互（记录） & ds；两回合，每回合 400 个网格步 &
+MLAQ 得分 \Nb{kitmlaq_score}（汤 \Nb{kitmlaq_soups}）；Act-only \Nb{kitact_score}；可行路线参照 \Nb{kit_ref_score}（\Nb{kit_ref_soups} 份汤） & 记录 & 第五部分：第二环境的起点 \\
+\bottomrule
+\end{longtable}}
+
+\subsection{（b）VDN 线}
+{\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{Z}
+\invhead
+\endhead
+\exitem{b1} & 早期 VDN（记录） & ds；旧制非标准样本 \Nb{dsvdnzero_n} 例 & 首优 \Nb{dsvdnzero_first}，终优 \Nb{dsvdnzero_final} & 记录 & 不用（非标准样本） \\
+\exitem{b2} & VDN v1：完整状态个体动作值分解，$Q_{\mathrm{tot}}=\sum_iQ_i$（记录） & ds；\Nb{n_cases} 例 & 首优 \Nb{dsvdnone_first}，终优 \Nb{dsvdnone_final}（同模型基线 \Nb{dsmlaqtwo_final}、\Nb{dsmlaqone_final}） & 记录 & 附录：在 ds 上看似有效，换模型不成立 \\
+\exitem{b3} & VDN 演化：v1.1 虚拟节点计数、v2 前身个体 UCB、v3 局部观测、v4 固定队友（记录） & ds；v3 为 \Nb{dsvdnthree_n} 例部分批次 &
+终优 \Nb{dsvdnoneone_final}、\Nb{dsvdntwo_final}、\Nb{dsvdnthree_final}、\Nb{dsvdnfour_final} & 记录 & 附录（VDN 线演化） \\
+\exitem{b4} & VDN 部分批次（记录） & MiniMax-M3；\Nb{mmvdn_n} 例 & 首优 \Nb{mmvdn_first}，终优 \Nb{mmvdn_final} & 部分 & 不用 \\
+\exitem{b5} & VDN v4 热启动：固定队友、只问一人 & gpt；d\Nb{ws_vdnfour_ds}，\Nb{ws_vdnfour_n} 例；\texttt{vdn4-ws} & 终优 \Nb{ws_vdnfour_f} 对 \Nb{ws_vdnfour_rf}（\Nb{ws_vdnfour_w}:\Nb{ws_vdnfour_l}） & 完成 & 附录：热启动看似有效，完整实验未复现 \\
+\exitem{b6} & VDN v5 热启动：可迁移的固定队友信用 & gpt；d\Nb{ws_vdnfive_ds}（d6 只跑 8 例），\Nb{ws_vdnfive_n} 例；\texttt{vdn5-ws} & 终优 \Nb{ws_vdnfive_f} 对 \Nb{ws_vdnfive_rf}（\Nb{ws_vdnfive_w}:\Nb{ws_vdnfive_l}） & 停止 & 不用（明显变差，被取代） \\
+\exitem{b7} & VDN v6 热启动：优先让能同一步交接的人出手 & gpt；d\Nb{ws_vdnsix_ds}，\Nb{ws_vdnsix_n} 例；\texttt{vdn6-ws} & 终优 \Nb{ws_vdnsix_f} 对 \Nb{ws_vdnsix_rf}（\Nb{ws_vdnsix_w}:\Nb{ws_vdnsix_l}） & 被取代 & 附录 \\
+\exitem{b8} & VDN 值分解完整实验（v4） & gpt；\Nb{n_cases} 例；\texttt{vdn4-full} & 首优 \Nb{vdn4_first}，终优 \Nb{vdn4_final}；对基线 \Nb{pw_vdn4_base}:\Nb{pl_vdn4_base}（\Nb{pp_vdn4_base}）；调用 \Nb{vdn4_callsfmt}（+\Nb{vdn4_calls_more}） & 完成 & 正文 §4、§7.3：原样移植的反例 \\
+\exitem{b9} & VDN v1 完整实验 & gpt；\texttt{vdn1-full} & 跑完 \Nb{sm_vdnone_n} 例后在 2 步 case 22 死循环（复制记忆路线时沿 $\sum_iQ_i$ 绕圈，无防环检查）；d1 \Nb{sm_vdnone_d1_final}/\allowbreak\Nb{sm_vdnone_d1_n}，d2 \Nb{sm_vdnone_d2_final}/\allowbreak\Nb{sm_vdnone_d2_n} & 停止 & 附录（说明停止原因） \\
+\exitem{b10} & VDN 修复版完整实验（v7）：个体探索 + 联合价值选路 & gpt；\Nb{n_cases} 例；\texttt{vdn7-full} & 首优 \Nb{v7_first}，终优 \Nb{v7_final}；对基线 \Nb{pw_v7_base}:\Nb{pl_v7_base}（\Nb{pp_v7_base}），对 v4 \Nb{pw_v7_vdn4}:\Nb{pl_v7_vdn4}；调用 \Nb{v7_callsfmt}（+\Nb{v7_calls_more}） & 完成 & 正文 §4、§7.3 \\
+\bottomrule
+\end{longtable}}
+
+\subsection{（c）LangMARL 线}
+{\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{Z}
+\invhead
+\endhead
+\exitem{c1} & LangMARL v1：集中评审给部分智能体写建议（记录） & ds；\Nb{n_cases} 例 & 首优 \Nb{dslmone_first}，终优 \Nb{dslmone_final}（同模型基线 \Nb{dsmlaqtwo_final}） & 记录 & 附录：语言路线在另一模型上也有效 \\
+\exitem{c2} & LangMARL v2：每次评审给每位智能体一条（记录） & ds；\Nb{n_cases} 例 & 首优 \Nb{dslmtwo_first}，终优 \Nb{dslmtwo_final} & 记录 & 附录 \\
+\exitem{c3} & 厨房 LangMARL v2（记录） & ds；Forced Coordination，首汤即停一批、400 步两批 & 首汤即停 \Nb{kitlmfirst_score}；400 步 \Nb{kitlmone_score} 与 \Nb{kitlmtwo_score}（同图 MLAQ \Nb{kitmlaq_score}） & 记录 & 第五部分：厨房上目前无差异 \\
+\exitem{c4} & 独立 LangMARL 原项目（记录） & ds；Forced Coordination，每配置两轮 & 团队回报 \Nb{indflash_score}、思考版 \Nb{indthink_score}、policyfix \Nb{indpolicy_score}、replyfix \Nb{indreply_score} & 记录 & 不用（不同框架，仅参照） \\
+\exitem{c5} & v2 热启动：建议只写进提示 & gpt；d\Nb{ws_lmtwo_ds}，\Nb{ws_lmtwo_n} 例；\texttt{lm2-ws} & 终优 \Nb{ws_lmtwo_f} 对 \Nb{ws_lmtwo_rf}（\Nb{ws_lmtwo_w}:\Nb{ws_lmtwo_l}）；漏斗 \Nb{f_v2_added}$\to$\Nb{f_v2_prompt_uses}$\to$\Nb{f_v2_new_edges}$\to$\Nb{f_v2_executed_edges} & 完成 & 正文 §4、§7.4（只进提示的漏斗） \\
+\exitem{c6} & v3 热启动：按建议定向展开（仍由对话决定） & gpt；d\Nb{ws_lmthree_ds}，\Nb{ws_lmthree_n} 例；\texttt{lm3-ws} & 终优 \Nb{ws_lmthree_f} 对 \Nb{ws_lmthree_rf}（\Nb{ws_lmthree_w}:\Nb{ws_lmthree_l}）；定向展开 \Nb{f_v3_directed_expansions}$\to$新转移 \Nb{f_v3_new_edges}$\to$执行 \Nb{f_v3_executed_edges} & 完成 & 正文 §7.4 \\
+\exitem{c7} & LangMARL 式评审完整实验（v3） & gpt；\Nb{n_cases} 例；\texttt{lm3-full} & 首优 \Nb{L3_first}，终优 \Nb{L3_final}；对基线 \Nb{pw_L3_base}:\Nb{pl_L3_base}（\Nb{pp_L3_base}）；调用 \Nb{L3_callsfmt} & 完成 & 正文 §7.2、§7.3（语言路线基线） \\
+\exitem{c8} & v4 热启动：建议编译为验证过的联合动作 & gpt；d\Nb{ws_lmfour_ds}，\Nb{ws_lmfour_n} 例；\texttt{lm4-ws} & 终优 \Nb{ws_lmfour_f} 对 \Nb{ws_lmfour_rf}（\Nb{ws_lmfour_w}:\Nb{ws_lmfour_l}）；漏斗 \Nb{f_v4_directed_expansions}$\to$\Nb{f_v4_new_edges}$\to$\Nb{f_v4_executed_edges} & 完成 & 附录；漏斗进 §7.4 \\
+\exitem{c9} & 逐人修正完整实验（v4） & gpt；\Nb{n_cases} 例；\texttt{lm4-full} & 首优 \Nb{L4_first}，终优 \Nb{L4_final}；对基线 \Nb{pair_L4_base}，对 v3 \Nb{pair_L4_L3}（\Nb{pp_L4_L3}）；多次交接 \Nb{L4_h2}/\allowbreak\Nb{n_h2}；调用 \Nb{L4_callsfmt} & 完成 & 正文 §7.2、§7.3、§7.6（2$\times$2 一格） \\
+\exitem{c10} & v5 冒烟：多步计划路径 & gpt；4 步 case 25--27；\texttt{lm5-smoke} & 终优 \Nb{sm_vfivesmoke_final}/\allowbreak\Nb{sm_vfivesmoke_n}；case 25 首次评审即给出 4 步最优计划 & 完成 & 不用（流程验证） \\
+\exitem{c11} & v5 热启动：多步修正计划 & gpt；d\Nb{ws_lmfive_ds}，\Nb{ws_lmfive_n} 例；\texttt{lm5-ws} & 终优 \Nb{ws_lmfive_f} 对 \Nb{ws_lmfive_rf}（\Nb{ws_lmfive_w}:\Nb{ws_lmfive_l}）；交接 case \Nb{fc_v5ws_h}/\allowbreak\Nb{fc_v5ws_nh} 对 \Nb{fc_v5ws_refh}；撞上限 \Nb{ws_lmfive_cap} 对 \Nb{ws_lmfive_rcap} & 完成 & 附录；§7.9 公平性对照的参照 \\
+\exitem{c12} & 多步修正完整实验（v5） & gpt；\Nb{n_cases} 例；\texttt{lm5-full} & 首优 \Nb{v5_first}，终优 \Nb{v5_final}；对逐人修正 \Nb{pair_v5_L4}（\Nb{pp_v5_L4}）；多次交接 \Nb{v5_h2}/\allowbreak\Nb{n_h2}；\Nb{v5_fail} 个失败全部撞上限 & 完成 & 正文 §7.6、§7.7 \\
+\bottomrule
+\end{longtable}}
+
+\subsection{（d）价值认证}
+{\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{Z}
+\invhead
+\endhead
+\exitem{d1} & 原版 MLAQ + 认证热启动 & gpt；d\Nb{ws_mcert_ds}，\Nb{ws_mcert_n} 例；\texttt{base-cert-ws} & 终优 \Nb{ws_mcert_f} 对 \Nb{ws_mcert_rf}（\Nb{ws_mcert_w}:\Nb{ws_mcert_l}）；调用 \Nb{ws_mcert_d4_callchg}/\allowbreak\Nb{ws_mcert_d5_callchg}；撞上限 \Nb{ws_mcert_cap} 对 \Nb{ws_mcert_rcap} & 完成 & 附录：认证单独加在原版上不省调用 \\
+\exitem{d2} & 逐人修正 + 认证热启动 & gpt；d\Nb{ws_lmfourcert_ds}，\Nb{ws_lmfourcert_n} 例；\texttt{lm4-cert-ws} & 终优 \Nb{ws_lmfourcert_f} 对 \Nb{ws_lmfourcert_rf}（\Nb{ws_lmfourcert_w}:\Nb{ws_lmfourcert_l}）；调用 \Nb{ws_lmfourcert_d4_callchg}/\allowbreak\Nb{ws_lmfourcert_d5_callchg}；撞上限 \Nb{ws_lmfourcert_cap} 对 \Nb{ws_lmfourcert_rcap} & 完成 & 附录 \\
+\exitem{d3} & 逐人修正 + 认证完整实验 & gpt；\Nb{n_cases} 例；\texttt{lm4-cert-full} & 首优 \Nb{L4c_first}，终优 \Nb{L4c_final}；对逐人修正 \Nb{pair_L4c_L4}（\Nb{pp_L4c_L4}）；调用 \Nb{L4c_callsfmt}（$-$\Nb{L4c_save_L4}）；撞上限 \Nb{L4c_capraw} & 完成 & 正文 §7.6（2$\times$2 一格） \\
+\exitem{d4} & \Csq 完整实验（第一次） & gpt；\Nb{n_cases} 例；\texttt{c2-full-1} & 首优 \Nb{v5c_first}，终优 \Nb{v5c_final}；调用 \Nb{v5c_callsfmt}；撞上限 \Nb{v5c_capraw}；多次交接 \Nb{v5c_h2}/\allowbreak\Nb{n_h2}；对基线 \Nb{pair_v5c_base}，对逐人修正 \Nb{pair_v5c_L4}，对 +多步 \Nb{pair_v5c_v5} & 完成 & 正文主结果 \\
+\exitem{d5} & \Csq 完整实验（第二次） & gpt；\Nb{n_cases} 例；\texttt{c2-full-2} & 首优 \Nb{v5c2_first}，终优 \Nb{v5c2_final}；调用 \Nb{v5c2_callsfmt}；多次交接 \Nb{v5c2_h2}/\allowbreak\Nb{n_h2}；对第一次 \Nb{pair_v5c2_v5c}（\Nb{pp_v5c2_v5c}） & 完成 & 正文主结果（重复） \\
+\exitem{d6} & 认证冒烟与种子：热启动前按源批次重建证书 & gpt；两次冒烟；\path{seed_certificates.py} & 证书写入正常；种子证书与精确 BFS 距离一致 & 完成 & 不用（流程验证） \\
+\bottomrule
+\end{longtable}}
+
+\subsection{（e）其他对照}
+{\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{Z}
+\invhead
+\endhead
+\exitem{e1} & 排除已知动作：展开时禁用记忆中已有的联合动作 & gpt；d\Nb{ws_exk_ds}，\Nb{ws_exk_n} 例；\texttt{exk-ws} & 终优 \Nb{ws_exk_f} 对 \Nb{ws_exk_rf}（\Nb{ws_exk_w}:\Nb{ws_exk_l}） & 完成 & 附录：只禁止重复提议不能解决预算泄漏，需要证书 \\
+\exitem{e2} & 公平性对照：把对话提示中“目标面板必须为空”改为与环境一致 & gpt；d\Nb{ws_tipfix_ds}，\Nb{fc_tipfix_n} 例；\texttt{tipfix-ws} & 终优 \Nb{fc_tipfix_final} 对 \Nb{fc_tipfix_reffinal}（\Nb{fc_tipfix_w}:\Nb{fc_tipfix_l}）；交接 case \Nb{fc_tipfix_h}/\allowbreak\Nb{fc_tipfix_nh} 对 \Nb{fc_tipfix_refh} & 完成 & 正文 §7.9 \\
+\exitem{e3} & 公平性对照：删去评审提示中的交接规则 & gpt；d\Nb{ws_nohint_ds}，\Nb{fc_nohint_n} 例；\texttt{nohint-ws} & 终优 \Nb{fc_nohint_final} 对 \Nb{fc_nohint_reffinal}（\Nb{fc_nohint_w}:\Nb{fc_nohint_l}）；交接 case \Nb{fc_nohint_h}/\allowbreak\Nb{fc_nohint_nh} 对 \Nb{fc_nohint_refh} & 完成 & 正文 §7.9 \\
+\exitem{e4} & 公平基线完整实验：只改正对话提示中“目标面板必须为空”的规则，其余同基线；作为主表中更公平的基线 & gpt；\Nb{n_cases} 例，d1--d6，空记忆；\texttt{fb-full}；12/03--12/04 & 首优 \Nb{fb_first}，终优 \Nb{fb_final}，对基线 \Nb{pw_fb_base}:\Nb{pl_fb_base}（\Nb{pp_fb_base}）；多次交接 \Nb{fb_h2}/\allowbreak\Nb{n_h2}；调用 \Nb{fb_callsfmt}；撞上限 \Nb{fb_capraw}。\Csq 对它 \Nb{pw_v5c_fb}:\Nb{pl_v5c_fb}、\Nb{pw_v5c2_fb}:\Nb{pl_v5c2_fb}（\Nb{pp_v5c_fb}）。输给基线的 \Nb{pl_fb_base} 个全不需交接，各多一步 & 完成 & 正文表 6、§7.9 \\
+\exitem{e5} & 补测开发中没有用过的 \Nb{lib_untested} 个 case（\Nb{lib_untested_per_d}）：每个难度从源完整实验跑完前 \Nb{lib_cap} 个时的快照出发 & gpt；基线、公平基线、\Csq 两次各一次；\texttt{ext47} & 终优：基线 \Nb{n47_base_final}，公平基线 \Nb{n47_fb_final}，\Csq \Nb{n47_v5c_final}/\allowbreak\Nb{n47_v5c2_final}；\Csq 对公平基线 \Nb{pwn47_v5c_fb}:\Nb{pln47_v5c_fb}、\Nb{pwn47_v5c2_fb}:\Nb{pln47_v5c2_fb}（不显著）；多次交接 \Nb{n47_hsize2} 个中 \Nb{n47_base_hg2}/\allowbreak\Nb{n47_fb_hg2}/\allowbreak\Nb{n47_v5c_hg2}/\allowbreak\Nb{n47_v5c2_hg2}。全部 \Nb{lib_nongoal} 个：\Nb{all_base_final}/\allowbreak\Nb{all_fb_final}/\allowbreak\Nb{all_v5c_final}/\allowbreak\Nb{all_v5c2_final} & 完成 & 正文 §7.10（新增），表 11 \\
+\exitem{e6} & 12/02 接口故障与重跑：接口间歇返回空的流式回复，旧客户端当作回答 & 作废：公平基线第一次运行（77/\allowbreak\Nb{n_cases} 时中断）与当天 4、5 步补测；客户端改为空回复退避重试后重跑 & 作废批次空回复 \Nb{c02_share}（\Nb{c02_empty}/\allowbreak\Nb{c02_resp}）；重跑 \Nb{rerun_resp} 次回复，空回复 \Nb{rerun_empty}，重试 \Nb{rerun_retries}，放弃 \Nb{rerun_gaveup}；重跑花费约 \$\Nb{spend_rerun} & 完成 & 附录 F（复现） \\
+\bottomrule
+\end{longtable}}
+
+\subsection{（f）探针与离线诊断}
+{\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{Z}
+\invhead
+\endhead
+\exitem{f1} & 探针 A：评审能否给出多步修正计划（方案 1b） & gpt 单次调用；\Nb{prA_cases} 个多次交接 case、\Nb{prA_samples} 个样本；\texttt{probe-A} & \Nb{prA_cases_optplan}/\allowbreak\Nb{prA_cases} 个 case 至少一条最优计划（失败的 \Nb{prA_failed} 个中 \Nb{prA_failed_optplan} 个）；\Nb{prA_legal} 个样本合法 & 完成 & 正文 §5.2 的动机；定理 8 的经验对应 \\
+\exitem{f2} & 探针 B：跨 case 经验条目（方案 1c） & gpt 单次调用；必须交接状态各 \Nb{prB_nolesson_must_n} 样本；\texttt{probe-B} & 最优 \Nb{prB_nolesson_must_opt}（\Nb{prB_nolesson_must_optpct}）对加经验后 \Nb{prB_lesson_must_opt}（\Nb{prB_lesson_must_optpct}） & 完成 & 正文 §4：知识不缺；放弃 1c 的依据 \\
+\exitem{f3} & 探针 C：提议提示的消融 & gpt 单次调用；\texttt{probe-C} & 完整模板 \Nb{prC1_opt}/\allowbreak\Nb{prC1_n} 最优；对话式措辞 \Nb{prC2_opt}/\allowbreak\Nb{prC2_n}；删去占用面板例外行 \Nb{prC3_opt}/\allowbreak\Nb{prC3_n}、交接 \Nb{prC3_hand} & 完成 & 附录：公平性问题的来源 \\
+\exitem{f4} & 提议质量：VDN 固定队友单体请求 & VDN 修复版完整实验日志；\path{proposal_quality.py} & 单体请求 \Nb{pq_single_n} 次，\Nb{pq_single_room}（\Nb{pq_single_roompct}）落在有改进余地的状态，其中 \Nb{pq_single_roomopt} 次最优；每次 token 约为联合请求的 \Nb{pq_tok_ratio} 倍 & 完成 & 正文 §4 \\
+\exitem{f5} & 建议质量：逐人修正的定向展开 & 逐人修正完整实验日志；\path{advice_quality.py} & \Nb{aq_n} 次中 \Nb{aq_room}（\Nb{aq_roompct}）在有余地的状态，其中 \Nb{aq_roomopt}（\Nb{aq_roomoptpct}）最优、\Nb{aq_roomoptvf} 次是交接；\Nb{aq_invalid} 次不合法 & 完成 & 正文 §4 \\
+\exitem{f6} & 必须交接状态上的提议 & 基线与逐人修正完整实验 & 对话提议交接 \Nb{must_L4_dialog}（基线 \Nb{must_base_dialog}）；按建议拼出的动作 \Nb{must_L4_advice} & 完成 & 正文 §4（定理 1 的经验对应） \\
+\exitem{f7} & 建议漏斗 & 4、6 步热启动三个版本；方法页脚本 & 见表 4 & 完成 & 正文 §7.4（命题 6） \\
+\exitem{f8} & 检查器否决复核 & 逐人修正完整实验 & 否决 \Nb{L4_adv_rej}/\allowbreak\Nb{L4_adv_tried}（\Nb{L4_adv_rej_pct}）、加认证后 \Nb{L4c_adv_rej}/\allowbreak\Nb{L4c_adv_tried}；按精确规则 \Nb{rej_n} 次中 \Nb{rej_true} 次确实不合法 & 完成 & 正文 §6 注、§8：验证器不完备 \\
+\exitem{f9} & 预算泄漏与撞上限 & 完整实验日志；\path{certified_share.py} & 见表 5 & 完成 & 正文 §4、§7.5（定理 3） \\
+\exitem{f10} & 交接需求与标注核对 & 精确 BFS；\path{vf_requirement.py} & 交接 case \Nb{n_hand}（\Nb{n_h1}+\Nb{n_h2}）；标注 \Nb{label_ok}/\allowbreak\Nb{n_cases} 等于 BFS 最优 & 完成 & 正文 §3、§7.1 \\
+\exitem{f11} & 执行轨迹重放 & 六次完整实验；\path{verify_full_20261128.py} & \Nb{chk_replay_ok}/\allowbreak\Nb{chk_replay_total} 条一致 & 完成 & 正文 §7.8 \\
+\exitem{f12} & 记忆边可靠性（A2） & 六次完整实验的最终记忆 & \Nb{chk_edges_all} 条边、错误 \Nb{chk_edges_wrong}；无纠错记录 & 完成 & 正文 §7.8 \\
+\exitem{f13} & 证书核对 & 三次带认证的运行 & \Nb{chk_certs_ok}/\allowbreak\Nb{chk_certs_all} 正确；证书集合等于真实执行的最优状态 & 完成 & 正文 §7.8（定理 4） \\
+\exitem{f14} & 不用标注的简单下界 & 离线；\path{labelfree_bound_20261130.py} & 精确 \Nb{simple_tight}/\allowbreak\Nb{pdb_tight_total}（\Nb{simple_tightpct}）；可认证 \Nb{simple_free_one} 个，错误 \Nb{simple_wrong_one} & 完成 & 附录 \\
+\exitem{f15} & 两两模式数据库下界 & 离线；\path{labelfree_pdb_20261130.py} & 精确 \Nb{pdb_tight_n}/\allowbreak\Nb{pdb_tight_total}（\Nb{pdb_tight}）；可认证 \Nb{pdb_v5c_free}/\allowbreak\Nb{pdb_v5c2_free}/\allowbreak\Nb{pdb_L4c_free}，错误 0 & 完成 & 正文 §7.9（命题 11） \\
+\exitem{f16} & 机制：只加多步修正的失败 case & 完整实验日志 & \Nb{mech_n} 个全撞上限，\Nb{v5_fail_calls_lo}--\Nb{v5_fail_calls_hi} 次调用；\Csq 解出 \Nb{mech_v5c_ok}、\Nb{mech_v5c2_ok} 个，平均 \Nb{v5c_fail_calls_mean}、\Nb{v5c2_fail_calls_mean} 次 & 完成 & 正文 §7.7 \\
+\exitem{f17} & 值分解与联合价值的分歧 & VDN 修复版完整实验 & \Nb{vdn_dec} 次真实决策中 \Nb{vdn_dis} 次不同 & 完成 & 正文 §4（命题 2） \\
+\bottomrule
+\end{longtable}}
+
+\section{汇总表与图}
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{主结果（论文表 6）：\Nb{n_cases} 个 case 的完整实验，从空记忆开始}
+\begin{tabular}{L{4.6cm}C{0.9cm}C{0.9cm}C{1.3cm}C{1.3cm}C{0.9cm}C{1.1cm}C{1.1cm}}
+\toprule
+配置 & 首优 & 终优 & 多次交接 & LLM 调用 & 撞上限 & 输入 token & 输出 token \\
+\midrule
+基线 MLAQ & \Nb{base_first} & \Nb{base_final} & \Nb{base_h2} & \Nb{base_callsfmt} & \Nb{base_capraw} & \Nb{base_tokin} & \Nb{base_tokout} \\
+公平基线（改正提示规则） & \Nb{fb_first} & \Nb{fb_final} & \Nb{fb_h2} & \Nb{fb_callsfmt} & \Nb{fb_capraw} & \Nb{fb_tokin} & \Nb{fb_tokout} \\
+VDN 值分解 & \Nb{vdn4_first} & \Nb{vdn4_final} & \Nb{vdn4_h2} & \Nb{vdn4_callsfmt} & \Nb{vdn4_capraw} & \Nb{vdn4_tokin} & \Nb{vdn4_tokout} \\
+VDN 值分解（修复版） & \Nb{v7_first} & \Nb{v7_final} & \Nb{v7_h2} & \Nb{v7_callsfmt} & \Nb{v7_capraw} & \Nb{v7_tokin} & \Nb{v7_tokout} \\
+LangMARL 式评审（建议写进提示） & \Nb{L3_first} & \Nb{L3_final} & \Nb{L3_h2} & \Nb{L3_callsfmt} & \Nb{L3_capraw} & \Nb{L3_tokin} & \Nb{L3_tokout} \\
+逐人修正（编译为验证动作） & \Nb{L4_first} & \Nb{L4_final} & \Nb{L4_h2} & \Nb{L4_callsfmt} & \Nb{L4_capraw} & \Nb{L4_tokin} & \Nb{L4_tokout} \\
+逐人修正 + 认证 & \Nb{L4c_first} & \Nb{L4c_final} & \Nb{L4c_h2} & \Nb{L4c_callsfmt} & \Nb{L4c_capraw} & \Nb{L4c_tokin} & \Nb{L4c_tokout} \\
+逐人修正 + 多步修正 & \Nb{v5_first} & \Nb{v5_final} & \Nb{v5_h2} & \Nb{v5_callsfmt} & \Nb{v5_capraw} & \Nb{v5_tokin} & \Nb{v5_tokout} \\
+\textcolor{OursC}{\textbf{\Csq（第一次）}} & \Nb{v5c_first} & \textbf{\Nb{v5c_final}} & \textbf{\Nb{v5c_h2}} & \Nb{v5c_callsfmt} & \Nb{v5c_capraw} & \Nb{v5c_tokin} & \Nb{v5c_tokout} \\
+\textcolor{OursC}{\textbf{\Csq（第二次）}} & \Nb{v5c2_first} & \textbf{\Nb{v5c2_final}} & \textbf{\Nb{v5c2_h2}} & \Nb{v5c2_callsfmt} & \Nb{v5c2_capraw} & \Nb{v5c2_tokin} & \Nb{v5c2_tokout} \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\begin{minipage}{0.95\textwidth}\footnotesize
+多次交接：最优路线至少需要两次同一步交接的 \Nb{n_h2} 个 case 中解出的个数。token 为接口返回的真实用量，旧版本未记录（---）。数据：\ex{a1}\ex{e4}\ex{b8}\ex{b10}\ex{c7}\ex{c9}\ex{d3}\ex{c12}\ex{d4}\ex{d5}。
+\end{minipage}
+\end{table}
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{逐 case 配对符号检验（只有一方做到最优的 case 数）}
+\begin{tabular}{L{6.0cm}C{1.6cm}C{1.8cm}L{5.6cm}}
+\toprule
+比较 & 胜:负 & $p$ & 含义 \\
+\midrule
+\Csq 第一次 对 基线 & \Nb{pair_v5c_base} & \Nb{pp_v5c_base} & 总体提升 \\
+\Csq 第二次 对 基线 & \Nb{pair_v5c2_base} & \Nb{pp_v5c2_base} & 重复 \\
+公平基线 对 基线 & \Nb{pw_fb_base}:\Nb{pl_fb_base} & \Nb{pp_fb_base} & 改正提示规则 \\
+\Csq 第一次 对 公平基线 & \Nb{pw_v5c_fb}:\Nb{pl_v5c_fb} & \Nb{pp_v5c_fb} & 对更公平基线的提升 \\
+\Csq 第二次 对 公平基线 & \Nb{pw_v5c2_fb}:\Nb{pl_v5c2_fb} & \Nb{pp_v5c2_fb} & 重复 \\
+\Csq 第一次 对 逐人修正 & \Nb{pair_v5c_L4} & \Nb{pp_v5c_L4} & 两个组件合起来的增量 \\
+\Csq 第二次 对 逐人修正 & \Nb{pair_v5c2_L4} & \Nb{pp_v5c2_L4} & 重复 \\
+\Csq 第一次 对 + 多步修正 & \Nb{pair_v5c_v5} & \Nb{pp_v5c_v5} & 认证的增量（有修正时） \\
+\Csq 第二次 对 + 多步修正 & \Nb{pair_v5c2_v5} & \Nb{pp_v5c2_v5} & 重复 \\
+\Csq 第一次 对 + 认证 & \Nb{pair_v5c_L4c} & \Nb{pp_v5c_L4c} & 多步修正的增量（有认证时） \\
+\Csq 第二次 对 + 认证 & \Nb{pair_v5c2_L4c} & \Nb{pp_v5c2_L4c} & 重复 \\
++ 多步修正 对 逐人修正 & \Nb{pair_v5_L4} & \Nb{pp_v5_L4} & 单加修正不显著 \\
++ 认证 对 逐人修正 & \Nb{pair_L4c_L4} & \Nb{pp_L4c_L4} & 单加认证不显著 \\
+逐人修正 对 建议写进提示 & \Nb{pair_L4_L3} & \Nb{pp_L4_L3} & 编译为验证动作（唯一改动） \\
+\Csq 第二次 对 第一次 & \Nb{pair_v5c2_v5c} & \Nb{pp_v5c2_v5c} & 两次运行的差异 \\
+VDN 值分解 对 基线 & \Nb{pw_vdn4_base}:\Nb{pl_vdn4_base} & \Nb{pp_vdn4_base} & 原样移植更差 \\
+VDN 修复版 对 基线 & \Nb{pw_v7_base}:\Nb{pl_v7_base} & \Nb{pp_v7_base} & 原样移植无效 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[xbar, bar shift=0pt, width=0.52\textwidth, height=8.2cm, xmin=105, xmax=168, bar width=9pt,
+  ytick={1,2,3,4,5,6,7,8,9}, y dir=reverse, enlarge y limits=0.07,
+  yticklabels={{基线 MLAQ（\Nb{base_callsfmt}）},{公平基线（\Nb{fb_callsfmt}）},{VDN 值分解（\Nb{vdn4_callsfmt}）},{VDN 修复版（\Nb{v7_callsfmt}）},
+    {建议写进提示（\Nb{L3_callsfmt}）},{逐人修正（\Nb{L4_callsfmt}）},{+ 多步修正（\Nb{v5_callsfmt}）},
+    {\Csq 第一次（\Nb{v5c_callsfmt}）},{\Csq 第二次（\Nb{v5c2_callsfmt}）}},
+  yticklabel style={font=\small, align=right}, xlabel={最终达到最优步数的 case 数（共 \Nb{n_cases}）；括号内为 LLM 调用次数},
+  xlabel style={font=\small}, nodes near coords, nodes near coords style={font=\small}, xmajorgrids, axis x line*=bottom, axis y line*=left]
+\addplot[fill=gray!35, draw=gray!60] coordinates {(\Nx{base_finalraw},1) (\Nx{fb_finalraw},2)};
+\addplot[fill=gray!55, draw=gray!70] coordinates {(\Nx{vdn4_finalraw},3) (\Nx{v7_finalraw},4)};
+\addplot[fill=gray!35, draw=gray!60] coordinates {(\Nx{L3_finalraw},5)};
+\addplot[fill=blue!25, draw=blue!45] coordinates {(\Nx{L4_finalraw},6) (\Nx{v5_finalraw},7)};
+\addplot[fill=blue!65, draw=blue!80] coordinates {(\Nx{v5c_finalraw},8) (\Nx{v5c2_finalraw},9)};
+\end{axis}
+\end{tikzpicture}
+\caption{从原样移植到重新设计的阶梯（论文图 1）。灰：基线、公平基线、原样移植的值分解、只把建议写进提示；浅蓝：\Csq 的逐级重新设计；深蓝：\Csq。}
+\end{figure}
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{2$\times$2 消融（论文表 7）：在逐人修正之上加多步修正与认证}
+\begin{tabular}{L{3.0cm}L{5.6cm}L{6.6cm}}
+\toprule
+ & 无认证 & 有认证 \\
+\midrule
+无多步修正 & 终优 \Nb{L4_final}；多次交接 \Nb{L4_h2}；调用 \Nb{L4_callsfmt}；撞上限 \Nb{L4_capraw} & 终优 \Nb{L4c_final}；多次交接 \Nb{L4c_h2}；调用 \Nb{L4c_callsfmt}；撞上限 \Nb{L4c_capraw} \\
+有多步修正 & 终优 \Nb{v5_final}；多次交接 \Nb{v5_h2}；调用 \Nb{v5_callsfmt}；撞上限 \Nb{v5_capraw} & \textbf{终优 \Nb{v5c_final} / \Nb{v5c2_final}；多次交接 \Nb{v5c_h2} / \Nb{v5c2_h2}；调用 \Nb{v5c_callsfmt} / \Nb{v5c2_callsfmt}；撞上限 \Nb{v5c_capraw} / \Nb{v5c2_capraw}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=7.6cm, height=5.6cm, xmin=-0.3, xmax=1.3, xtick={0,1}, xticklabels={无认证,有认证}, ymin=146, ymax=164,
+  ylabel={最终最优（共 \Nb{n_cases}）}, ylabel style={font=\small}, legend style={font=\footnotesize, at={(1.04,0.5)}, anchor=west}, ymajorgrids]
+\addplot[mark=o, gray!70!black, thick] coordinates {(0,\Nx{L4_finalraw}) (1,\Nx{L4c_finalraw})};
+\addplot[mark=*, blue!75!black, thick] coordinates {(0,\Nx{v5_finalraw}) (1,\Nx{v5c_finalraw})};
+\addplot[only marks, mark=diamond*, mark size=3pt, blue!50] coordinates {(1,\Nx{v5c2_finalraw})};
+\legend{无多步修正,有多步修正（\Csq 第一次）,\Csq 第二次}
+\end{axis}
+\end{tikzpicture}
+\caption{交互图（论文图 5）：两条线不平行，交互项为正（命题 10）。}
+\end{figure}
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{建议漏斗（论文表 4）：4、6 步热启动，三个版本从同一份基线记忆出发}
+\begin{tabular}{L{5.4cm}C{1.8cm}C{2.2cm}C{1.9cm}C{1.9cm}}
+\toprule
+建议怎样进入搜索 & 写下的建议 & 进入提议 & 新转移 & 被执行 \\
+\midrule
+只写进提示 \ex{c5} & \Nb{f_v2_added} & \Nb{f_v2_prompt_uses}（出现在提示中） & \Nb{f_v2_new_edges} & \Nb{f_v2_executed_edges} \\
+定向展开、由对话决定 \ex{c6} & \Nb{f_v3_added} & \Nb{f_v3_directed_expansions}（定向展开） & \Nb{f_v3_new_edges} & \Nb{f_v3_executed_edges} \\
+编译为联合动作并验证 \ex{c8} & \Nb{f_v4_added} & \Nb{f_v4_directed_expansions}（直接验证） & \Nb{f_v4_new_edges} & \textbf{\Nb{f_v4_executed_edges}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{预算泄漏（论文表 5）}
+\begin{tabular}{L{4.4cm}L{5.4cm}L{5.0cm}}
+\toprule
+配置 & LLM 展开中落在已解决状态的比例 & 未达最优的 case 中撞上限的比例 \\
+\midrule
+基线 MLAQ & \Nb{leak_base}（\Nb{leak_base_n}） & \Nb{capfail_base} \\
+逐人修正 & \Nb{leak_L4}（\Nb{leak_L4_n}） & \Nb{capfail_L4} \\
++ 多步修正 & \Nb{leak_v5}（\Nb{leak_v5_n}） & \Nb{capfail_v5} \\
+\Csq 第一次 / 第二次 & \Nb{leak_v5c}（按设计，只核对机制生效） & 没有失败 / \Nb{capfail_v5c2} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{理论假设的逐条检验（论文表 8）}
+\begin{tabular}{L{4.0cm}L{6.6cm}L{4.4cm}}
+\toprule
+对象 & 检验与结果 & 支撑的结论 \\
+\midrule
+A1 确定性 & 全部 \Nb{chk_replay_total} 条执行轨迹用精确模拟器重放，\Nb{chk_replay_ok} 条一致 \ex{f11} & 全部定理的前提 \\
+A2 记忆可靠 & 六次运行最终记忆共 \Nb{chk_edges_all} 条边，错误 \Nb{chk_edges_wrong}；无纠错或删除记录 \ex{f12} & 引理 2、定理 4、5、7 \\
+A3 可采纳下界 & 标注 \Nb{label_ok}/\allowbreak\Nb{n_cases} 等于 BFS 最优 \ex{f10} & 引理 3、定理 4 \\
+证书 & \Nb{chk_certs_ok}/\allowbreak\Nb{chk_certs_all} 与 BFS 一致；集合等于真实执行的最优状态 \ex{f13} & 定理 4、推论 4.1 \\
+验证器完备性 & \Nb{rej_n} 次否决中 \Nb{rej_false} 次误拒合法动作 \ex{f8} & 推论 6.1、定理 8 的前提（部分不满足） \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{公平性对照（论文表 9）：4、5 步热启动，各 \Nb{fc_tipfix_n} 例，其中交接 case \Nb{fc_tipfix_nh} 个}
+\begin{tabular}{L{6.0cm}L{4.4cm}L{4.4cm}}
+\toprule
+对照 & 终优（胜:负） & 交接 case \\
+\midrule
+基线 MLAQ 改正提示规则 \ex{e2} & \Nb{fc_tipfix_final} 对 \Nb{fc_tipfix_reffinal}（\Nb{fc_tipfix_w}:\Nb{fc_tipfix_l}） & \Nb{fc_tipfix_h} 对 \Nb{fc_tipfix_refh} \\
+逐人修正删去评审中的交接规则 \ex{e3} & \Nb{fc_nohint_final} 对 \Nb{fc_nohint_reffinal}（\Nb{fc_nohint_w}:\Nb{fc_nohint_l}） & \Nb{fc_nohint_h} 对 \Nb{fc_nohint_refh} \\
+参照：+ 多步修正（原提示） \ex{c11} & \Nb{fc_v5ws_final} 对 \Nb{fc_v5ws_reffinal}（\Nb{fc_v5ws_w}:\Nb{fc_v5ws_l}） & \Nb{fc_v5ws_h} 对 \Nb{fc_v5ws_refh} \\
+\midrule
+公平基线完整实验（\Nb{n_cases} 例）\ex{e4} & \Nb{fb_final} 对 \Nb{base_final}（\Nb{pw_fb_base}:\Nb{pl_fb_base}） & 多次交接 \Nb{fb_h2} 对 \Nb{base_h2}（共 \Nb{n_h2}） \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{开发中没有用过的 \Nb{lib_untested} 个 case 与全部 \Nb{lib_nongoal} 个非目标起点（论文表 11）\ex{e5}}
+\begin{tabular}{L{3.4cm}C{0.9cm}C{0.9cm}C{1.3cm}C{1.2cm}C{1.0cm}|C{0.9cm}C{1.2cm}C{1.5cm}}
+\toprule
+ & \multicolumn{5}{c|}{开发中没有用过的 \Nb{lib_untested} 个} & \multicolumn{3}{c}{全部 \Nb{lib_nongoal} 个} \\
+配置 & 首优 & 终优 & 多次交接（\Nb{n47_hsize2}） & LLM 调用 & 撞上限 & 终优 & LLM 调用 & 对公平基线 \\
+\midrule
+基线 MLAQ & \Nb{n47_base_first} & \Nb{n47_base_final} & \Nb{n47_base_hg2} & \Nb{n47_base_callsfmt} & \Nb{n47_base_capraw} & \Nb{all_base_final} & \Nb{all_base_callsfmt} & \Nb{plall_fb_base}:\Nb{pwall_fb_base} \\
+公平基线 & \Nb{n47_fb_first} & \Nb{n47_fb_final} & \Nb{n47_fb_hg2} & \Nb{n47_fb_callsfmt} & \Nb{n47_fb_capraw} & \Nb{all_fb_final} & \Nb{all_fb_callsfmt} & --- \\
+\textcolor{OursC}{\textbf{\Csq（第一次）}} & \Nb{n47_v5c_first} & \textbf{\Nb{n47_v5c_final}} & \Nb{n47_v5c_hg2} & \Nb{n47_v5c_callsfmt} & \Nb{n47_v5c_capraw} & \textbf{\Nb{all_v5c_final}} & \Nb{all_v5c_callsfmt} & \Nb{pwall_v5c_fb}:\Nb{plall_v5c_fb} \\
+\textcolor{OursC}{\textbf{\Csq（第二次）}} & \Nb{n47_v5c2_first} & \textbf{\Nb{n47_v5c2_final}} & \Nb{n47_v5c2_hg2} & \Nb{n47_v5c2_callsfmt} & \Nb{n47_v5c2_capraw} & \textbf{\Nb{all_v5c2_final}} & \Nb{all_v5c2_callsfmt} & \Nb{pwall_v5c2_fb}:\Nb{plall_v5c2_fb} \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\begin{minipage}{0.95\textwidth}\footnotesize
+在 \Nb{lib_untested} 个新 case 上，\Csq 对公平基线为 \Nb{pwn47_v5c_fb}:\Nb{pln47_v5c_fb}（\Nb{ppn47_v5c_fb}）和 \Nb{pwn47_v5c2_fb}:\Nb{pln47_v5c2_fb}（\Nb{ppn47_v5c2_fb}），对基线为 \Nb{pwn47_v5c_base}:\Nb{pln47_v5c_base} 和 \Nb{pwn47_v5c2_base}:\Nb{pln47_v5c2_base}（\Nb{ppn47_v5c_base}）。“对公平基线”为全部 \Nb{lib_nongoal} 个上只有本方/只有公平基线达到最优的 case 数。
+\end{minipage}
+\end{table}
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{不用标注的下界（论文表 10，离线）：可认证的状态数}
+\begin{tabular}{L{4.6cm}C{2.4cm}C{2.4cm}C{2.4cm}C{2.4cm}}
+\toprule
+下界 & 精确的状态 & \Csq 第一次 & \Csq 第二次 & 逐人修正 + 认证 \\
+\midrule
+标注最优步数（现做法） & --- & \Nb{pdb_v5c_label} & \Nb{pdb_v5c2_label} & \Nb{pdb_L4c_label} \\
+简单松弛 \ex{f14} & \Nb{simple_tightpct} & \Nb{simple_free_one} & \Nb{simple_free_two} & \Nb{simple_free_four} \\
+两两模式数据库 \ex{f15} & \Nb{pdb_tight} & \Nb{pdb_v5c_free} & \Nb{pdb_v5c2_free} & \Nb{pdb_L4c_free} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\section{方法示意图（论文图 2、图 3）}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.55cm, y=1cm, font=\small]
+\foreach \i in {1,...,7} { \draw[rounded corners=2pt, thick, gray!70] (\i-0.42,0) rectangle (\i+0.42,0.84); \node[anchor=north west, font=\scriptsize, gray] at (\i-0.4,0.83) {\i}; }
+\draw[decorate, decoration={brace, amplitude=4pt}, thick] (0.58,2.05) -- (3.42,2.05) node[midway, above=4pt] {Alice 够到 1--3};
+\draw[decorate, decoration={brace, amplitude=4pt}, thick] (2.58,2.85) -- (5.42,2.85) node[midway, above=4pt] {Bob 够到 3--5};
+\draw[decorate, decoration={brace, amplitude=4pt}, thick] (4.58,2.05) -- (7.42,2.05) node[midway, above=4pt] {Chad 够到 5--7};
+\node[fill=pink!60, draw=pink!80!black, minimum size=5mm, inner sep=1pt] at (2,0.38) {粉};
+\node[fill=yellow!50, draw=yellow!60!black, minimum size=5mm, inner sep=1pt] at (3,0.38) {黄};
+\node[fill=blue!25, draw=blue!60!black, minimum size=5mm, inner sep=1pt] at (4,0.38) {蓝};
+\draw[-Latex, thick, orange!80!black] (3.05,0.9) .. controls (3.5,1.6) and (4.5,1.6) .. (4.95,0.9);
+\node[font=\scriptsize, orange!80!black] at (4,1.62) {Bob：黄 3$\to$5};
+\draw[-Latex, thick, orange!80!black] (2.05,0.9) .. controls (2.3,1.35) and (2.7,1.35) .. (2.95,0.9);
+\node[font=\scriptsize, orange!80!black] at (2.5,1.55) {Alice：粉 2$\to$3};
+\node[font=\scriptsize, draw, dashed, gray] at (2,-0.4) {蓝的目标};
+\node[font=\scriptsize, draw, dashed, gray] at (4,-0.4) {粉的目标};
+\node[font=\scriptsize, draw, dashed, gray] at (6,-0.4) {黄的目标};
+\end{tikzpicture}
+\caption{Sort 任务与同一步交接（论文图 2）：Bob 拿走 3 号上的黄块的同一步，Alice 把粉块放上 3 号。起点为 4 步难度 case 25。}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\small, box/.style={draw, rounded corners=3pt, align=center, minimum height=11mm, minimum width=31mm, inner sep=3pt, fill=white}, arr/.style={-Latex, thick}, lab/.style={font=\scriptsize, fill=white, inner sep=1.5pt}]
+\node[box] (mem) at (0,0) {永久记忆 $G_t$\\价值迭代 $V_t=\gamma^{U_t}$};
+\node[box] (imag) at (5.4,0) {想象：UCB 临时树\\提议 $\pi$ · 检查 $\chi$ · 预测 $f$};
+\node[box] (exec) at (10.8,0) {在环境中执行\\沿 $V_t$ 贪心};
+\node[box, fill=blue!8, draw=blue!60] (critic) at (10.8,-3.0) {评审 $\kappa$\\逐人修正 + 多步计划};
+\node[box, fill=blue!8, draw=blue!60] (verify) at (5.4,-3.0) {编译与逐步验证\\（算法 2）};
+\node[box, fill=teal!10, draw=teal!70] (cert) at (5.4,3.0) {证书表 $\cC_t$\\$U_t=L_t$ 的状态};
+\draw[arr] (mem) -- node[lab, above=2pt] {复制最优路线} (imag);
+\draw[arr] (imag) -- (exec);
+\draw[arr, blue!70] (exec) -- node[lab, right=2pt] {执行日志} (critic);
+\draw[arr, blue!70] (critic) -- node[lab, below=2pt] {反事实修正} (verify);
+\draw[arr, blue!70] (verify) -| node[lab, pos=0.25, below=2pt] {通过验证的转移} (mem);
+\draw[arr, teal!80!black] (exec) |- node[lab, pos=0.25, right=2pt] {以 $\ell$ 步完成：认证} (cert);
+\draw[arr, teal!80!black] (cert) -- node[lab, left=2pt] {关闭已认证状态} (imag);
+\node[font=\small\bfseries, blue!70!black] at (10.8,-4.15) {组件 A};
+\node[font=\small\bfseries, teal!70!black] at (5.4,4.15) {组件 B};
+\end{tikzpicture}
+\caption{\Csq 的回路（论文图 3）：蓝色为组件 A（评审回路），青色为组件 B（认证回路）。}
+\end{figure}
+
+\section{算法（论文算法 1--3）}
+
+\begin{algorithm}[H]
+\caption{\Csq 处理一个 case（组件 A、B 新增的步骤已标出）}
+\begin{algorithmic}[1]
+\Require 起点 $s_0$，目标 $g$，标注 $\ell$；记忆 $G$ 与证书表 $\cC$（跨 case 保留）；预算 $B$ 个节点、\Nb{budget_rounds} 轮、每轮 \Nb{budget_expand} 次展开、\Nb{budget_execs} 次执行
+\State $\mathcal{T}\gets$ 只含 $s_0$ 的临时树
+\For{执行 $e=1,\dots,\Nb{budget_execs}$}
+  \State \textsc{Refresh}$(\mathcal{T})$ \Comment{价值迭代，复制最优路线，挂虚拟子节点，再 \textsc{CertPrune}}
+  \For{想象轮次 $r=1,\dots,\Nb{budget_rounds}$}
+    \If{$r=1$ 且有尚未验证的修正计划} 对每条计划调用 \textsc{VerifyPlan}；\textsc{Refresh}$(\mathcal{T})$ \Comment{组件 A}\EndIf
+    \State 从 $s_0$ 沿 UCB 下降；遇到虚拟子节点或尚未尝试的逐人修正时展开：先试由修正拼成的联合动作，否则由对话提出；检查、预测后写入 $G$ 与 $\mathcal{T}$
+    \If{$|\mathcal{T}|>B$} 结束想象 \EndIf
+    \If{记忆中已有 $s_0$ 到 $g$ 的路线且长度 $\le\ell$ 或比上一轮更短} 结束想象 \EndIf
+  \EndFor
+  \State $\tau\gets$ 在环境中沿 $V$ 贪心执行
+  \State （逐人修正，修正计划）$\gets\kappa(\tau)$ \Comment{组件 A}
+  \If{$|\tau|=\ell$} \textsc{Certify}$(s_0,\ell)$；\Return 成功 \Comment{组件 B}\EndIf
+  \If{$|\mathcal{T}|>B$} \Return 失败 \EndIf
+\EndFor
+\State \Return 失败
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[H]
+\caption{\textsc{VerifyPlan}：逐步验证一条修正计划（组件 A）}
+\begin{algorithmic}[1]
+\Require 计划 $(s_{\mathrm{start}},a_1,\dots,a_m)$，$m\le8$；记忆 $G$，临时树 $\mathcal{T}$
+\State $s\gets s_{\mathrm{start}}$
+\For{$i=1,\dots,m$}
+  \If{$(s,a_i,s')\in G$} 沿用 $s'$
+  \Else
+    \If{$\chi(s,a_i)=0$} \Return \EndIf
+    \State $s'\gets f(s,a_i)$；\textbf{若}预测失败 \Return；$G\gets G\cup\{(s,a_i,s')\}$
+  \EndIf
+  \If{$s'$ 是失败状态} \Return \EndIf
+  \State $\mathcal{T}\gets\mathcal{T}\cup\{(s,a_i,s')\}$；\textbf{若} $s'=g$ \Return；为 $s'$ 挂虚拟子节点；$s\gets s'$
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[H]
+\caption{\textsc{Certify} 与 \textsc{CertPrune}（组件 B）}
+\begin{algorithmic}[1]
+\Statex \textsc{Certify}$(s_0,\ell)$：case 以 $\ell$ 步完成后调用
+\State 价值迭代，取 $s_0$ 出发的贪心路线 $(s_0,\dots,s_\ell=g)$；\textbf{若}长度 $\ne\ell$ \Return
+\For{$k=0,\dots,\ell-1$} $\cC[s_k]\gets\min(\cC[s_k],\ell-k)$ \EndFor
+\Statex \textsc{CertPrune}$(\mathcal{T})$：每次刷新临时树、计算 UCB 之前调用
+\For{$\mathcal{T}$ 中每个 $\cC[s]\ge1$ 的状态 $s$}
+  \State 删除 $s$ 的虚拟子节点，标记动作已穷尽 \Comment{不再在 $s$ 上调用 LLM}
+  \If{$s$ 在 $\mathcal{T}$ 中没有其他子节点}
+    \State $P\gets$ 记忆中 $s$ 出发的贪心路线；\textbf{若} $|P|=\cC[s]$，把 $P$ 接入 $\mathcal{T}$，沿途状态写入证书并关闭
+  \EndIf
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+% ================================================================ Part 4
+\part{图表规划}
+\section{论文图表清单}
+{\footnotesize
+\begin{longtable}{L{1.4cm}L{5.2cm}L{4.6cm}L{4.1cm}}
+\toprule
+编号 & 内容 & 数据来源 & 现状 \\
+\midrule
+\endhead
+图 1 & 从原样移植到重新设计的阶梯（终优 + 调用） & 完整实验 \ex{a1}\ex{e4}\ex{b8}\ex{b10}\ex{c7}\ex{c9}\ex{c12}\ex{d4}\ex{d5} & 本大纲已有（pgfplots）；方法页已有交互版 \\
+图 2 & Sort 任务与同一步交接 & 任务定义；case 25 & 本大纲已有（TikZ） \\
+图 3 & \Csq 回路（组件 A、B） & 方法 & 本大纲已有（TikZ） \\
+图 4 & case 25 实例：首次执行对修正计划，证书 & \ex{d4} & 方法页已有，需转 TikZ \\
+图 5 & 2$\times$2 交互图 & \ex{c9}\ex{c12}\ex{d3}\ex{d4}\ex{d5} & 本大纲已有 \\
+图 6 & 上下界随实例变化 & \ex{d4} & 方法页已有，需转 TikZ \\
+图 7 & 累计调用与累计失败随 case 顺序 & 完整实验日志 & 方法页已有，需转 pgfplots \\
+图 8 & 证书随 case 累积 & \ex{d4}\ex{d5} & 方法页已有，需转 pgfplots \\
+表 1 & 机制错配：传统形式、LLM 条件下的问题、\Csq 的形式 & 第一部分 ¶4.1 & 方法页已有，需转 \LaTeX \\
+表 2 & 定位对比（免训练、多智能体、价值来源、已验证边、可证剪枝、成本） & 相关工作 & 方法页已有，需核实引用 \\
+表 3 & 记号 & 第二部分 & 本大纲已有 \\
+表 4 & 建议漏斗 & \ex{f7} & 本大纲已有 \\
+表 5 & 预算泄漏 & \ex{f9} & 本大纲已有 \\
+表 6 & 主结果（十个配置，含公平基线） & 完整实验 & 本大纲已有 \\
+表 7 & 2$\times$2 消融 & 完整实验 & 本大纲已有 \\
+表 8 & 理论假设的逐条检验 & \ex{f10}--\ex{f13}\ex{f8} & 本大纲已有 \\
+表 9 & 公平性对照 & \ex{e2}\ex{e3}\ex{c11}\ex{e4} & 本大纲已有 \\
+表 10 & 不用标注的下界 & \ex{f14}\ex{f15} & 本大纲已有；在线结果 \todo{} \\
+表 11 & 开发中没有用过的 \Nb{lib_untested} 个 case 与全部 \Nb{lib_nongoal} 个 & \ex{e5} & 本大纲已有 \\
+附表 & 按难度与按交接次数的终优 & 完整实验 & 数据已有，待排版 \\
+附表 & 等预算对照 & --- & \todo{} \\
+附表 & 第二个环境 & --- & \todo{} \\
+\bottomrule
+\end{longtable}}
+
+% ================================================================ Part 5
+\part{缺失实验与待办}
+\section{按优先级}
+12/04 更新：公平基线完整实验与补测已完成（\ex{e4}\ex{e5}），从下表移出，并据其结果新增两项。成本参照：此前两次并行的完整实验合计约 \$\Nb{spend_pairone}（多步修正与 \Csq 第一次）和 \$\Nb{spend_pairtwo}（逐人修正 + 认证与 \Csq 第二次），墙钟约半天。
+{\footnotesize
+\begin{longtable}{C{0.9cm}L{3.6cm}L{5.6cm}L{4.8cm}}
+\toprule
+优先级 & 回答的问题 & 做法 & 成本与时间（估计） \\
+\midrule
+\endhead
+P0 & 方向层面的论断能否推广到第二个环境 & 候选：厨房 Overcooked Forced Coordination（已有 MLAQ 与 LangMARL 的实现和记录 \ex{a6}\ex{c3}，目前两者无差异，需更难的地图或以送汤步数为指标）或 RoCoBench 的其他任务；先移植 \Csq，再跑基线、逐人修正、\Csq 各一次 & 开发约 1--2 天；运行费用按回合数估计，需先做小规模试跑 \\
+P0 & 公平基线为什么在不需要交接的 case 上退步 & 公平基线输给基线的 \Nb{pl_fb_base} 个 case 全不需交接，各多一步、调用 \Nb{fbreg_calls_lo}--\Nb{fbreg_calls_hi} 次 \ex{e4}；分析其日志（提议、检查器否决、记忆中的路线），决定正文如何描述这一基线 & 无费用，约数小时 \\
+P0 & 提升是否只是预算不够 & 等预算对照：多步修正 + 更大的临时树上限（例如两倍节点），与 \Csq 比较终优与调用 & 一次完整实验，约半天 \\
+P1 & 多次交接的结论在没用过的 case 上是否成立 & 新 case 中至少交接两次的只有 \Nb{n47_hsize2} 个，\Csq 与公平基线相当 \ex{e5}；需要更多这类 case：第二个环境，或交接更多的 Sort 变体 & 随第二个环境 \\
+P2 & \Csq 用改正后的提示 & 主表中 \Csq 用原提示；改正提示后再跑一次 \Csq，看两者是否叠加 & 一次完整实验 \\
+P1 & （已完成）测试集是否完整 & 已补测其余 \Nb{lib_untested} 个 case，见 \ex{e5}；以下原计划仅作记录：每个难度只测了用例库前 \Nb{lib_cap} 个（共 \Nb{n_cases} 个），至少基线与 \Csq 各补测一次，在全部 \Nb{lib_nongoal} 个非目标起点上报告 & 两次部分实验，约数小时、十几美元 \\
+P1 & 不用标注时是否仍然有效 & 用两两模式数据库代替标注在线运行 \Csq（命题 11） & 实现约半天；一次完整实验 \\
+P1 & 结果是否稳定 & 逐人修正、+ 多步修正、+ 认证各补一次重复；\Csq 补第三次 & 每次一次完整实验，可并行 \\
+P2 & 验证是否必要 & “编译但不验证”的对照：修正直接写入记忆 & 一次完整实验 \\
+P2 & 只给标量反馈是否足够 & 上下文强化学习式基线：只把过去轨迹和步数放进上下文、不给评审文字 & 实现约半天；一次完整实验 \\
+P2 & 引用与书目 & 核实 refs.bib 中标“待核实”的条目（MLAQ、LangMARL、Stechly 等） & 无费用 \\
+P3 & 理论加强 & 把定理 3 推广到整棵临时树的预算界；$\varepsilon$-认证的实验 & 无费用 \\
+\bottomrule
+\end{longtable}}
+
+% ================================================================ Part 6
+\part{附录}
+\appendix
+\section{版本代号对照}\label{app:codes}
+{\footnotesize
+\begin{longtable}{L{2.4cm}L{4.4cm}L{8.4cm}}
+\toprule
+代号 & 显示名称 & 批次（数据目录内的相对名称） \\
+\midrule
+\endhead
+\texttt{base-full} & 基线 MLAQ & {\path{mlaq/20261124_1639_gpt61sol}} \\
+\texttt{fb-full} & 公平基线（改正提示规则） & {\path{mlaq_tipfix/20261203_1757_gpt61sol_full}}（12/02 的 {\path{20261202_0819_gpt61sol_full}} 作废） \\
+\texttt{ext47} & 补测其余 \Nb{lib_untested} 个 case & 源批次后加 \texttt{\_ext\_d3}；基线与 \Csq 的 4、5 步为 \texttt{\_ext\_d4\_rerun1203}、\texttt{\_ext\_d5\_rerun1203}（12/02 的 \texttt{\_ext\_d4}、\texttt{\_ext\_d5} 作废）；公平基线为 \texttt{\_ext\_d3}、\texttt{\_d4}、\texttt{\_d5} \\
+\texttt{vdn4-full} & VDN 值分解 & {\path{vdn_mlaq_v4/20261125_1500_gpt61sol_full}} \\
+\texttt{vdn7-full} & VDN 值分解（修复版） & {\path{vdn_mlaq_v7/20261126_1348_gpt61sol_full}} \\
+\texttt{vdn1-full} & VDN v1（停止） & {\path{vdn_mlaq_v1/20261126_0854_gpt61sol_full}} \\
+\texttt{lm3-full} & LangMARL 式评审（建议写进提示） & {\path{mlaq_langmarl_v3/20261125_1500_gpt61sol_full}} \\
+\texttt{lm4-full} & 逐人修正 & {\path{mlaq_langmarl_v4/20261126_0858_gpt61sol_full}} \\
+\texttt{lm5-full} & + 多步修正 & {\path{mlaq_langmarl_v5/20261128_1358_gpt61sol_full}} \\
+\texttt{lm4-cert-full} & 逐人修正 + 认证 & {\path{mlaq_langmarl_v4_cert/20261129_1214_gpt61sol_full}} \\
+\texttt{c2-full-1} & \Csq（第一次） & {\path{mlaq_langmarl_v5_cert/20261128_1358_gpt61sol_full}} \\
+\texttt{c2-full-2} & \Csq（第二次） & {\path{mlaq_langmarl_v5_cert/20261129_1214_gpt61sol_full_rep2}} \\
+\texttt{base-rep-ws} & 基线重跑（噪声底） & {\path{mlaq/20261125_0924_gpt61sol_rep_ws3}}、\texttt{\_ws5} \\
+\texttt{exk-ws} & 排除已知动作 & {\path{mlaq_exclude_known/20261125_0924_gpt61sol_ws3}}、\texttt{\_ws5} \\
+\texttt{lm2-ws} & 建议只写进提示（v2） & {\path{mlaq_langmarl_v2/20261125_0620_gpt61sol_ws3}}、{\path{0623_gpt61sol_ws5}} \\
+\texttt{lm3-ws} & 定向展开（v3） & {\path{mlaq_langmarl_v3/20261125_0924_gpt61sol_ws3}}、\texttt{\_ws5} \\
+\texttt{lm4-ws} & 逐人修正（v4） & {\path{mlaq_langmarl_v4/20261125_1358_gpt61sol_ws3}}、\texttt{\_ws4}、\texttt{\_ws5} \\
+\texttt{lm5-ws} & + 多步修正（v5） & {\path{mlaq_langmarl_v5/20261127_1211_gpt61sol_ws3}}、\texttt{\_ws4} \\
+\texttt{vdn4-ws} & VDN v4 & {\path{vdn_mlaq_v4/20261125_0620_gpt61sol_ws3}}、{\path{0623_gpt61sol_ws5}} \\
+\texttt{vdn5-ws} & VDN v5 & {\path{vdn_mlaq_v5/20261125_0924_gpt61sol_ws3}}、\texttt{\_ws5} \\
+\texttt{vdn6-ws} & VDN v6 & {\path{vdn_mlaq_v6/20261125_1358_gpt61sol_ws3}}、\texttt{\_ws4}、\texttt{\_ws5} \\
+\texttt{base-cert-ws} & 原版 MLAQ + 认证 & {\path{mlaq_cert/20261127_1206_gpt61sol_ws3}}、\texttt{\_ws4} \\
+\texttt{lm4-cert-ws} & 逐人修正 + 认证 & {\path{mlaq_langmarl_v4_cert/20261127_1206_gpt61sol_ws3}}、\texttt{\_ws4} \\
+\texttt{tipfix-ws} & 改正提示规则 & {\path{mlaq_tipfix/20261127_1241_gpt61sol_ws3}}、\texttt{\_ws4} \\
+\texttt{nohint-ws} & 删去评审中的交接规则 & {\path{mlaq_langmarl_v4_nohint/20261127_1241_gpt61sol_ws3}}、\texttt{\_ws4} \\
+\texttt{probe-A/B/C} & 探针 & 分析目录 \texttt{probe\_20261127} \\
+\bottomrule
+\end{longtable}}
+
+\section{复现脚本}
+{\footnotesize
+\begin{longtable}{L{5.0cm}L{10.2cm}}
+\toprule
+脚本 & 作用 \\
+\midrule
+\endhead
+\texttt{c2\_paper\_numbers.py} & 生成本大纲的 \texttt{numbers.tex}（批次结果、配对、热启动、探针、离线诊断、记录） \\
+\texttt{method\_page\_20261130.py} & 方法页的数据驱动生成器；\texttt{--dump} 输出全部数字并断言正文说法 \\
+\texttt{compare\_full\_20261128.py} & 完整实验逐 case 对比与符号检验 \\
+\texttt{compare\_ext\_20261202.py} & 公平基线与补测：在 \Nb{n_cases}、\Nb{lib_untested}、\Nb{lib_nongoal} 个 case 上的对比与符号检验 \\
+\texttt{ext\_after\_full.sh} & 补测：等源完整实验跑完某难度后，从其快照出发跑剩下的 case \\
+\texttt{verify\_full\_20261128.py} & 用精确模拟器重放执行轨迹、核对证书 \\
+\texttt{compare\_val\_20261127.py} & 11/27 热启动验证的配对比较（含调用与撞上限） \\
+\texttt{labelfree\_bound\_20261130.py}、\texttt{labelfree\_pdb\_20261130.py} & 不用标注的简单下界与两两模式数据库 \\
+\texttt{diagnostics\_20261127/}（\texttt{sort\_bfs.py}、\texttt{vf\_requirement.py}、\texttt{certified\_share.py}、\texttt{proposal\_quality.py}、\texttt{advice\_quality.py} 等） & 精确 BFS、交接需求、预算泄漏、提议与建议质量 \\
+\texttt{probe\_20261127/} & 探针 A、B、C 的输入、原始回复与按精确规则的打分 \\
+\texttt{seed\_certificates.py}、\texttt{run\_warmstart.sh} & 热启动快照的证书重建与热启动运行 \\
+\bottomrule
+\end{longtable}}
+
+\section{较长的证明}\label{app:proofs}
+
+\begin{proof}[定理~\ref{thm:ucb} 的完整证明]
+反设 $v$ 只被选中有限次，设最后一次之后为时刻 $T_0$。由于真实子节点除通过 $v$ 的展开外只增加有限次，存在 $T_1\ge T_0$，此后真实子节点集合固定为 $R$，$|R|=K$。
+在之后每次访问 $s$，被选中的 $a\in R$ 满足 $I(a)\ge I(v)$。若 $n(s,a)=m\ge4n_v$，则 $1/\sqrt m\le1/(2\sqrt{n_v})$，
+\[
+I(a)\le1+\frac{c\sqrt{\ln N}}{2\sqrt{n_v}},\qquad I(v)\ge-1+\frac{c\sqrt{\ln N}}{\sqrt{n_v}},
+\]
+$I(a)\ge I(v)$ 推出 $\frac{c\sqrt{\ln N}}{2\sqrt{n_v}}\le2$，即 $\ln N\le16n_v/c^2$。令 $N_1$ 为 $T_1$ 时的 $N(s)$，$N^\dagger=\max\{N_1,\,e^{16n_v/c^2}\}$。当 $N(s)>N^\dagger$ 后，只有计数小于 $4n_v$ 的真实子节点可能被选中；
+每次选中使其计数加一，所以至多再有 $4n_vK$ 次访问。这与 $N(s)\to\infty$ 矛盾。
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:prune} 的完整证明]
+记 $H=G_t\cup E^{+}$，$H^-=G_t\cup(E^{+}\setminus\Out(C))$。$H^-\subseteq H$，故 $\delta_H\le\delta_{H^-}$。若 $\delta_H(x,g)=\infty$，两边都为 $\infty$。
+否则取 $H$ 中 $x$ 到 $g$ 的最短路 $P$。若 $P$ 不经过 $C$，它不用 $\Out(C)$ 的边，属于 $H^-$。否则令 $s$ 为 $P$ 上第一个属于 $C$ 的状态，$P=P_1P_2$，$P_1$ 从 $x$ 到 $s$，$P_2$ 从 $s$ 到 $g$。
+$P_1$ 上各边的起点都不在 $C$，因而不在 $\Out(C)$ 中。$H$ 的边都是真实转移（\ref{as:sound} 与 $E^{+}$ 的假设），所以 $P_2$ 是真实路线，$|P_2|\ge\dstar(s)$。
+由定理~\ref{thm:cert}，$G_t$ 中有从 $s$ 出发、长为 $U_t(s)=\dstar(s)$ 的路 $Q$，它的边属于 $G_t\subseteq H^-$。$P_1Q$ 是 $H^-$ 中长度不超过 $|P|$ 的通路（可能有环，去环后更短）。故 $\delta_{H^-}(x,g)\le\delta_H(x,g)$。
+\end{proof}
+
+\begin{proof}[命题~\ref{prop:pdb} 的完整证明]
+Sort 的一步联合动作合法，当且仅当：每台机械臂至多搬一个方块、起止面板都在它够得着的范围内；被搬的方块互不相同、目标面板互不相同；目标面板要么空着，要么上面的方块在同一步被搬走；动作后各方块位置互不相同。
+取 $M$ 中的一步合法动作，把搬动 $K$ 外方块的机械臂改为等待，得到 $M_K$ 中的一步：可达性、互不相同、位置互异都保持；对目标面板，若其上有 $K$ 中的方块，它在 $M$ 中被同一步搬走，而搬它的那台机械臂的动作在投影中保留，所以条件仍满足。
+若投影后没有任何搬动，这一步是空步，删去。于是 $M$ 中长为 $\dstar(s)$ 的最优路线投影为 $M_K$ 中不超过 $\dstar(s)$ 步、到达 $K$ 中方块目标的路线，$\dstar_{M_K}(\mathrm{proj}_Ks)\le\dstar(s)$。对 $K$ 取最大仍不超过 $\dstar(s)$。
+\end{proof}
+
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+
+\end{document}

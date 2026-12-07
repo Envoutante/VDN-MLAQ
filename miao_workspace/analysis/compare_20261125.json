@@ -1,0 +1,10 @@
+{"data": "<工作区>/VDN-MLAQ/data/sort_dialog", "reference": "MLAQ baseline",
+ "batches": {
+  "MLAQ baseline":        {"4": "mlaq/20261124_1639_gpt61sol", "6": "mlaq/20261124_1639_gpt61sol"},
+  "MLAQ rerun":           {"4": "mlaq/20261125_0924_gpt61sol_rep_ws3", "6": "mlaq/20261125_0924_gpt61sol_rep_ws5", "log4": "$D/logs/val_mlaq_rep_d4_20261125_0924.log", "log6": "$D/logs/val_mlaq_rep_d6_20261125_0924.log"},
+  "MLAQ+exclude_known":   {"4": "mlaq_exclude_known/20261125_0924_gpt61sol_ws3", "6": "mlaq_exclude_known/20261125_0924_gpt61sol_ws5", "log4": "$D/logs/val_mlaq_exclude_known_d4_20261125_0924.log", "log6": "$D/logs/val_mlaq_exclude_known_d6_20261125_0924.log"},
+  "VDN v4":               {"4": "vdn_mlaq_v4/20261125_0620_gpt61sol_ws3", "6": "vdn_mlaq_v4/20261125_0623_gpt61sol_ws5", "log4": "$D/logs/warmstart_vdn_mlaq_v4_20261125_0620.log", "log6": "$D/logs/warmstart_vdn_mlaq_v4_d6_20261125_0623.log"},
+  "VDN v5":               {"4": "vdn_mlaq_v5/20261125_0924_gpt61sol_ws3", "6": "vdn_mlaq_v5/20261125_0924_gpt61sol_ws5", "log4": "$D/logs/val_vdn_mlaq_v5_d4_20261125_0924.log", "log6": "$D/logs/val_vdn_mlaq_v5_d6_20261125_0924.log"},
+  "LangMARL v2":          {"4": "mlaq_langmarl_v2/20261125_0620_gpt61sol_ws3", "6": "mlaq_langmarl_v2/20261125_0623_gpt61sol_ws5", "log4": "$D/logs/warmstart_mlaq_langmarl_v2_20261125_0620.log", "log6": "$D/logs/warmstart_mlaq_langmarl_v2_d6_20261125_0623.log"},
+  "LangMARL v3":          {"4": "mlaq_langmarl_v3/20261125_0924_gpt61sol_ws3", "6": "mlaq_langmarl_v3/20261125_0924_gpt61sol_ws5", "log4": "$D/logs/val_mlaq_langmarl_v3_d4_20261125_0924.log", "log6": "$D/logs/val_mlaq_langmarl_v3_d6_20261125_0924.log"}
+ }}

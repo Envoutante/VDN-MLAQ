@@ -1,0 +1,125 @@
+% 第 6 节 理论（大纲 ¶6.1--¶6.9）
+\section{理论：新形式重新满足 Bellman 原则}\label{sec:theory}
+
+\PT{6.1}%
+本节证明：在假设 \ref{as:det}--\ref{as:lb} 下，\Csq 的两个新形式重新满足 Bellman 原则，并且恰好弥补第~\ref{sec:failure} 节的两类失败。
+结论分为三组：证书（第~\ref{sec:th-cert} 节），对应设计要求 R3；修正（第~\ref{sec:th-corr} 节），对应 R1 与 R2；互补与推广（第~\ref{sec:th-comp} 节）。
+正文只给出陈述和直观，完整证明见附录~\ref{app:proofs}。
+
+\subsection{证书}\label{sec:th-cert}
+
+\PT{6.2}%
+上界只降不升，下界只升不降；两者相等时，就是 Bellman 最优值。
+\begin{lemma}[上界单调]\label{lem:ub}
+在 \ref{as:det}、\ref{as:sound} 下，$\dstar(s)\le U_t(s)$，且 $U_{t+1}\le U_t$。
+\end{lemma}
+\begin{definition}[下界]\label{def:lb}
+令 $b(u)=\max\{h(u),\ell(u)\}$（$u$ 不是带标注的起点时，取 $\ell(u)=-\infty$），定义
+\[
+L_t(s)=\max_{u:\ \delta_{G_t}(u,s)<\infty}\bigl[\,b(u)-\delta_{G_t}(u,s)\,\bigr].
+\]
+其中包含 $u=s$ 一项，故 $L_t\ge h\ge0$。实现只用起点的标注（$h\equiv0$）；把已认证状态的证书沿记忆中的最短路线传给后继，正是这一定义中的传播。
+\end{definition}
+\begin{lemma}[下界传播]\label{lem:lb}
+在 \ref{as:det} 下，若 $s'$ 可以在 $k$ 步真实转移之内从 $s$ 到达，则 $\dstar(s')\ge\dstar(s)-k$。因此在 \ref{as:det}--\ref{as:lb} 下 $L_t\le\dstar$，并且 $L_t$ 关于 $t$ 单调不减。
+\end{lemma}
+\begin{definition}[已认证集合]\label{def:cert}
+$\cC_t=\{s:\ U_t(s)=L_t(s)<\infty\}$。
+\end{definition}
+\begin{theorem}[证书即 Bellman 最优值，且永久有效]\label{thm:cert}
+在 \ref{as:det}--\ref{as:lb} 下，若 $s\in\cC_t$，则
+(i) $\dstar(s)=U_t(s)$，即 $\Vstar(s)=V_t(s)$；
+(ii) 按 $V_t$ 贪心行动，从 $s$ 恰好用 $\dstar(s)$ 步真实到达 $g$；
+(iii) 对所有 $t'\ge t$，$s\in\cC_{t'}$ 且 $U_{t'}(s)=\dstar(s)$。
+\end{theorem}
+\noindent\emph{直观。}$L_t(s)\le\dstar(s)\le U_t(s)$ 总是成立，两端相等就把中间夹住；此后上界只降、下界只升，所以一直夹住。
+这条定理的含义是：证书是永久的。一个状态一旦关闭，以后任何 case 都不需要再在它上面探索。
+
+\PT{6.3}%
+由真实执行得到的证书，甚至不需要假设 \ref{as:sound}。
+\begin{corollary}[由真实执行得到的证书]\label{cor:exec}
+在 \ref{as:det} 与 \ref{as:lb} 下，若一次真实执行 $s_0,s_1,\dots,s_L=g$ 恰好用了 $L=\ell(s_0)$ 步，则对每个 $k$ 有 $\dstar(s_k)=L-k$。
+\end{corollary}
+\noindent 证明只用到确定性和下界：后缀是一条长为 $L-k$ 的真实路线，给出上界；起点的下界减去已走的 $k$ 步，给出下界。
+它的意义在于，即使预测器偶尔出错，由执行得到的证书仍然正确。
+实现中写入证书表的是记忆里的贪心路线；它的长度等于 $\ell(s_0)$，所以它是 $\cC_t$ 的子集。
+实测中，三次带认证的运行共写入 \Nb{chk_certs_all} 条证书，全部与精确 BFS 一致，并且证书集合恰好等于真实执行中的最优状态。
+
+\PT{6.4}%
+在已认证的状态上停止调用 LLM，不会让任何状态能找到的最短路线变长。
+\begin{theorem}[剪枝无损]\label{thm:prune}
+设 \ref{as:det}--\ref{as:lb} 成立，$C\subseteq\cC_t$，$E^{+}$ 是任意一组真实转移，$\Out(C)=\{(s,a,s')\in E^{+}:\ s\in C\}$ 是其中从 $C$ 出发的那些。则对所有状态 $x$，
+\[
+\delta_{G_t\cup E^{+}}(x,g)=\delta_{G_t\cup(E^{+}\setminus\Out(C))}(x,g).
+\]
+\end{theorem}
+\noindent\emph{直观。}删去边只会让距离变长，所以只需证明不会变长。取加边之后 $x$ 到 $g$ 的一条最短路；它第一次进入已认证状态 $s$ 之后的部分，可以换成记忆中从 $s$ 出发的那条最优路线，长度不增，也不用到被删去的边。
+与定理~\ref{thm:ucb} 合起来，我们得到组件 B 的完整论证：停止探索既是必要的（否则预算无界地泄漏），又是无损的。
+
+\subsection{修正}\label{sec:th-corr}
+
+\PT{6.5}%
+编译后的修正绕过了提议者，因而可以突破定理~\ref{thm:support} 的支撑限制。
+\begin{proposition}[编译的修正绕过提议者]\label{prop:compile}
+若评审在 $s$ 上给出的修正动作 $a$（或计划中的一步）是真实转移，该修正之后被算法~\ref{alg:verify} 处理（即其后还有一次想象；若它是计划中的一步，计划中它之前的各步也都是真实转移），且验证器在这些步上完备，则 $(s,a,T(s,a))$ 以概率 $1$ 进入 $\cE_{t+1}$，与 $\pi$ 无关。
+于是产生新边的过程的支撑变为 $\supp\pi\cup\supp\kappa$。
+\end{proposition}
+\begin{corollary}[突破支撑限制]\label{cor:break}
+在定理~\ref{thm:support} 的割集 $\cB$ 上，若每次评审以至少 $\eta$ 的条件概率在某个 $b\in\cB$ 上给出 $\Astar(b)$ 中的修正，这些修正都满足命题~\ref{prop:compile} 的处理条件，且验证器在其上完备，则 $R$ 次评审之后，记忆中含有从 $\cB$ 出发的最优边的概率至少为 $1-(1-\eta)^R$，与 $\pi$ 无关。
+\end{corollary}
+\noindent 与定理~\ref{thm:support} 对照：成功概率由上界 $1-(1-\varepsilon)^K$ 变成了下界 $1-(1-\eta)^R$。关键在于，经验上 $\eta$ 远大于 $\varepsilon$：在必须交接的状态上，按评审建议拼出的动作有 \Nb{must_L4_advice} 是交接，而对话提议只有 \Nb{must_L4_dialog}。
+
+\PT{6.6}%
+是否采用修正由价值迭代决定，所以修正不会让执行变差。
+\begin{theorem}[修正单调、不倒退、有限次改进]\label{thm:mono}
+在 \ref{as:det}、\ref{as:sound} 下：
+(i) 加入通过验证的计划边，不会使任何状态的 $U$ 变大；
+(ii) 从 $s_0$ 出发的贪心执行，长度等于 $U_t(s_0)$；因此执行路线的长度只在 $U_t(s_0)$ 严格下降时改变，而且只会变短；
+(iii) 各次执行的路线长度单调不增；
+(iv) 自 $U_t(s_0)$ 首次有限起，它至多严格下降 $U(s_0)-\dstar(s_0)$ 次。
+\end{theorem}
+\noindent 这条定理说明，错误的修正最多浪费几次验证调用，不会让执行变差（以 \ref{as:sound} 为前提）。
+注意它不保证收敛到最优：那还需要评审给出最优路线上的转移，见下一段。
+\note{(ii) 的写法有意避开“计划只有在严格降低 $U(x)$ 时才改变 $x$ 处的贪心选择”这一说法：平局时新边可能给出一条等长的替代路线，此时贪心选择可能改变，但执行长度不变。}
+
+\PT{6.7}%
+多步计划的价值在于修复深度：一条正确的计划，可以在一轮之内修好整条后缀。
+\begin{theorem}[多步计划的一轮修复]\label{thm:oneround}
+设 \ref{as:det}、\ref{as:sound} 成立，验证器在计划各步上可靠且完备。若在一次执行 $\tau$（依次经过 $s_0,\dots,s_L$）之后还有下一次执行，评审给出一条从 $\tau$ 的前缀状态 $s_j$ 出发、长为 $\dstar(s_j)\le8$ 的真实路线作为计划，且 $j+\dstar(s_j)=\dstar(s_0)$，则经过 \textsc{VerifyPlan} 与价值迭代之后 $U(s_0)=\dstar(s_0)$，下一次执行是最优的。
+\end{theorem}
+\begin{proposition}[修复深度的下界]\label{prop:depth}
+记 $D_t=\min_{\rho}\bigl|\{k:\ \text{记忆中没有从 }s_k\text{ 到 }s_{k+1}\text{ 的边}\}\bigr|$，最小值取遍从 $s_0$ 出发的所有最优路线 $\rho=(s_0,\dots,s_L)$。
+若提议者不贡献最优路线上的边，每轮修复至多写入 $m$ 条边，则达到 $U(s_0)=\dstar(s_0)$ 至少需要 $\lceil D_t/m\rceil$ 轮修复。
+执行次数为 $E$ 时至多有 $E-1$ 轮修复；所以 $m=1$ 的逐步修复在 $D_t>E-1$ 时不可能完成，而一条至多 8 步的计划可以在一轮内完成。
+\end{proposition}
+\noindent 二者合起来解释了：逐人修正挂在已执行的状态上，第一处修正改变路线之后，后面的修正对不上新状态，等效的 $m$ 很小，因此在需要多次交接的 case 上不够；多步计划够。
+这一机制解释是观察而不是定理，对应的数据见第~\ref{sec:exp-where} 节。
+
+\subsection{互补与推广}\label{sec:th-comp}
+
+\PT{6.8}%
+一个风格化的乘法模型，可以解释两个组件为什么互补。
+\begin{proposition}[互补性的乘法模型]\label{prop:mult}
+设一个失败的 case 被修复，当且仅当产生了正确的修正（概率 $p$）且预算足以验证并执行它（概率 $q$），两者独立。组件 A 把 $p$ 提高到 $p'$，组件 B 把 $q$ 提高到 $q'$。则
+\[
+\underbrace{p'q'-pq}_{\text{A+B}}=\underbrace{(p'-p)q}_{\text{只加 A}}+\underbrace{p(q'-q)}_{\text{只加 B}}+(p'-p)(q'-q),
+\]
+其中交互项 $(p'-p)(q'-q)$ 为正。
+\end{proposition}
+\noindent 这个模型只预测交互项为正，不预测它的大小。第~\ref{sec:exp-ablation} 节观察到的交互项为 +\Nb{inter1} 和 +\Nb{inter2}。
+
+\PT{6.9}%
+最后，组件 B 并不依赖标注；理论与实现之间的差距也可以明确列出。
+\begin{proposition}[不用标注的可采纳下界]\label{prop:pdb}
+对方块的子集 $K$，记投影问题 $M_K$ 为：机械臂与规则不变，只保留 $K$ 中的方块。则 $\dstar_{M_K}(\mathrm{proj}_K s)\le\dstar(s)$。
+因此 $h_{\mathrm{PDB}}(s)=\max_K\dstar_{M_K}(\mathrm{proj}_Ks)$ 是可采纳的，前述结论在 $h=h_{\mathrm{PDB}}$、不用标注时全部成立。
+\end{proposition}
+\begin{remark}[与 COMA 的关系]\label{rem:coma}
+COMA~\cite{foerster2018coma} 的反事实优势需要枚举智能体的动作，并作为梯度信号使用；\Csq 中，评审直接用语言提出反事实动作 $a_i'$，再由验证与 Bellman 评估在记忆图上精确打分。两者思路相近，但并不等价。
+\end{remark}
+\begin{remark}[$\varepsilon$-认证]\label{rem:epscert}
+若 $U_t(s)-L_t(s)\le\varepsilon$，记忆中的路线至多比最优多 $\varepsilon$ 步，因为 $U_t-\dstar\le U_t-L_t$。它可以用于只有近似下界、或者预算更紧的场景。
+\end{remark}
+\begin{remark}[理论与实现的差距]\label{rem:gap}
+\ref{as:sound} 依赖验证器可靠，实测成立（第~\ref{sec:exp-assump} 节）。验证器不完备只会让修正较少进入记忆：它不影响定理~\ref{thm:cert}、\ref{thm:prune}、\ref{thm:mono} 的正确性，但会削弱推论~\ref{cor:break} 和定理~\ref{thm:oneround} 的前提。记忆只增不删在全部运行中成立（没有纠错或删除记录）。在随机环境中，\ref{as:det} 需要换成概率版本，证书也相应换成置信界。
+\end{remark}

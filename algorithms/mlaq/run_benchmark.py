@@ -94,6 +94,9 @@ def _find_resume_point(data_root: str):
     if resume_case_id > 0 and os.path.isfile(prev_tree):
         shutil.copy(prev_tree, shared_tree)
         restored_tree = True
+        prev_memory = os.path.join(run_dir, f"case_{resume_case_id - 1}", "memory.pth")
+        if os.path.isfile(prev_memory):
+            shutil.copy(prev_memory, os.path.join(data_root, "memory.pth"))
 
     return resume_run_id, resume_case_id, restored_tree
 
@@ -108,6 +111,7 @@ def main():
     llm = LLM_SOURCE
     epoch = None
     compare_q = False
+    no_video = False
     i = 1
     while i < len(sys.argv):
         arg = sys.argv[i]
@@ -125,6 +129,8 @@ def main():
             epoch = arg.split("=")[1]
         elif arg == "--compare_q":
             compare_q = True
+        elif arg == "--no_video":
+            no_video = True
         else:
             raise ValueError(f'Unknown argument: {arg}')
         i += 1
@@ -154,6 +160,8 @@ def main():
     ]
     if compare_q:
         base_args.append("--compare_q")
+    if no_video:
+        base_args.append("--no_video")
 
     for opt in range(resume_run_id + 1 if resume_case_id > 0 else 1, max_opt + 1):
         run_id = opt - 1
@@ -190,6 +198,10 @@ def main():
         if os.path.exists(shared_tree):
             shutil.copy(shared_tree, os.path.join(run_dir, "lang_tree.pth"))
             print(f"  backup saved at run_{run_id}/lang_tree.pth")
+        shared_memory = os.path.join(data_root, "memory.pth")
+        if os.path.exists(shared_memory):
+            shutil.copy(shared_memory, os.path.join(run_dir, "memory.pth"))
+            print(f"  backup saved at run_{run_id}/memory.pth")
 
         # 第一个续跑完成后，后续 run 不再需要特判
         resume_case_id = 0

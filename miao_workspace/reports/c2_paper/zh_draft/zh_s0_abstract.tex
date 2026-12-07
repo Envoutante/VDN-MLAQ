@@ -1,0 +1,21 @@
+% 摘要与写作说明
+\begin{abstract}
+\noindent\PT{0}%
+把大语言模型（LLM）智能体放进多智能体强化学习（MARL）的框架，有望同时得到 LLM 的常识先验，以及 MARL 关于价值、信用分配与探索的理论。
+然而 MARL 的机制默认样本便宜、动作可以枚举、策略可以用梯度更新，冻结的 LLM 智能体三条都不满足：数值形式的信用推不动冻结的提议者，语言形式的反馈说了却没有做到，按访问次数分配的探索则把 LLM 调用持续漏进已经解决的状态。
+我们提出 \Csq，保留 MARL 的原则、重新设计它们的形式：组件 A（经验证的反事实修正）把集中评审写出的反事实修正编译成经过验证的联合转移，只有当 Bellman 价值严格变好时才改变执行；组件 B（价值认证探索）用到目标步数的上下界代替访问次数，上下界相等的状态由证书关闭，不再调用 LLM。
+我们证明原样移植的两类失败（冻结提议者下价值造不出新候选；计数式探索在已解决的状态上永不停止），并证明 \Csq 的四条保证：证书正确且永久、剪枝无损、修正不倒退、正确的多步计划一轮修复。
+在 RoCoBench Sort 的 \Nb{n_cases} 个测试 case 上，\Csq 两次独立运行分别有 \Nb{v5c_final} 和 \Nb{v5c2_final} 个 case 达到最优步数（基线 \Nb{base_final}；改正提示中一条规则后的公平基线 \Nb{fb_final}），逐 case 配对对公平基线为 \Nb{pw_v5c_fb}:\Nb{pl_v5c_fb} 和 \Nb{pw_v5c2_fb}:\Nb{pl_v5c2_fb}，同时 LLM 调用比公平基线少 \Nb{v5c2_save_fb}--\Nb{v5c_save_fb}；在开发中没有用过的其余 \Nb{lib_untested} 个 case 上，\Csq 解出 \Nb{n47_v5c_final} 和 \Nb{n47_v5c2_final} 个（公平基线 \Nb{n47_fb_final}，基线 \Nb{n47_base_final}）。
+2$\times$2 消融显示两个组件互补：在逐人修正之上单独加任何一个只多 \Nb{gain_B}--\Nb{gain_A} 个 case 且不显著，两者一起多 \Nb{gain_AB2}--\Nb{gain_AB1} 个。
+\end{abstract}
+
+\medskip
+\noindent\fcolorbox{gray!40}{gray!6}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\small
+\textbf{关于本稿。}本稿是英文论文的中文底稿，按大纲（\texttt{../c2\_outline.pdf} 第一部分）逐段写成全文。
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=2pt]
+\item 段首的灰色标签 \textcolor{TagC}{\scriptsize[¶x.y]} 对应大纲中的段号，便于对照；定稿时关闭。
+\item 关键术语第一次出现时在括号中给出英文译名；全文术语对照见附录~\ref{app:glossary}。
+\item 全部实验数字由脚本从批次数据生成，经宏读入；改数字只需重跑脚本再编译。
+\item 红色的\todo{} 标出证据不足或尚未完成之处，\note{} 是给作者的写作提示，均不进入英文稿。
+\item 正文不出现内部版本代号；显示名称与代号的对照见附录~\ref{app:codes}。
+\end{itemize}}}

@@ -1,0 +1,136 @@
+==== Run 1 starts ====
+============ Case 0 starts ============
+---------- Task Information ----------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+
+Target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+
+Initial Information:
+nothing
+
+-------------------------------------
+-------------- Start 1th round imagination --------------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+---------- Time step 0 ----------
+----- Use LLM -----
+Time elapsed: 5.70
+----- Check the action -----
+Time elapsed: 18.71
+Time elapsed: 6.71
+----- Imagine the transition -----
+Time elapsed: 13.55
+----- Check the prediction -----
+Time elapsed: 21.93
+Time elapsed: 3.63
+Imagination step 0:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+---------- Time step 1 ----------
+----- Use LLM -----
+Time elapsed: 14.40
+Time elapsed: 10.38
+Time elapsed: 3.45
+----- Check the action -----
+Time elapsed: 29.53
+Time elapsed: 7.68
+----- Imagine the transition -----
+Time elapsed: 10.55
+----- Check the prediction -----
+Time elapsed: 22.97
+Time elapsed: 7.73
+Imagination step 1:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Imagination reaches the target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+-------------- End 1th round imagination --------------
+
+-------------- Start testing case 0 --------------
+Initial state: [State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Target state: [State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+------ Step 0 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+------ Step 1 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Run finished after 2 timesteps
+
+============ Case 0 ends ============
+
+

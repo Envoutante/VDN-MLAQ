@@ -1,0 +1,320 @@
+% 第 7 节 实验（大纲 ¶7.1--¶7.17；表 6--10，图 5、7、8）
+\section{实验}\label{sec:exp}
+
+我们用逐 case 配对的完整实验回答五个问题：
+\begin{enumerate}[label=\textbf{Q\arabic*}，,leftmargin=3.2em,itemsep=0pt]
+\item \Csq 是否优于基线和两条现有路线的代表？（第~\ref{sec:exp-main} 节）
+\item 从原样移植到重新设计，每一步各贡献多少？（第~\ref{sec:exp-ladder}、\ref{sec:exp-funnel} 节）
+\item 第~\ref{sec:failure} 节的两个困境是否真的发生，又是否被两个组件消除？（第~\ref{sec:exp-funnel}、\ref{sec:exp-leak} 节）
+\item 两个组件是否互补？提升出现在哪里？（第~\ref{sec:exp-ablation}、\ref{sec:exp-where} 节）
+\item 理论假设是否成立？结果是否来自提示或标注？能否推广到新 case？（第~\ref{sec:exp-assump}、\ref{sec:exp-fair}、\ref{sec:exp-ext} 节）
+\end{enumerate}
+
+\subsection{实验设置}\label{sec:exp-setup}
+
+\PT{7.1}%
+所有完整实验都在 Sort 的 \Nb{n_cases} 个 case 上进行（第~\ref{sec:setting} 节），从空记忆开始，按难度由低到高依次运行；全部开发都只用了这些 case。用例库其余 \Nb{lib_untested} 个 case 在方法确定之后才补测（第~\ref{sec:exp-ext} 节）。
+记忆跨 case 累积：这是实现框架原有的设定，也让证书可以复用。由于 Sort 只有 \Nb{lib_states} 个状态，各次运行结束时记忆覆盖了其中 \Nb{mem_nodes_lo}--\Nb{mem_nodes_hi} 个（\Nb{mem_cover_lo}--\Nb{mem_cover_hi}），我们在第~\ref{sec:limits} 节讨论这一点的影响。
+所有 LLM 角色（提议者、检查器、预测器、评审）使用同一个模型 \Nb{llm}，温度 1，推理强度 low。
+预算同第~\ref{sec:setting} 节：每个 case 的临时树至多 \Nb{budget_nodes} 个节点，至多 \Nb{budget_rounds} 轮想象、每轮 \Nb{budget_expand} 次展开，至多 \Nb{budget_execs} 次执行。
+全部实验（包括诊断与探针）累计 API 花费 \$\Nb{spend_total}（附录~\ref{app:repro}）。
+
+\PT{7.2}%
+我们比较九个配置，共十次完整实验（\Csq 独立运行两次）。除公平基线外，它们沿两条路线排成一个阶梯，相邻两级只差一处改动：
+\begin{itemize}
+\item \textbf{基线}：MLAQ~\cite{mlaq}；以及\textbf{公平基线}：只把基线对话提示中一条与环境不一致的规则改正（第~\ref{sec:exp-fair} 节），其余与基线相同。
+\item \textbf{数值路线}：VDN 式值分解~\cite{sunehag2018vdn}；值分解修复版（个体探索 + 联合价值选路）。
+\item \textbf{语言路线}：LangMARL 式评审~\cite{langmarl}（建议写进提示，并据此定向展开）；逐人修正（相对前者唯一的改动是把建议编译为经过验证的联合动作）。
+\item \textbf{\Csq 的消融}：+ 多步修正（完整的组件 A，无组件 B）；+ 认证（逐人修正加组件 B）；\Csq（两个组件都有）。
+\end{itemize}
+除公平基线外，所有配置共用同一份对话提示（原提示）；所有配置用同一个模型和同样的预算。
+
+\PT{7.3}%
+主指标是最终达到最优步数的 case 数，统计检验用逐 case 配对的符号检验。
+\emph{首次最优}指第一次执行就达到最优步数；\emph{最终最优}指在 \Nb{budget_execs} 次执行之内达到最优步数。
+我们按最优路线所需的最少交接次数（0 次、1 次、至少 2 次）对 case 分组，分组由精确 BFS 得到。
+成本指标包括 LLM 调用次数、接口返回的真实输入与输出 token，以及撞上节点上限的 case 数。
+符号检验只计只有一方达到最优的 case，报告双侧 $p$ 值；“$a$:$b$”表示只有本方做到的有 $a$ 个、只有对照做到的有 $b$ 个。
+
+\subsection{主结果}\label{sec:exp-main}
+
+\PT{7.4}%
+\Csq 两次运行的最终最优分别为 \Nb{v5c_final}/\allowbreak\Nb{n_cases} 和 \Nb{v5c2_final}/\allowbreak\Nb{n_cases}，是所有配置中最高的（表~\ref{tab:main}）。
+基线为 \Nb{base_final}；只用一个组件的配置最高为 \Nb{v5_final}。
+在至少需要两次交接的 \Nb{n_h2} 个 case 上，\Csq 分别解出 \Nb{v5c_h2} 和 \Nb{v5c2_h2} 个，基线一个也没有解出，公平基线解出 \Nb{fb_h2} 个。
+公平基线最终解出 \Nb{fb_final} 个，\Csq 对它逐 case 为 \Nb{pw_v5c_fb}:\Nb{pl_v5c_fb} 和 \Nb{pw_v5c2_fb}:\Nb{pl_v5c2_fb}（均为 \Nb{pp_v5c_fb}），没有输掉任何一个 case。
+各配置的首次最优彼此接近（\Nb{vdn4_first}--\Nb{v5c2_first}），差距远小于最终最优的差距（\Nb{vdn4_final}--\Nb{v5c_final}）：
+\Csq 的提升大部分来自之后几次执行中的修复。第一次运行中有 \Nb{v5c_improved} 个 case 首次执行没有达到最优、之后修到了最优，基线只有 \Nb{base_improved} 个。这与方法的设计一致。
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{主结果：\Nb{n_cases} 个 case 的完整实验，从空记忆开始。公平基线只改正了对话提示中的一条规则，其余配置都用原提示。“多次交接”为至少需要两次同一步交接的 \Nb{n_h2} 个 case 中解出的个数；“对基线”为逐 case 配对中只有本方/只有基线达到最优的 case 数；token 为接口返回的真实用量，旧版本未记录（---）。}
+\label{tab:main}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{L{4.3cm}C{0.8cm}C{0.8cm}C{1.1cm}C{1.1cm}C{1.1cm}C{0.9cm}C{1.05cm}C{1.05cm}}
+\toprule
+配置 & 首优 & 终优 & 多次交接 & 对基线 & LLM 调用 & 撞上限 & 输入 token & 输出 token \\
+\midrule
+基线 MLAQ & \Nb{base_first} & \Nb{base_final} & \Nb{base_h2} & --- & \Nb{base_callsfmt} & \Nb{base_capraw} & \Nb{base_tokin} & \Nb{base_tokout} \\
+公平基线（改正提示规则） & \Nb{fb_first} & \Nb{fb_final} & \Nb{fb_h2} & \Nb{pw_fb_base}:\Nb{pl_fb_base} & \Nb{fb_callsfmt} & \Nb{fb_capraw} & \Nb{fb_tokin} & \Nb{fb_tokout} \\
+VDN 值分解 & \Nb{vdn4_first} & \Nb{vdn4_final} & \Nb{vdn4_h2} & \Nb{pw_vdn4_base}:\Nb{pl_vdn4_base} & \Nb{vdn4_callsfmt} & \Nb{vdn4_capraw} & \Nb{vdn4_tokin} & \Nb{vdn4_tokout} \\
+值分解修复版 & \Nb{v7_first} & \Nb{v7_final} & \Nb{v7_h2} & \Nb{pw_v7_base}:\Nb{pl_v7_base} & \Nb{v7_callsfmt} & \Nb{v7_capraw} & \Nb{v7_tokin} & \Nb{v7_tokout} \\
+LangMARL 式评审（建议写进提示） & \Nb{L3_first} & \Nb{L3_final} & \Nb{L3_h2} & \Nb{pw_L3_base}:\Nb{pl_L3_base} & \Nb{L3_callsfmt} & \Nb{L3_capraw} & \Nb{L3_tokin} & \Nb{L3_tokout} \\
+逐人修正（编译为验证动作） & \Nb{L4_first} & \Nb{L4_final} & \Nb{L4_h2} & \Nb{pw_L4_base}:\Nb{pl_L4_base} & \Nb{L4_callsfmt} & \Nb{L4_capraw} & \Nb{L4_tokin} & \Nb{L4_tokout} \\
+逐人修正 + 认证 & \Nb{L4c_first} & \Nb{L4c_final} & \Nb{L4c_h2} & \Nb{pw_L4c_base}:\Nb{pl_L4c_base} & \Nb{L4c_callsfmt} & \Nb{L4c_capraw} & \Nb{L4c_tokin} & \Nb{L4c_tokout} \\
+逐人修正 + 多步修正 & \Nb{v5_first} & \Nb{v5_final} & \Nb{v5_h2} & \Nb{pw_v5_base}:\Nb{pl_v5_base} & \Nb{v5_callsfmt} & \Nb{v5_capraw} & \Nb{v5_tokin} & \Nb{v5_tokout} \\
+\textcolor{OursC}{\textbf{\Csq（第一次）}} & \Nb{v5c_first} & \textbf{\Nb{v5c_final}} & \textbf{\Nb{v5c_h2}} & \Nb{pw_v5c_base}:\Nb{pl_v5c_base} & \Nb{v5c_callsfmt} & \Nb{v5c_capraw} & \Nb{v5c_tokin} & \Nb{v5c_tokout} \\
+\textcolor{OursC}{\textbf{\Csq（第二次）}} & \Nb{v5c2_first} & \textbf{\Nb{v5c2_final}} & \textbf{\Nb{v5c2_h2}} & \Nb{pw_v5c2_base}:\Nb{pl_v5c2_base} & \Nb{v5c2_callsfmt} & \Nb{v5c2_capraw} & \Nb{v5c2_tokin} & \Nb{v5c2_tokout} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\PT{7.5}%
+在逐 case 配对检验中，\Csq 对其他配置几乎没有输掉的 case（附录表~\ref{tab:pairs}）。
+第一次和第二次运行，对基线分别为 \Nb{pair_v5c_base} 和 \Nb{pair_v5c2_base}；对逐人修正为 \Nb{pair_v5c_L4} 和 \Nb{pair_v5c2_L4}；对 + 多步修正为 \Nb{pair_v5c_v5} 和 \Nb{pair_v5c2_v5}；对 + 认证为 \Nb{pair_v5c_L4c} 和 \Nb{pair_v5c2_L4c}。
+所有这些比较中，\Csq 只输掉 1 个 case。
+两次运行之间为 \Nb{pair_v5c2_v5c}（\Nb{pp_v5c2_v5c}）：第二次没有解出的 \Nb{rep_loss_n} 个都是需要多次交接的 5 步 case，执行次数用完，但没有撞上节点上限。
+作为噪声的参照，基线从同一份记忆快照热启动重跑一次，结果为 \Nb{ws_rep_f} 对 \Nb{ws_rep_rf}（\Nb{ws_rep_w}:\Nb{ws_rep_l}）。两次运行的差异在噪声范围之内。
+
+\PT{7.6}%
+这些提升是在更少的 LLM 调用下取得的。
+\Csq 两次运行分别调用 \Nb{v5c_callsfmt} 和 \Nb{v5c2_callsfmt} 次，基线 \Nb{base_callsfmt} 次，分别少 \Nb{v5c_save_base} 和 \Nb{v5c2_save_base}；比公平基线（\Nb{fb_callsfmt} 次）分别少 \Nb{v5c_save_fb} 和 \Nb{v5c2_save_fb}。
+基线没有记录 token；与逐人修正相比，\Csq 的输入 token 少 \Nb{v5c_tokin_save} 和 \Nb{v5c2_tokin_save}，输出 token 少 \Nb{v5c_tokout_save} 和 \Nb{v5c2_tokout_save}。
+数值路线反而更贵：两个值分解版本的调用分别多 \Nb{vdn4_calls_more} 和 \Nb{v7_calls_more}。
+节省主要来自组件 B：在逐人修正上单加认证，调用就少 \Nb{L4c_save_L4}。
+
+\subsection{从原样移植到重新设计}\label{sec:exp-ladder}
+
+\PT{7.7}%
+图~\ref{fig:ladder} 的阶梯从数值路线开始：把值分解原样移植过来，没有带来任何提升。
+VDN 式值分解最终解出 \Nb{vdn4_final} 个，对基线显著变差（\Nb{pp_vdn4_base}）；修复版解出 \Nb{v7_final} 个（\Nb{pp_v7_base}）。
+这与命题~\ref{prop:joint} 一致：在同一份记忆上，值分解只能与联合价值打平，而 LLM 的提议并没有因此改变（第~\ref{sec:numeric} 节）。
+
+\PT{7.8}%
+语言路线上，每一级重新设计都带来提升，而第一处显著的提升来自把建议编译成经过验证的动作。
+LangMARL 式评审（建议写进提示并定向展开）解出 \Nb{L3_final} 个，对基线 \Nb{pw_L3_base}:\Nb{pl_L3_base}（\Nb{pp_L3_base}）。
+在它之上，唯一的改动是把建议编译为经过验证的联合动作（逐人修正）：解出 \Nb{L4_final} 个，对前一级 \Nb{pair_L4_L3}（\Nb{pp_L4_L3}）。这一步直接检验了“说了却没有做到”。
+再加多步修正：\Nb{v5_final} 个，对逐人修正 \Nb{pair_v5_L4}（\Nb{pp_v5_L4}），不显著。
+再加认证，即 \Csq：\Nb{v5c_final} 和 \Nb{v5c2_final} 个。
+值得注意的是，阶梯的最后一级最大：两个组件分开时各自的收益都不显著，合在一起时才显著（第~\ref{sec:exp-ablation} 节）。
+
+\subsection{说了却没有做到：漏斗}\label{sec:exp-funnel}
+
+\PT{7.9}%
+表~\ref{tab:funnel}（第~\ref{sec:language} 节）的漏斗说明了编译为什么有效：被执行的转移从 \Nb{f_v2_executed_edges} 次、\Nb{f_v3_executed_edges} 次提高到 \Nb{f_v4_executed_edges} 次。
+三种方式从同一份基线记忆出发，在 4 步和 6 步难度上热启动。
+只写进提示：\Nb{f_v2_added} 条建议 $\to$ \Nb{f_v2_prompt_uses} 次出现在提示中 $\to$ \Nb{f_v2_new_edges} 条新转移 $\to$ \Nb{f_v2_executed_edges} 次被执行。
+定向展开：\Nb{f_v3_directed_expansions} 次 $\to$ \Nb{f_v3_new_edges} 条新转移 $\to$ \Nb{f_v3_executed_edges} 次被执行。
+编译并验证：\Nb{f_v4_directed_expansions} 次 $\to$ \Nb{f_v4_new_edges} 条新转移 $\to$ \Nb{f_v4_executed_edges} 次被执行，是定向展开的 \Nb{f_v4_exec_ratio} 倍。
+这对应命题~\ref{prop:compile}：编译后的修正不再经过提议者，评审的意思不会在对话中被改写。
+
+\subsection{预算泄漏与认证}\label{sec:exp-leak}
+
+\PT{7.10}%
+组件 B 消除了预算泄漏，撞上限导致的失败也随之消失。
+不带认证的三个配置中，有 \Nb{leak_L4}--\Nb{leak_base} 的 LLM 展开落在已解决的状态上（表~\ref{tab:leak}）；\Csq 中这一比例按设计为 0，我们只用它核对机制确实生效，不把它当作实验结果。
+\Csq 第一次运行没有失败的 case；第二次的 \Nb{rep_loss_n} 个失败都没有撞上限（\Nb{capfail_v5c2}）。
+在逐人修正上单加认证：调用少 \Nb{L4c_save_L4}，撞上限的 case 从 \Nb{L4_capraw} 个降到 \Nb{L4c_capraw} 个。
+
+\PT{7.11}%
+证书随 case 累积：越往后，越多的状态在进入时就已经解决。
+第一次运行共写入 \Nb{v5c_certs} 条证书，覆盖最终记忆中 \Nb{v5c_certshare} 的状态；第二次为 \Nb{v5c2_certs} 条、\Nb{v5c2_certshare}。
+第一次运行中，组件 B 删去 \Nb{v5c_vremoved} 个虚拟子节点，接入 \Nb{v5c_spliced} 条记忆边。
+带认证的运行最终记忆中的边也少得多（\Csq 第一次 \Nb{v5c_memedges} 条，+ 多步修正 \Nb{v5_memedges} 条），这与“省下的调用原本大多花在已解决状态上的多余提议”相一致。
+图~\ref{fig:cumcalls} 显示，各配置的累计调用曲线在中后段分开；图~\ref{fig:certgrowth} 显示证书数随 case 顺序增长。
+
+\begin{figure}[t]
+\centering
+\begin{minipage}[t]{0.48\textwidth}\centering
+\fbox{\parbox[c][4.2cm][c]{0.9\linewidth}{\centering\small\textcolor{GapC}{【待补】}\\累计 LLM 调用随 case 顺序的曲线\\（基线、逐人修正、+ 多步修正、\Csq 两次）\\数据：各完整实验的逐 case 日志}}
+\captionof{figure}{累计 LLM 调用随 case 顺序的变化。}
+\label{fig:cumcalls}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\centering
+\fbox{\parbox[c][4.2cm][c]{0.9\linewidth}{\centering\small\textcolor{GapC}{【待补】}\\证书数随 case 顺序的累积，\\叠加“起点进入时已认证”的比例\\数据：带认证的三次运行}}
+\captionof{figure}{证书随 case 顺序累积。}
+\label{fig:certgrowth}
+\end{minipage}
+\end{figure}
+
+\todo{补一个统计：每个 case 的起点“进入时已认证”的比例随难度的变化（数据已有，需写脚本）；图~\ref{fig:cumcalls}、\ref{fig:certgrowth} 从方法页转成 pgfplots。}
+
+\subsection{2\texorpdfstring{$\times$}{×}2 消融：两个组件互补}\label{sec:exp-ablation}
+
+\PT{7.12}%
+2$\times$2 消融显示两个组件互补：单加任何一个都不显著，两个一起时显著（表~\ref{tab:2x2}、图~\ref{fig:interaction}）。
+以逐人修正（\Nb{L4_final}）为起点：单加多步修正得到 \Nb{v5_final}（+\Nb{gain_A}，\Nb{pair_v5_L4}，\Nb{pp_v5_L4}）；单加认证得到 \Nb{L4c_final}（+\Nb{gain_B}，\Nb{pair_L4c_L4}，\Nb{pp_L4c_L4}）。
+两个都加得到 \Nb{v5c_final} 和 \Nb{v5c2_final}（+\Nb{gain_AB1} 和 +\Nb{gain_AB2}；对逐人修正 \Nb{pair_v5c_L4}、\Nb{pair_v5c2_L4}）。
+交互项（两个都加的增益减去两个单加增益之和）为 +\Nb{inter1} 和 +\Nb{inter2}，与命题~\ref{prop:mult} 的预测一致；图~\ref{fig:interaction} 中两条线明显不平行。
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{2$\times$2 消融：在逐人修正之上加多步修正（组件 A 的后半）与认证（组件 B）}
+\label{tab:2x2}
+\begin{tabular}{L{2.6cm}L{5.6cm}L{6.6cm}}
+\toprule
+ & 无认证 & 有认证 \\
+\midrule
+无多步修正 & 终优 \Nb{L4_final}；多次交接 \Nb{L4_h2}；调用 \Nb{L4_callsfmt}；撞上限 \Nb{L4_capraw} & 终优 \Nb{L4c_final}；多次交接 \Nb{L4c_h2}；调用 \Nb{L4c_callsfmt}；撞上限 \Nb{L4c_capraw} \\
+有多步修正 & 终优 \Nb{v5_final}；多次交接 \Nb{v5_h2}；调用 \Nb{v5_callsfmt}；撞上限 \Nb{v5_capraw} & \textbf{终优 \Nb{v5c_final} / \Nb{v5c2_final}；多次交接 \Nb{v5c_h2} / \Nb{v5c2_h2}；调用 \Nb{v5c_callsfmt} / \Nb{v5c2_callsfmt}；撞上限 \Nb{v5c_capraw} / \Nb{v5c2_capraw}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=7.6cm, height=5.4cm, xmin=-0.3, xmax=1.3, xtick={0,1}, xticklabels={无认证,有认证}, ymin=146, ymax=164,
+  ylabel={最终最优（共 \Nb{n_cases}）}, ylabel style={font=\small}, legend style={font=\footnotesize, at={(1.04,0.5)}, anchor=west}, ymajorgrids]
+\addplot[mark=o, gray!70!black, thick] coordinates {(0,\Nx{L4_finalraw}) (1,\Nx{L4c_finalraw})};
+\addplot[mark=*, blue!75!black, thick] coordinates {(0,\Nx{v5_finalraw}) (1,\Nx{v5c_finalraw})};
+\addplot[only marks, mark=diamond*, mark size=3pt, blue!50] coordinates {(1,\Nx{v5c2_finalraw})};
+\legend{无多步修正,有多步修正（\Csq 第一次）,\Csq 第二次}
+\end{axis}
+\end{tikzpicture}
+\caption{2$\times$2 消融的交互图。两条线不平行：有多步修正时，加认证的增益远大于无多步修正时，交互项为正（命题~\ref{prop:mult}）。}
+\label{fig:interaction}
+\end{figure}
+
+\PT{7.13}%
+互补的原因，可以直接在失败的 case 上看到。
+只加多步修正时，\Nb{mech_n} 个失败的 case 全部撞上了节点上限，各用了 \Nb{v5_fail_calls_lo}--\Nb{v5_fail_calls_hi} 次调用：修正有了，预算没了。
+\Csq 在这 \Nb{mech_n} 个 case 上分别解出 \Nb{mech_v5c_ok} 个和 \Nb{mech_v5c2_ok} 个，平均只用 \Nb{v5c_fail_calls_mean} 和 \Nb{v5c2_fail_calls_mean} 次调用。
+只加认证时预算够了，但逐人修正修不完需要多次交接的 case：解出数仍是 \Nb{L4c_h2}/\allowbreak\Nb{n_h2}，与不加认证时相同。
+这正是命题~\ref{prop:mult} 中 $p$ 与 $q$ 的分工：组件 A 决定“有没有正确的修正”，组件 B 决定“有没有预算去落实它”。
+
+\subsection{提升出现在哪里}\label{sec:exp-where}
+
+\PT{7.14}%
+按最优路线所需的最少交接次数分组之后，需要多次交接的 case 最能区分各个配置（附录表~\ref{tab:hgroups}）。
+不需要交接的 \Nb{n_h0} 个 case：基线解出 \Nb{base_hg0} 个，\Csq 两次分别解出 \Nb{v5c_hg0} 和 \Nb{v5c2_hg0} 个，即全部。
+只需交接一次的 \Nb{n_h1} 个 case：基线 \Nb{base_hg1} 个，建议写进提示 \Nb{L3_hg1} 个，从逐人修正起都是 \Nb{L4_hg1} 个；单步的交接，逐人修正已经够用。
+至少交接两次的 \Nb{n_h2} 个 case：基线 \Nb{base_hg2} 个，建议写进提示 \Nb{L3_hg2} 个；逐人修正 \Nb{L4_hg2} 个，加认证仍是 \Nb{L4c_hg2} 个；+ 多步修正 \Nb{v5_hg2} 个；\Csq{} \Nb{v5c_hg2} 和 \Nb{v5c2_hg2} 个。
+公平基线在三组上分别解出 \Nb{fb_hg0}、\Nb{fb_hg1}、\Nb{fb_hg2} 个：改正规则让它解出了一部分交接 case，但在不需要交接的 case 上反而少了 \Nb{fbreg_h0} 个（第~\ref{sec:exp-fair} 节）。
+多步计划解决“修什么”，认证解决“有没有预算去修”；在需要多次交接的 case 上，两者缺一不可。
+这一结论目前只在开发所用的 \Nb{n_cases} 个 case 上成立：在开发中没有用过的 case 里，至少交接两次的只有 \Nb{n47_hsize2} 个，\Csq 在这些 case 上并不比公平基线好（第~\ref{sec:exp-ext} 节）。
+
+\subsection{理论假设的逐条检验}\label{sec:exp-assump}
+
+\PT{7.15}%
+第~\ref{sec:theory} 节的定理所依赖的每一条假设，我们都在六次完整运行（基线、逐人修正、+ 多步修正、+ 认证、\Csq 两次）的数据上逐条检验（表~\ref{tab:assump}）。
+\ref{as:det}：全部 \Nb{chk_replay_total} 条执行轨迹用精确模拟器重放，\Nb{chk_replay_ok} 条一致。
+\ref{as:sound}：六次运行的最终记忆共 \Nb{chk_edges_all} 条边，全部是真实转移，没有任何纠错或删除记录。
+\ref{as:lb}：标注的最优步数在 \Nb{label_ok}/\allowbreak\Nb{n_cases} 个 case 上等于精确 BFS 的最优步数。
+证书：\Nb{chk_certs_ok}/\allowbreak\Nb{chk_certs_all} 条与 BFS 一致，并且证书集合恰好等于真实执行中的最优状态。
+验证器\emph{不完备}：在逐人修正的完整实验中，检查器否决了 \Nb{rej_n} 次按建议拼出的联合动作，按精确规则复核，其中 \Nb{rej_false} 次误拒了合法动作（多为交接）。这会削弱推论~\ref{cor:break} 和定理~\ref{thm:oneround} 的前提，但不影响正确性（注~\ref{rem:gap}）。
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{理论假设的逐条检验（六次完整运行）}
+\label{tab:assump}
+\begin{tabular}{L{3.2cm}L{7.6cm}L{4.2cm}}
+\toprule
+对象 & 检验与结果 & 支撑的结论 \\
+\midrule
+\ref{as:det} 确定性 & 全部 \Nb{chk_replay_total} 条执行轨迹用精确模拟器重放，\Nb{chk_replay_ok} 条一致 & 全部定理的前提 \\
+\ref{as:sound} 记忆可靠 & 最终记忆共 \Nb{chk_edges_all} 条边，错误 \Nb{chk_edges_wrong} 条；无纠错或删除记录 & 引理~\ref{lem:ub}，定理~\ref{thm:cert}、\ref{thm:prune}、\ref{thm:mono} \\
+\ref{as:lb} 可采纳下界 & 标注 \Nb{label_ok}/\allowbreak\Nb{n_cases} 等于 BFS 最优 & 引理~\ref{lem:lb}，定理~\ref{thm:cert} \\
+证书 & \Nb{chk_certs_ok}/\allowbreak\Nb{chk_certs_all} 与 BFS 一致；集合等于真实执行的最优状态 & 定理~\ref{thm:cert}，推论~\ref{cor:exec} \\
+验证器完备性 & \Nb{rej_n} 次否决中 \Nb{rej_false} 次误拒合法动作 & 推论~\ref{cor:break}、定理~\ref{thm:oneround} 的前提（部分不满足） \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{公平性与不用标注}\label{sec:exp-fair}
+
+\PT{7.16}%
+为了排除提升来自提示措辞，我们做了两组公平性对照，并如实报告基线提示中的一处问题（表~\ref{tab:fair}）。
+\emph{基线提示中的问题。}实现框架的对话提示中有一条与环境不一致的规则：“目标面板必须为空”。环境实际上允许目标面板在同一步被腾空，所以这条规则会抑制交接。所有配置，包括 \Csq，都沿用同一份对话提示；而评审的提示写的是与环境一致的规则。
+\emph{改正这条规则后的基线。}我们从基线的记忆快照出发，在 4、5 步难度的 \Nb{fc_tipfix_n} 个 case 上热启动：最终最优为 \Nb{fc_tipfix_final} 对 \Nb{fc_tipfix_reffinal}（\Nb{fc_tipfix_w}:\Nb{fc_tipfix_l}），\Nb{fc_tipfix_nh} 个交接 case 中解出 \Nb{fc_tipfix_h} 个，原来为 \Nb{fc_tipfix_refh} 个。
+作为参照，+ 多步修正（原提示，从逐人修正的快照出发）在同一组交接 case 上解出 \Nb{fc_v5ws_h} 个。
+因此，主表中基线与 \Csq 的差距有一部分来自这条规则，但机制带来的提升更大。下面的完整实验证实了这一点。
+
+\emph{删去评审提示中的交接规则。}逐人修正的最终最优为 \Nb{fc_nohint_final} 对 \Nb{fc_nohint_reffinal}，交接 case 为 \Nb{fc_nohint_h} 对 \Nb{fc_nohint_refh}，没有变化。评审的作用并不来自“被告知了规则”。
+\emph{公平基线的完整实验。}我们用改正后的提示从空记忆跑了一次完整实验（表~\ref{tab:main} 的公平基线）。
+它首次最优 \Nb{fb_first}、最终最优 \Nb{fb_final}，对基线 \Nb{pw_fb_base}:\Nb{pl_fb_base}（\Nb{pp_fb_base}）；至少交接两次的 \Nb{n_h2} 个 case 解出 \Nb{fb_h2} 个（基线 \Nb{base_h2} 个）；LLM 调用少 \Nb{fb_save_base}，撞上限的 case 从 \Nb{base_capraw} 个降到 \Nb{fb_capraw} 个。
+\Csq 对它仍为 \Nb{pw_v5c_fb}:\Nb{pl_v5c_fb} 和 \Nb{pw_v5c2_fb}:\Nb{pl_v5c2_fb}（\Nb{pp_v5c_fb}），首次最优则相当（\Nb{pfw_v5c_fb}:\Nb{pfl_v5c_fb} 和 \Nb{pfw_v5c2_fb}:\Nb{pfl_v5c2_fb}）：差距同样来自之后几次执行中的修复。
+改正规则补回了基线与 \Csq 之间差距（\Nb{base_final} 对 \Nb{v5c_final}）的一部分，其余来自 \Csq 的两个组件。
+
+\emph{改正规则的副作用。}公平基线输给基线的 \Nb{pl_fb_base} 个 case（\Nb{fbreg_d}）全部不需要交接，而且每个都恰好比最优多一步；公平基线在这些 case 上用了 \Nb{fbreg_calls_lo}--\Nb{fbreg_calls_hi} 次调用，基线只用 \Nb{fbreg_basecalls_lo}--\Nb{fbreg_basecalls_hi} 次。
+它赢基线的 \Nb{pw_fb_base} 个 case 中，不需要交接、交接一次、至少交接两次的分别有 \Nb{fbwin_h0}、\Nb{fbwin_h1}、\Nb{fbwin_h2} 个。
+\Csq 对公平基线的 \Nb{pw_v5c_fb} 个胜例中，\Nb{v5cfb_win_fbreg} 个正是这些退步的 case，其余 \Nb{v5cfb_win_h1} 个交接一次、\Nb{v5cfb_win_h2} 个至少交接两次；\Csq 第二次运行为 \Nb{v5c2fb_win_fbreg}、\Nb{v5c2fb_win_h1}、\Nb{v5c2fb_win_h2} 个。
+\todo{诊断公平基线在不需要交接的 case 上退步的原因（推测：改正后的规则让提议者更常尝试交接，记忆锁定在多一步的路线上；尚未核实，只需分析现有日志）。结论决定正文如何描述这一基线。}
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{公平性对照：4、5 步难度热启动，各 \Nb{fc_tipfix_n} 例，其中交接 case \Nb{fc_tipfix_nh} 个。各行的参照是出发快照所属的完整实验在同一组 case 上的结果。}
+\label{tab:fair}
+\begin{tabular}{L{5.6cm}L{2.4cm}L{3.6cm}L{2.8cm}}
+\toprule
+对照 & 出发快照 & 终优（胜:负） & 交接 case \\
+\midrule
+基线，改正对话提示中的规则 & 基线 & \Nb{fc_tipfix_final} 对 \Nb{fc_tipfix_reffinal}（\Nb{fc_tipfix_w}:\Nb{fc_tipfix_l}） & \Nb{fc_tipfix_h} 对 \Nb{fc_tipfix_refh} \\
+逐人修正，删去评审提示中的交接规则 & 逐人修正 & \Nb{fc_nohint_final} 对 \Nb{fc_nohint_reffinal}（\Nb{fc_nohint_w}:\Nb{fc_nohint_l}） & \Nb{fc_nohint_h} 对 \Nb{fc_nohint_refh} \\
+参照：+ 多步修正（原提示） & 逐人修正 & \Nb{fc_v5ws_final} 对 \Nb{fc_v5ws_reffinal}（\Nb{fc_v5ws_w}:\Nb{fc_v5ws_l}） & \Nb{fc_v5ws_h} 对 \Nb{fc_v5ws_refh} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\PT{7.17}%
+最后，我们离线检验组件 B 是否离不开标注（表~\ref{tab:labelfree}）。
+在 Sort 的全部 \Nb{pdb_tight_total} 个状态上，两两模式数据库（命题~\ref{prop:pdb}）有 \Nb{pdb_tight_n} 个精确（\Nb{pdb_tight}），只看单个方块的简单松弛只有 \Nb{simple_tightpct}。
+用两两模式数据库代替标注，三次带认证运行的记忆中可认证的状态分别为 \Nb{pdb_v5c_free}、\Nb{pdb_v5c2_free}、\Nb{pdb_L4c_free} 个（标注版为 \Nb{pdb_v5c_label}、\Nb{pdb_v5c2_label}、\Nb{pdb_L4c_label} 个），没有任何错误。
+在线运行尚缺。
+\note{正文篇幅紧张时，这一段与表~\ref{tab:labelfree} 可以移到附录。}
+\todo{用两两模式数据库代替标注，在线运行一次 \Csq 的完整实验。}
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{不用标注的下界（离线）：精确的比例与可认证的状态数}
+\label{tab:labelfree}
+\begin{tabular}{L{4.4cm}C{2.6cm}C{2.2cm}C{2.2cm}C{2.6cm}}
+\toprule
+下界 & 精确的状态 & \Csq 第一次 & \Csq 第二次 & 逐人修正 + 认证 \\
+\midrule
+标注的最优步数（现做法） & --- & \Nb{pdb_v5c_label} & \Nb{pdb_v5c2_label} & \Nb{pdb_L4c_label} \\
+简单松弛（单个方块） & \Nb{simple_tightpct} & \Nb{simple_free_one} & \Nb{simple_free_two} & \Nb{simple_free_four} \\
+两两模式数据库 & \Nb{pdb_tight} & \Nb{pdb_v5c_free} & \Nb{pdb_v5c2_free} & \Nb{pdb_L4c_free} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{开发中没有用过的 case}\label{sec:exp-ext}
+
+\PT{7.18}%
+方法确定之后，我们补测了用例库中其余 \Nb{lib_untested} 个 case（\Nb{lib_untested_per_d}）。它们在开发中从未用过，可以看作留出集。
+每个难度从该次完整实验跑完本难度前 \Nb{lib_cap} 个 case 时的记忆快照出发，跑完剩下的 case，等价于这次完整实验在该难度多跑了这些 case；后面的难度看不到它们。
+基线、公平基线和 \Csq 两次运行各补测一次（表~\ref{tab:ext}）。
+
+\PT{7.19}%
+在这 \Nb{lib_untested} 个 case 上，\Csq 解出 \Nb{n47_v5c_final} 和 \Nb{n47_v5c2_final} 个，公平基线 \Nb{n47_fb_final} 个，基线 \Nb{n47_base_final} 个。
+\Csq 对基线为 \Nb{pwn47_v5c_base}:\Nb{pln47_v5c_base} 和 \Nb{pwn47_v5c2_base}:\Nb{pln47_v5c2_base}（\Nb{ppn47_v5c_base}），对公平基线只有 \Nb{pwn47_v5c_fb}:\Nb{pln47_v5c_fb}（\Nb{ppn47_v5c_fb}）和 \Nb{pwn47_v5c2_fb}:\Nb{pln47_v5c2_fb}（\Nb{ppn47_v5c2_fb}），不显著。
+效率上的优势在新 case 上依然存在：\Csq 调用 \Nb{n47_v5c_callsfmt} 和 \Nb{n47_v5c2_callsfmt} 次，公平基线 \Nb{n47_fb_callsfmt} 次、基线 \Nb{n47_base_callsfmt} 次；\Csq 两次都没有撞上节点上限，公平基线 \Nb{n47_fb_capraw} 次、基线 \Nb{n47_base_capraw} 次。
+
+\PT{7.20}%
+需要如实说明的是多次交接。
+在开发所用的 \Nb{n_cases} 个 case 中，\Csq 解出至少交接两次的 case \Nb{v5c_h2} 和 \Nb{v5c2_h2} 个，公平基线 \Nb{fb_h2} 个；
+新 case 中这类 case 只有 \Nb{n47_hsize2} 个，\Csq 解出 \Nb{n47_v5c_hg2} 和 \Nb{n47_v5c2_hg2} 个，公平基线 \Nb{n47_fb_hg2} 个，而且公平基线在其中各有 \Nb{n47_fbover_v5c_h2} 个胜过 \Csq。
+样本太小，不足以下结论；但“\Csq 解决多次交接”的论断目前只在开发所用的 case 上得到支持，正文据此收窄表述，并把它列为需要第二个环境检验的问题（第~\ref{sec:limits} 节）。
+
+\PT{7.21}%
+合并全部 \Nb{lib_nongoal} 个非目标起点：\Csq 解出 \Nb{all_v5c_final} 和 \Nb{all_v5c2_final} 个，公平基线 \Nb{all_fb_final} 个，基线 \Nb{all_base_final} 个；
+\Csq 对公平基线为 \Nb{pwall_v5c_fb}:\Nb{plall_v5c_fb} 和 \Nb{pwall_v5c2_fb}:\Nb{plall_v5c2_fb}（\Nb{ppall_v5c_fb}），LLM 调用少 \Nb{all_v5c2_save_fb}--\Nb{all_v5c_save_fb}。
+补测期间，LLM 接口一度大量返回空回复；受影响的批次全部作废，在客户端加上空回复重试之后重跑（附录~\ref{app:repro}）。
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{开发中没有用过的 \Nb{lib_untested} 个 case（其中至少交接两次的 \Nb{n47_hsize2} 个），以及全部 \Nb{lib_nongoal} 个非目标起点。“对公平基线”为逐 case 配对中只有本方/只有公平基线达到最优的 case 数。}
+\label{tab:ext}
+\begin{tabular}{L{3.6cm}C{1.0cm}C{1.0cm}C{1.3cm}C{1.1cm}C{1.0cm}|C{1.0cm}C{1.3cm}C{1.5cm}}
+\toprule
+ & \multicolumn{5}{c|}{开发中没有用过的 \Nb{lib_untested} 个} & \multicolumn{3}{c}{全部 \Nb{lib_nongoal} 个} \\
+配置 & 首优 & 终优 & 多次交接 & LLM 调用 & 撞上限 & 终优 & LLM 调用 & 对公平基线 \\
+\midrule
+基线 MLAQ & \Nb{n47_base_first} & \Nb{n47_base_final} & \Nb{n47_base_hg2} & \Nb{n47_base_callsfmt} & \Nb{n47_base_capraw} & \Nb{all_base_final} & \Nb{all_base_callsfmt} & \Nb{plall_fb_base}:\Nb{pwall_fb_base} \\
+公平基线 & \Nb{n47_fb_first} & \Nb{n47_fb_final} & \Nb{n47_fb_hg2} & \Nb{n47_fb_callsfmt} & \Nb{n47_fb_capraw} & \Nb{all_fb_final} & \Nb{all_fb_callsfmt} & --- \\
+\textcolor{OursC}{\textbf{\Csq（第一次）}} & \Nb{n47_v5c_first} & \textbf{\Nb{n47_v5c_final}} & \Nb{n47_v5c_hg2} & \Nb{n47_v5c_callsfmt} & \Nb{n47_v5c_capraw} & \textbf{\Nb{all_v5c_final}} & \Nb{all_v5c_callsfmt} & \Nb{pwall_v5c_fb}:\Nb{plall_v5c_fb} \\
+\textcolor{OursC}{\textbf{\Csq（第二次）}} & \Nb{n47_v5c2_first} & \textbf{\Nb{n47_v5c2_final}} & \Nb{n47_v5c2_hg2} & \Nb{n47_v5c2_callsfmt} & \Nb{n47_v5c2_capraw} & \textbf{\Nb{all_v5c2_final}} & \Nb{all_v5c2_callsfmt} & \Nb{pwall_v5c2_fb}:\Nb{plall_v5c2_fb} \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -36,3 +36,16 @@ python algorithms/mlaq/run_MLAQ.py --task sort_dialog --optimal_steps 2 --skip_d
 
 保留原入口已有任务类型。
 已做的离线验证不等于真实 LLM 效果实验。未来改变价值学习或探索规则时，从完整目录复制为下一个编号 v3、v4，并更新本文、runtime_layout.py 的 ALGORITHM 及默认临时保存目录。不要命名为 latest/final，也不要在已发表结果对应版本中悄悄更改算法。
+
+## 使用 gpt-6.1-sol（2026-11-24 新增）
+
+`--llm_source gpt-6.1-sol` 从项目根 `.env` 读取 `GPT61_API_KEY` 与 `GPT61_API_BASE`。该模型是推理模型：
+接口只稳定接受默认 `temperature=1`，用 `max_completion_tokens` 代替 `max_tokens`，并需指定推理强度。
+`llm_options.py` 按模型名生成请求参数；其他模型仍用原来的 `temperature=0`，行为不变。
+`--reasoning_effort` 可选 `low`（默认，接口支持的最低档）、`medium`、`high`、`xhigh`；运行时 `args_*.json`
+记录 `reasoning_effort` 和实际生效的 `temperature=1.0`。采样不再确定，与以往 deepseek 批次比较时需多次重复。
+此改动只涉及 API 请求参数，没有修改搜索、价值迭代、UCB 或提示词。
+
+`--no_video`（2026-11-25 新增，`run_benchmark.py` 同样接受）：跳过相机渲染与回放视频导出。Sort/Sandwich 的
+`SortOneBlockTask`/`MakeSandwichTask` 继承 `environments/rocobench/envs/base_env.py`，开关在其中的
+`render_all_cameras` 与 `export_render_to_video` 生效；物理仿真、动作与结果不受影响。

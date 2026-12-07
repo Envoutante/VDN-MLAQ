@@ -1,0 +1,7744 @@
+=== waiting for <工作区>/VDN-MLAQ/data/sort_dialog/mlaq_tipfix/20261203_1757_gpt61sol_full difficulty 5 to finish 2026-12-03 17:57:14
+=== snapshot ready 2026-12-04 01:58:26: <工作区>/VDN-MLAQ/data/sort_dialog/mlaq_tipfix/20261203_1757_gpt61sol_full/run_4/case_29/lang_tree.pth
+    sha256(case_29)=b0c9e14aec3c56b6 sha256(run_4)=b0c9e14aec3c56b6
+=== mlaq_tipfix optimal_steps=5 run_4 from case 30 start 2026-12-04 01:58:26
+<工作区>/VDN-MLAQ/algorithms/mlaq_tipfix/prompting/dialog_model_prompter.py:117: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  self.memory = torch.load(self.memory_path)
+==== Run 4 starts ====
+============ Case 30 starts ============
+---------- Task Information ----------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel4
+pink_polygon is on panel3
+yellow_trapezoid is on panel2
+
+
+Target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+
+Initial Information:
+nothing
+
+-------------------------------------
+-------------- Start 1th round imagination --------------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel4
+pink_polygon is on panel3
+yellow_trapezoid is on panel2
+
+---------- Time step 0 ----------
+----- Use memory -----
+Imagination step 0:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel3
+NAME Bob ACTION PICK pink_polygon PLACE panel5
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel4
+pink_polygon is on panel5
+yellow_trapezoid is on panel3
+
+---------- Time step 1 ----------
+----- Use memory -----
+Imagination step 1:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION PICK pink_polygon PLACE panel7
+
+[State]
+[Cube States]
+blue_square is on panel4
+pink_polygon is on panel7
+yellow_trapezoid is on panel5
+
+---------- Time step 2 ----------
+----- Use memory -----
+Imagination step 2:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel7
+yellow_trapezoid is on panel6
+
+---------- Time step 3 ----------
+----- Use memory -----
+Imagination step 3:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK pink_polygon PLACE panel5
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel5
+yellow_trapezoid is on panel6
+
+---------- Time step 4 ----------
+----- Use memory -----
+Imagination step 4:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Imagination reaches the target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+-------------- End 1th round imagination --------------
+
+-------------- Start testing case 0 --------------
+Initial state: [State]
+[Cube States]
+blue_square is on panel4
+pink_polygon is on panel3
+yellow_trapezoid is on panel2
+
+Target state: [State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+------ Step 0 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel3
+NAME Bob ACTION PICK pink_polygon PLACE panel5
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel4
+pink_polygon is on panel5
+yellow_trapezoid is on panel3
+
+------ Step 1 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION PICK pink_polygon PLACE panel7
+State: 
+[State]
+[Cube States]
+blue_square is on panel4
+pink_polygon is on panel7
+yellow_trapezoid is on panel5
+
+------ Step 2 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+State: 
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel7
+yellow_trapezoid is on panel6
+
+------ Step 3 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK pink_polygon PLACE panel5
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel5
+yellow_trapezoid is on panel6
+
+------ Step 4 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Run finished after 5 timesteps
+
+============ Case 30 ends ============
+
+
+============ Case 31 starts ============
+---------- Task Information ----------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel7
+pink_polygon is on panel2
+yellow_trapezoid is on panel3
+
+
+Target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+
+Initial Information:
+nothing
+
+-------------------------------------
+-------------- Start 1th round imagination --------------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel7
+pink_polygon is on panel2
+yellow_trapezoid is on panel3
+
+---------- Time step 0 ----------
+----- Use LLM -----
+Time elapsed: 8.67
+----- Check the action -----
+Time elapsed: 11.05
+Time elapsed: 2.08
+----- Imagine the transition -----
+Time elapsed: 4.82
+----- Check the prediction -----
+Time elapsed: 7.90
+Time elapsed: 2.29
+Imagination step 0:
+EXECUTE
+NAME Alice ACTION PICK pink_polygon PLACE panel3
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel7
+pink_polygon is on panel3
+yellow_trapezoid is on panel5
+
+---------- Time step 1 ----------
+----- Use memory -----
+Imagination step 1:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel7
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+---------- Time step 2 ----------
+----- Use memory -----
+Imagination step 2:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK blue_square PLACE panel5
+
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+---------- Time step 3 ----------
+----- Use memory -----
+Imagination step 3:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+---------- Time step 4 ----------
+----- Use memory -----
+Imagination step 4:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Imagination reaches the target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+-------------- End 1th round imagination --------------
+
+-------------- Start testing case 0 --------------
+Initial state: [State]
+[Cube States]
+blue_square is on panel7
+pink_polygon is on panel2
+yellow_trapezoid is on panel3
+
+Target state: [State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+------ Step 0 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION PICK pink_polygon PLACE panel3
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel7
+pink_polygon is on panel3
+yellow_trapezoid is on panel5
+
+------ Step 1 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+State: 
+[State]
+[Cube States]
+blue_square is on panel7
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+------ Step 2 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK blue_square PLACE panel5
+State: 
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+------ Step 3 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+------ Step 4 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Run finished after 5 timesteps
+
+============ Case 31 ends ============
+
+
+============ Case 32 starts ============
+---------- Task Information ----------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel6
+yellow_trapezoid is on panel1
+
+
+Target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+
+Initial Information:
+nothing
+
+-------------------------------------
+-------------- Start 1th round imagination --------------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel6
+yellow_trapezoid is on panel1
+
+---------- Time step 0 ----------
+----- Use LLM -----
+Time elapsed: 5.52
+Time elapsed: 4.34
+Time elapsed: 3.67
+----- Check the action -----
+Time elapsed: 10.90
+Time elapsed: 2.41
+----- Imagine the transition -----
+Time elapsed: 4.78
+----- Check the prediction -----
+Time elapsed: 6.37
+Time elapsed: 2.09
+Imagination step 0:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel3
+NAME Bob ACTION PICK blue_square PLACE panel4
+NAME Chad ACTION PICK pink_polygon PLACE panel5
+
+[State]
+[Cube States]
+blue_square is on panel4
+pink_polygon is on panel5
+yellow_trapezoid is on panel3
+
+---------- Time step 1 ----------
+----- Use memory -----
+Imagination step 1:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION PICK pink_polygon PLACE panel7
+
+[State]
+[Cube States]
+blue_square is on panel4
+pink_polygon is on panel7
+yellow_trapezoid is on panel5
+
+---------- Time step 2 ----------
+----- Use memory -----
+Imagination step 2:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel7
+yellow_trapezoid is on panel6
+
+---------- Time step 3 ----------
+----- Use memory -----
+Imagination step 3:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK pink_polygon PLACE panel5
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel5
+yellow_trapezoid is on panel6
+
+---------- Time step 4 ----------
+----- Use memory -----
+Imagination step 4:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Imagination reaches the target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+-------------- End 1th round imagination --------------
+
+-------------- Start testing case 0 --------------
+Initial state: [State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel6
+yellow_trapezoid is on panel1
+
+Target state: [State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+------ Step 0 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel3
+NAME Bob ACTION PICK blue_square PLACE panel4
+NAME Chad ACTION PICK pink_polygon PLACE panel5
+State: 
+[State]
+[Cube States]
+blue_square is on panel4
+pink_polygon is on panel5
+yellow_trapezoid is on panel3
+
+------ Step 1 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION PICK pink_polygon PLACE panel7
+State: 
+[State]
+[Cube States]
+blue_square is on panel4
+pink_polygon is on panel7
+yellow_trapezoid is on panel5
+
+------ Step 2 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+State: 
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel7
+yellow_trapezoid is on panel6
+
+------ Step 3 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK pink_polygon PLACE panel5
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel5
+yellow_trapezoid is on panel6
+
+------ Step 4 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Run finished after 5 timesteps
+
+============ Case 32 ends ============
+
+
+============ Case 33 starts ============
+---------- Task Information ----------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel7
+pink_polygon is on panel6
+yellow_trapezoid is on panel4
+
+
+Target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+
+Initial Information:
+nothing
+
+-------------------------------------
+-------------- Start 1th round imagination --------------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel7
+pink_polygon is on panel6
+yellow_trapezoid is on panel4
+
+---------- Time step 0 ----------
+----- Use LLM -----
+Time elapsed: 13.40
+Time elapsed: 4.47
+Time elapsed: 3.77
+----- Check the action -----
+Time elapsed: 7.43
+Time elapsed: 2.53
+----- Imagine the transition -----
+Time elapsed: 5.21
+----- Check the prediction -----
+Time elapsed: 6.35
+Time elapsed: 1.92
+Imagination step 0:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK blue_square PLACE panel5
+
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel6
+yellow_trapezoid is on panel4
+
+---------- Time step 1 ----------
+----- Use LLM -----
+Time elapsed: 5.15
+Time elapsed: 3.64
+Time elapsed: 5.02
+----- Check the action -----
+Time elapsed: 9.50
+Time elapsed: 1.95
+----- Imagine the transition -----
+Time elapsed: 4.15
+----- Check the prediction -----
+Time elapsed: 6.39
+Time elapsed: 2.80
+Imagination step 1:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION PICK pink_polygon PLACE panel5
+
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel5
+yellow_trapezoid is on panel4
+
+---------- Time step 2 ----------
+----- Use memory -----
+Imagination step 2:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION PICK pink_polygon PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel3
+yellow_trapezoid is on panel4
+
+---------- Time step 3 ----------
+----- Use memory -----
+Imagination step 3:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel3
+yellow_trapezoid is on panel5
+
+---------- Time step 4 ----------
+----- Use memory -----
+Imagination step 4:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Imagination reaches the target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+-------------- End 1th round imagination --------------
+
+-------------- Start testing case 0 --------------
+Initial state: [State]
+[Cube States]
+blue_square is on panel7
+pink_polygon is on panel6
+yellow_trapezoid is on panel4
+
+Target state: [State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+------ Step 0 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK blue_square PLACE panel5
+State: 
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel6
+yellow_trapezoid is on panel4
+
+------ Step 1 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION PICK pink_polygon PLACE panel5
+State: 
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel5
+yellow_trapezoid is on panel4
+
+------ Step 2 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION PICK pink_polygon PLACE panel3
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel3
+yellow_trapezoid is on panel4
+
+------ Step 3 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel3
+yellow_trapezoid is on panel5
+
+------ Step 4 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Run finished after 5 timesteps
+
+============ Case 33 ends ============
+
+
+============ Case 34 starts ============
+---------- Task Information ----------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel6
+yellow_trapezoid is on panel2
+
+
+Target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+
+Initial Information:
+nothing
+
+-------------------------------------
+-------------- Start 1th round imagination --------------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel6
+yellow_trapezoid is on panel2
+
+---------- Time step 0 ----------
+----- Use LLM -----
+Time elapsed: 8.37
+----- Check the action -----
+Time elapsed: 11.59
+Time elapsed: 2.17
+----- Imagine the transition -----
+Time elapsed: 5.28
+----- Check the prediction -----
+Time elapsed: 7.35
+Time elapsed: 3.36
+Imagination step 0:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel3
+NAME Bob ACTION PICK blue_square PLACE panel4
+NAME Chad ACTION PICK pink_polygon PLACE panel5
+
+[State]
+[Cube States]
+blue_square is on panel4
+pink_polygon is on panel5
+yellow_trapezoid is on panel3
+
+---------- Time step 1 ----------
+----- Use memory -----
+Imagination step 1:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION PICK pink_polygon PLACE panel7
+
+[State]
+[Cube States]
+blue_square is on panel4
+pink_polygon is on panel7
+yellow_trapezoid is on panel5
+
+---------- Time step 2 ----------
+----- Use memory -----
+Imagination step 2:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel7
+yellow_trapezoid is on panel6
+
+---------- Time step 3 ----------
+----- Use memory -----
+Imagination step 3:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK pink_polygon PLACE panel5
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel5
+yellow_trapezoid is on panel6
+
+---------- Time step 4 ----------
+----- Use memory -----
+Imagination step 4:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Imagination reaches the target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+-------------- End 1th round imagination --------------
+
+-------------- Start testing case 0 --------------
+Initial state: [State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel6
+yellow_trapezoid is on panel2
+
+Target state: [State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+------ Step 0 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel3
+NAME Bob ACTION PICK blue_square PLACE panel4
+NAME Chad ACTION PICK pink_polygon PLACE panel5
+State: 
+[State]
+[Cube States]
+blue_square is on panel4
+pink_polygon is on panel5
+yellow_trapezoid is on panel3
+
+------ Step 1 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION PICK pink_polygon PLACE panel7
+State: 
+[State]
+[Cube States]
+blue_square is on panel4
+pink_polygon is on panel7
+yellow_trapezoid is on panel5
+
+------ Step 2 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+State: 
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel7
+yellow_trapezoid is on panel6
+
+------ Step 3 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK pink_polygon PLACE panel5
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel5
+yellow_trapezoid is on panel6
+
+------ Step 4 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Run finished after 5 timesteps
+
+============ Case 34 ends ============
+
+
+============ Case 35 starts ============
+---------- Task Information ----------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+
+Target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+
+Initial Information:
+nothing
+
+-------------------------------------
+-------------- Start 1th round imagination --------------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+---------- Time step 0 ----------
+----- Use memory -----
+Imagination step 0:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel1
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+---------- Time step 1 ----------
+----- Use memory -----
+Imagination step 1:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+---------- Time step 2 ----------
+----- Use memory -----
+Imagination step 2:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel3
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+---------- Time step 3 ----------
+----- Use memory -----
+Imagination step 3:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel5
+
+---------- Time step 4 ----------
+----- Use memory -----
+Imagination step 4:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Imagination reaches the target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+-------------- End 1th round imagination --------------
+
+-------------- Start testing case 0 --------------
+Initial state: [State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+Target state: [State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+------ Step 0 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel1
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+------ Step 1 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+------ Step 2 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel3
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+------ Step 3 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel5
+
+------ Step 4 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Run finished after 5 timesteps
+
+============ Case 35 ends ============
+
+
+============ Case 36 starts ============
+---------- Task Information ----------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel6
+yellow_trapezoid is on panel3
+
+
+Target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+
+Initial Information:
+nothing
+
+-------------------------------------
+-------------- Start 1th round imagination --------------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel6
+yellow_trapezoid is on panel3
+
+---------- Time step 0 ----------
+----- Use LLM -----
+Time elapsed: 6.00
+Time elapsed: 8.35
+----- Check the action -----
+Time elapsed: 5.85
+Time elapsed: 2.42
+----- Re-plan the action -----
+Time elapsed: 9.86
+----- Check the action -----
+Time elapsed: 16.37
+Time elapsed: 1.69
+----- Imagine the transition -----
+Time elapsed: 5.45
+----- Check the prediction -----
+Time elapsed: 10.75
+Time elapsed: 2.92
+Imagination step 0:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel1
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION PICK pink_polygon PLACE panel5
+
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel5
+yellow_trapezoid is on panel1
+
+---------- Time step 1 ----------
+----- Use memory -----
+Imagination step 1:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+---------- Time step 2 ----------
+----- Use memory -----
+Imagination step 2:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel3
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+---------- Time step 3 ----------
+----- Use memory -----
+Imagination step 3:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel5
+
+---------- Time step 4 ----------
+----- Use memory -----
+Imagination step 4:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Imagination reaches the target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+-------------- End 1th round imagination --------------
+
+-------------- Start testing case 0 --------------
+Initial state: [State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel6
+yellow_trapezoid is on panel3
+
+Target state: [State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+------ Step 0 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel1
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION PICK pink_polygon PLACE panel5
+State: 
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel5
+yellow_trapezoid is on panel1
+
+------ Step 1 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+------ Step 2 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel3
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+------ Step 3 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel5
+
+------ Step 4 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Run finished after 5 timesteps
+
+============ Case 36 ends ============
+
+
+============ Case 37 starts ============
+---------- Task Information ----------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel4
+pink_polygon is on panel2
+yellow_trapezoid is on panel1
+
+
+Target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+
+Initial Information:
+nothing
+
+-------------------------------------
+-------------- Start 1th round imagination --------------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel4
+pink_polygon is on panel2
+yellow_trapezoid is on panel1
+
+---------- Time step 0 ----------
+----- Use LLM -----
+Time elapsed: 7.50
+Time elapsed: 6.50
+Time elapsed: 3.61
+Time elapsed: 4.19
+----- Check the action -----
+Time elapsed: 8.60
+Time elapsed: 2.02
+----- Imagine the transition -----
+Time elapsed: 4.73
+----- Check the prediction -----
+Time elapsed: 6.74
+Time elapsed: 1.89
+Imagination step 0:
+EXECUTE
+NAME Alice ACTION PICK pink_polygon PLACE panel3
+NAME Bob ACTION PICK blue_square PLACE panel5
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel3
+yellow_trapezoid is on panel1
+
+---------- Time step 1 ----------
+----- Use LLM -----
+Time elapsed: 4.75
+Time elapsed: 4.32
+Time elapsed: 5.72
+----- Check the action -----
+Time elapsed: 8.84
+Time elapsed: 2.37
+----- Imagine the transition -----
+Time elapsed: 4.32
+----- Check the prediction -----
+Time elapsed: 7.83
+Time elapsed: 3.10
+Imagination step 1:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel3
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+---------- Time step 2 ----------
+----- Use memory -----
+Imagination step 2:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel1
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+---------- Time step 3 ----------
+----- Use memory -----
+Imagination step 3:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+---------- Time step 4 ----------
+----- Use memory -----
+Imagination step 4:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel3
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+---------- Time step 5 ----------
+----- Use memory -----
+Imagination step 5:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel5
+
+---------- Time step 6 ----------
+----- Use memory -----
+Imagination step 6:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Imagination reaches the target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+-------------- End 1th round imagination --------------
+
+-------------- Start testing case 0 --------------
+Initial state: [State]
+[Cube States]
+blue_square is on panel4
+pink_polygon is on panel2
+yellow_trapezoid is on panel1
+
+Target state: [State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+------ Step 0 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION PICK pink_polygon PLACE panel3
+NAME Bob ACTION PICK blue_square PLACE panel5
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel3
+yellow_trapezoid is on panel1
+
+------ Step 1 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel3
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+------ Step 2 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel1
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+------ Step 3 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+------ Step 4 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel3
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+------ Step 5 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel5
+
+------ Step 6 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Run finished after 7 timesteps
+
+-------------- Start 2th round imagination --------------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel4
+pink_polygon is on panel2
+yellow_trapezoid is on panel1
+
+---------- Time step 0 ----------
+----- Use memory -----
+Imagination step 0:
+EXECUTE
+NAME Alice ACTION PICK pink_polygon PLACE panel3
+NAME Bob ACTION PICK blue_square PLACE panel5
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel3
+yellow_trapezoid is on panel1
+
+---------- Time step 1 ----------
+----- Use memory -----
+Imagination step 1:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel3
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+---------- Time step 2 ----------
+----- Use memory -----
+Imagination step 2:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel1
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+---------- Time step 3 ----------
+----- Use memory -----
+Imagination step 3:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+---------- Time step 4 ----------
+----- Use memory -----
+Imagination step 4:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel3
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+---------- Time step 5 ----------
+----- Use memory -----
+Imagination step 5:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel5
+
+---------- Time step 6 ----------
+----- Use memory -----
+Imagination step 6:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Imagination reaches the target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+-------------- End 2th round imagination --------------
+
+-------------- Start 2th round imagination --------------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel4
+pink_polygon is on panel2
+yellow_trapezoid is on panel1
+
+---------- Time step 0 ----------
+----- Use memory -----
+Imagination step 0:
+EXECUTE
+NAME Alice ACTION PICK pink_polygon PLACE panel3
+NAME Bob ACTION PICK blue_square PLACE panel5
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel3
+yellow_trapezoid is on panel1
+
+---------- Time step 1 ----------
+----- Use memory -----
+Imagination step 1:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel3
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+---------- Time step 2 ----------
+----- Use memory -----
+Imagination step 2:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel1
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+---------- Time step 3 ----------
+----- Use memory -----
+Imagination step 3:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+---------- Time step 4 ----------
+----- Use memory -----
+Imagination step 4:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel3
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+---------- Time step 5 ----------
+----- Use memory -----
+Imagination step 5:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel5
+
+---------- Time step 6 ----------
+----- Use memory -----
+Imagination step 6:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Imagination reaches the target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+-------------- End 2th round imagination --------------
+
+-------------- Start 2th round imagination --------------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel4
+pink_polygon is on panel2
+yellow_trapezoid is on panel1
+
+---------- Time step 0 ----------
+----- Use memory -----
+Imagination step 0:
+EXECUTE
+NAME Alice ACTION PICK pink_polygon PLACE panel3
+NAME Bob ACTION PICK blue_square PLACE panel5
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel3
+yellow_trapezoid is on panel1
+
+---------- Time step 1 ----------
+----- Use memory -----
+Imagination step 1:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel3
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+---------- Time step 2 ----------
+----- Use LLM -----
+Time elapsed: 8.61
+Time elapsed: 4.73
+Time elapsed: 3.37
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 2:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel2
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel4
+yellow_trapezoid is on panel2
+
+---------- Time step 3 ----------
+----- Use LLM -----
+Time elapsed: 6.96
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 3:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel1
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel1
+pink_polygon is on panel4
+yellow_trapezoid is on panel2
+
+---------- Time step 4 ----------
+----- Use LLM -----
+Time elapsed: 6.11
+Time elapsed: 53.18
+Time elapsed: 11.22
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 4:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel3
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel1
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+---------- Time step 5 ----------
+----- Use LLM -----
+Time elapsed: 11.54
+Time elapsed: 13.96
+Time elapsed: 3.39
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 5:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel5
+
+---------- Time step 6 ----------
+----- Use LLM -----
+Time elapsed: 9.36
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 6:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel1
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel1
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+---------- Time step 7 ----------
+----- Use LLM -----
+Time elapsed: 13.70
+Time elapsed: 6.13
+Time elapsed: 3.52
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 7:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Imagination reaches the target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+-------------- End 2th round imagination --------------
+
+-------------- Start 3th round imagination --------------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel4
+pink_polygon is on panel2
+yellow_trapezoid is on panel1
+
+---------- Time step 0 ----------
+----- Use memory -----
+Imagination step 0:
+EXECUTE
+NAME Alice ACTION PICK pink_polygon PLACE panel3
+NAME Bob ACTION PICK blue_square PLACE panel5
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel3
+yellow_trapezoid is on panel1
+
+---------- Time step 1 ----------
+----- Use memory -----
+Imagination step 1:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel3
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+---------- Time step 2 ----------
+----- Use memory -----
+Imagination step 2:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel2
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel4
+yellow_trapezoid is on panel2
+
+---------- Time step 3 ----------
+----- Use memory -----
+Imagination step 3:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel1
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel1
+pink_polygon is on panel4
+yellow_trapezoid is on panel2
+
+---------- Time step 4 ----------
+----- Use memory -----
+Imagination step 4:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel3
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel1
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+---------- Time step 5 ----------
+----- Use LLM -----
+Time elapsed: 6.40
+Time elapsed: 6.11
+Time elapsed: 3.93
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 5:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+---------- Time step 6 ----------
+----- Use LLM -----
+Time elapsed: 6.37
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 6:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel1
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel1
+pink_polygon is on panel4
+yellow_trapezoid is on panel5
+
+---------- Time step 7 ----------
+----- Use LLM -----
+Time elapsed: 6.02
+Time elapsed: 2.99
+Time elapsed: 3.03
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 7:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Imagination reaches the target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+-------------- End 3th round imagination --------------
+
+-------------- Start 4th round imagination --------------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel4
+pink_polygon is on panel2
+yellow_trapezoid is on panel1
+
+---------- Time step 0 ----------
+----- Use LLM -----
+Time elapsed: 4.32
+----- Check the action -----
+Time elapsed: 10.98
+Time elapsed: 2.48
+----- Imagine the transition -----
+Time elapsed: 6.17
+----- Check the prediction -----
+Time elapsed: 10.79
+Time elapsed: 1.84
+Imagination step 0:
+EXECUTE
+NAME Alice ACTION PICK pink_polygon PLACE panel3
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel4
+pink_polygon is on panel3
+yellow_trapezoid is on panel1
+
+---------- Time step 1 ----------
+----- Use LLM -----
+Time elapsed: 9.88
+Time elapsed: 4.03
+Time elapsed: 3.94
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 1:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel2
+NAME Bob ACTION PICK blue_square PLACE panel5
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel3
+yellow_trapezoid is on panel2
+
+---------- Time step 2 ----------
+----- Use LLM -----
+Time elapsed: 13.78
+Time elapsed: 3.95
+Time elapsed: 5.33
+----- Check the action -----
+Time elapsed: 25.50
+Time elapsed: 2.94
+----- Imagine the transition -----
+Time elapsed: 4.75
+----- Check the prediction -----
+Time elapsed: 10.24
+Time elapsed: 3.39
+Imagination step 2:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel1
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+---------- Time step 3 ----------
+----- Use LLM -----
+Time elapsed: 5.71
+Time elapsed: 6.60
+Time elapsed: 3.37
+Time elapsed: 3.36
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 3:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+---------- Time step 4 ----------
+----- Use LLM -----
+Time elapsed: 9.07
+Time elapsed: 4.55
+Time elapsed: 4.53
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 4:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION PICK pink_polygon PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel3
+yellow_trapezoid is on panel1
+
+---------- Time step 5 ----------
+----- Use LLM -----
+Time elapsed: 5.85
+Time elapsed: 3.01
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 5:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel3
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+---------- Time step 6 ----------
+----- Use memory -----
+Imagination step 6:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel1
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel1
+pink_polygon is on panel4
+yellow_trapezoid is on panel5
+
+---------- Time step 7 ----------
+----- Use LLM -----
+Time elapsed: 5.95
+Time elapsed: 4.16
+Time elapsed: 3.47
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 7:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel5
+
+---------- Time step 8 ----------
+----- Use memory -----
+Imagination step 8:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel1
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel1
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+---------- Time step 9 ----------
+----- Use LLM -----
+Time elapsed: 8.54
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 9:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION PICK pink_polygon PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel3
+yellow_trapezoid is on panel6
+
+---------- Time step 10 ----------
+----- Use LLM -----
+Time elapsed: 7.99
+Time elapsed: 11.03
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 10:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Imagination reaches the target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+-------------- End 4th round imagination --------------
+
+-------------- Start 5th round imagination --------------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel4
+pink_polygon is on panel2
+yellow_trapezoid is on panel1
+
+---------- Time step 0 ----------
+----- Use memory -----
+Imagination step 0:
+EXECUTE
+NAME Alice ACTION PICK pink_polygon PLACE panel3
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel4
+pink_polygon is on panel3
+yellow_trapezoid is on panel1
+
+---------- Time step 1 ----------
+----- Use memory -----
+Imagination step 1:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel2
+NAME Bob ACTION PICK blue_square PLACE panel5
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel3
+yellow_trapezoid is on panel2
+
+---------- Time step 2 ----------
+----- Use memory -----
+Imagination step 2:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel1
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+---------- Time step 3 ----------
+----- Use LLM -----
+Time elapsed: 10.56
+Time elapsed: 5.16
+Time elapsed: 4.47
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 3:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel2
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel4
+yellow_trapezoid is on panel2
+
+---------- Time step 4 ----------
+----- Use memory -----
+Imagination step 4:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel1
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel1
+pink_polygon is on panel4
+yellow_trapezoid is on panel2
+
+---------- Time step 5 ----------
+----- Use memory -----
+Imagination step 5:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel3
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel1
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+---------- Time step 6 ----------
+----- Use LLM -----
+Time elapsed: 7.89
+Time elapsed: 5.08
+Time elapsed: 4.10
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 6:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel1
+pink_polygon is on panel4
+yellow_trapezoid is on panel5
+
+---------- Time step 7 ----------
+----- Use LLM -----
+Time elapsed: 5.33
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 7:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION PICK pink_polygon PLACE panel3
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel3
+yellow_trapezoid is on panel6
+
+---------- Time step 8 ----------
+----- Use LLM -----
+Time elapsed: 4.81
+Time elapsed: 3.45
+Time elapsed: 4.78
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 8:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel1
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel1
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+---------- Time step 9 ----------
+----- Use memory -----
+Imagination step 9:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION PICK pink_polygon PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel3
+yellow_trapezoid is on panel6
+
+---------- Time step 10 ----------
+----- Use memory -----
+Imagination step 10:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel1
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel1
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+---------- Time step 11 ----------
+----- Use memory -----
+Imagination step 11:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION PICK pink_polygon PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel3
+yellow_trapezoid is on panel6
+
+---------- Time step 12 ----------
+----- Use memory -----
+Imagination step 12:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel1
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel1
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+---------- Time step 13 ----------
+----- Use memory -----
+Imagination step 13:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION PICK pink_polygon PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel3
+yellow_trapezoid is on panel6
+
+---------- Time step 14 ----------
+----- Use memory -----
+Imagination step 14:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel1
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel1
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+---------- Time step 15 ----------
+----- Use memory -----
+Imagination step 15:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION PICK pink_polygon PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel3
+yellow_trapezoid is on panel6
+
+---------- Time step 16 ----------
+----- Use LLM -----
+Time elapsed: 8.26
+Time elapsed: 4.20
+Time elapsed: 4.69
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 16:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel3
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+---------- Time step 17 ----------
+----- Use LLM -----
+Time elapsed: 3.92
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 17:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Imagination reaches the target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+-------------- End 5th round imagination --------------
+
+-------------- Start 6th round imagination --------------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel4
+pink_polygon is on panel2
+yellow_trapezoid is on panel1
+
+---------- Time step 0 ----------
+----- Use memory -----
+Imagination step 0:
+EXECUTE
+NAME Alice ACTION PICK pink_polygon PLACE panel3
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel4
+pink_polygon is on panel3
+yellow_trapezoid is on panel1
+
+---------- Time step 1 ----------
+----- Use memory -----
+Imagination step 1:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel2
+NAME Bob ACTION PICK blue_square PLACE panel5
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel3
+yellow_trapezoid is on panel2
+
+---------- Time step 2 ----------
+----- Use memory -----
+Imagination step 2:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel1
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+---------- Time step 3 ----------
+----- Use memory -----
+Imagination step 3:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel2
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel4
+yellow_trapezoid is on panel2
+
+---------- Time step 4 ----------
+----- Use memory -----
+Imagination step 4:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel1
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel1
+pink_polygon is on panel4
+yellow_trapezoid is on panel2
+
+---------- Time step 5 ----------
+----- Use memory -----
+Imagination step 5:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel3
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel1
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+---------- Time step 6 ----------
+----- Use memory -----
+Imagination step 6:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel1
+pink_polygon is on panel4
+yellow_trapezoid is on panel5
+
+---------- Time step 7 ----------
+----- Use memory -----
+Imagination step 7:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel5
+
+---------- Time step 8 ----------
+----- Use LLM -----
+Time elapsed: 5.24
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 8:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Imagination reaches the target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+-------------- End 6th round imagination --------------
+
+-------------- Start 7th round imagination --------------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel4
+pink_polygon is on panel2
+yellow_trapezoid is on panel1
+
+---------- Time step 0 ----------
+----- Use memory -----
+Imagination step 0:
+EXECUTE
+NAME Alice ACTION PICK pink_polygon PLACE panel3
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel4
+pink_polygon is on panel3
+yellow_trapezoid is on panel1
+
+---------- Time step 1 ----------
+----- Use memory -----
+Imagination step 1:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel2
+NAME Bob ACTION PICK blue_square PLACE panel5
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel3
+yellow_trapezoid is on panel2
+
+---------- Time step 2 ----------
+----- Use memory -----
+Imagination step 2:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel1
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+---------- Time step 3 ----------
+----- Use memory -----
+Imagination step 3:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel2
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel4
+yellow_trapezoid is on panel2
+
+---------- Time step 4 ----------
+----- Use memory -----
+Imagination step 4:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel1
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel1
+pink_polygon is on panel4
+yellow_trapezoid is on panel2
+
+---------- Time step 5 ----------
+----- Use memory -----
+Imagination step 5:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel3
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel1
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+---------- Time step 6 ----------
+----- Use memory -----
+Imagination step 6:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel1
+pink_polygon is on panel4
+yellow_trapezoid is on panel5
+
+---------- Time step 7 ----------
+----- Use memory -----
+Imagination step 7:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION PICK pink_polygon PLACE panel3
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel3
+yellow_trapezoid is on panel6
+
+---------- Time step 8 ----------
+----- Use memory -----
+Imagination step 8:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel3
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+---------- Time step 9 ----------
+----- Use LLM -----
+Time elapsed: 7.50
+Time elapsed: 6.51
+Time elapsed: 3.52
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 9:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel1
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel1
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+---------- Time step 10 ----------
+----- Use LLM -----
+Time elapsed: 6.06
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 10:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION PICK pink_polygon PLACE panel5
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel5
+yellow_trapezoid is on panel6
+
+---------- Time step 11 ----------
+----- Use LLM -----
+Time elapsed: 4.01
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 11:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Imagination reaches the target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+-------------- End 7th round imagination --------------
+
+-------------- Start testing case 1 --------------
+Initial state: [State]
+[Cube States]
+blue_square is on panel4
+pink_polygon is on panel2
+yellow_trapezoid is on panel1
+
+Target state: [State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+------ Step 0 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION PICK pink_polygon PLACE panel3
+NAME Bob ACTION PICK blue_square PLACE panel5
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel3
+yellow_trapezoid is on panel1
+
+------ Step 1 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel3
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+------ Step 2 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel1
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+------ Step 3 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+------ Step 4 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel3
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+------ Step 5 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel5
+
+------ Step 6 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Run finished after 7 timesteps
+
+-------------- Start 8th round imagination --------------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel4
+pink_polygon is on panel2
+yellow_trapezoid is on panel1
+
+---------- Time step 0 ----------
+----- Use memory -----
+Imagination step 0:
+EXECUTE
+NAME Alice ACTION PICK pink_polygon PLACE panel3
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel4
+pink_polygon is on panel3
+yellow_trapezoid is on panel1
+
+---------- Time step 1 ----------
+----- Use memory -----
+Imagination step 1:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel2
+NAME Bob ACTION PICK blue_square PLACE panel5
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel3
+yellow_trapezoid is on panel2
+
+---------- Time step 2 ----------
+----- Use memory -----
+Imagination step 2:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel1
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+---------- Time step 3 ----------
+----- Use memory -----
+Imagination step 3:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+---------- Time step 4 ----------
+----- Use memory -----
+Imagination step 4:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION PICK pink_polygon PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel3
+yellow_trapezoid is on panel1
+
+---------- Time step 5 ----------
+----- Use LLM -----
+Time elapsed: 3.49
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 5:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+---------- Time step 6 ----------
+----- Use LLM -----
+Time elapsed: 5.11
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 6:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel3
+NAME Bob ACTION PICK pink_polygon PLACE panel5
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel5
+yellow_trapezoid is on panel3
+
+The temporary language tree is too large. The imagination process is terminated.
+-------------- Start testing case 2 --------------
+Initial state: [State]
+[Cube States]
+blue_square is on panel4
+pink_polygon is on panel2
+yellow_trapezoid is on panel1
+
+Target state: [State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+------ Step 0 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION PICK pink_polygon PLACE panel3
+NAME Bob ACTION PICK blue_square PLACE panel5
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel3
+yellow_trapezoid is on panel1
+
+------ Step 1 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel3
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+------ Step 2 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel1
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+------ Step 3 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+------ Step 4 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel3
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+------ Step 5 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel5
+
+------ Step 6 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Run finished after 7 timesteps
+
+============ Case 37 ends ============
+
+
+============ Case 38 starts ============
+---------- Task Information ----------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel6
+pink_polygon is on panel1
+yellow_trapezoid is on panel3
+
+
+Target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+
+Initial Information:
+nothing
+
+-------------------------------------
+-------------- Start 1th round imagination --------------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel6
+pink_polygon is on panel1
+yellow_trapezoid is on panel3
+
+---------- Time step 0 ----------
+----- Use LLM -----
+Time elapsed: 5.50
+Time elapsed: 4.23
+Time elapsed: 3.33
+----- Check the action -----
+Time elapsed: 11.83
+Time elapsed: 2.44
+----- Imagine the transition -----
+Time elapsed: 6.25
+----- Check the prediction -----
+Time elapsed: 6.60
+Time elapsed: 3.02
+Imagination step 0:
+EXECUTE
+NAME Alice ACTION PICK pink_polygon PLACE panel3
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION PICK blue_square PLACE panel7
+
+[State]
+[Cube States]
+blue_square is on panel7
+pink_polygon is on panel3
+yellow_trapezoid is on panel5
+
+---------- Time step 1 ----------
+----- Use memory -----
+Imagination step 1:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel7
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+---------- Time step 2 ----------
+----- Use memory -----
+Imagination step 2:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK blue_square PLACE panel5
+
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+---------- Time step 3 ----------
+----- Use memory -----
+Imagination step 3:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+---------- Time step 4 ----------
+----- Use memory -----
+Imagination step 4:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Imagination reaches the target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+-------------- End 1th round imagination --------------
+
+-------------- Start testing case 0 --------------
+Initial state: [State]
+[Cube States]
+blue_square is on panel6
+pink_polygon is on panel1
+yellow_trapezoid is on panel3
+
+Target state: [State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+------ Step 0 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION PICK pink_polygon PLACE panel3
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION PICK blue_square PLACE panel7
+State: 
+[State]
+[Cube States]
+blue_square is on panel7
+pink_polygon is on panel3
+yellow_trapezoid is on panel5
+
+------ Step 1 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+State: 
+[State]
+[Cube States]
+blue_square is on panel7
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+------ Step 2 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK blue_square PLACE panel5
+State: 
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+------ Step 3 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+------ Step 4 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Run finished after 5 timesteps
+
+============ Case 38 ends ============
+
+
+============ Case 39 starts ============
+---------- Task Information ----------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel6
+pink_polygon is on panel7
+yellow_trapezoid is on panel5
+
+
+Target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+
+Initial Information:
+nothing
+
+-------------------------------------
+-------------- Start 1th round imagination --------------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel6
+pink_polygon is on panel7
+yellow_trapezoid is on panel5
+
+---------- Time step 0 ----------
+----- Use LLM -----
+Time elapsed: 9.88
+Time elapsed: 4.75
+Time elapsed: 4.33
+----- Check the action -----
+Time elapsed: 9.66
+Time elapsed: 2.71
+----- Imagine the transition -----
+Time elapsed: 6.05
+----- Check the prediction -----
+Time elapsed: 10.31
+Time elapsed: 2.28
+Imagination step 0:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel4
+NAME Chad ACTION PICK blue_square PLACE panel5
+
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel7
+yellow_trapezoid is on panel4
+
+---------- Time step 1 ----------
+----- Use memory -----
+Imagination step 1:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION PICK pink_polygon PLACE panel5
+
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel5
+yellow_trapezoid is on panel4
+
+---------- Time step 2 ----------
+----- Use memory -----
+Imagination step 2:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION PICK pink_polygon PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel3
+yellow_trapezoid is on panel4
+
+---------- Time step 3 ----------
+----- Use memory -----
+Imagination step 3:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel3
+yellow_trapezoid is on panel5
+
+---------- Time step 4 ----------
+----- Use memory -----
+Imagination step 4:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Imagination reaches the target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+-------------- End 1th round imagination --------------
+
+-------------- Start testing case 0 --------------
+Initial state: [State]
+[Cube States]
+blue_square is on panel6
+pink_polygon is on panel7
+yellow_trapezoid is on panel5
+
+Target state: [State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+------ Step 0 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel4
+NAME Chad ACTION PICK blue_square PLACE panel5
+State: 
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel7
+yellow_trapezoid is on panel4
+
+------ Step 1 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION PICK pink_polygon PLACE panel5
+State: 
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel5
+yellow_trapezoid is on panel4
+
+------ Step 2 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION PICK pink_polygon PLACE panel3
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel3
+yellow_trapezoid is on panel4
+
+------ Step 3 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel3
+yellow_trapezoid is on panel5
+
+------ Step 4 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Run finished after 5 timesteps
+
+============ Case 39 ends ============
+
+
+============ Case 40 starts ============
+---------- Task Information ----------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel4
+yellow_trapezoid is on panel2
+
+
+Target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+
+Initial Information:
+nothing
+
+-------------------------------------
+-------------- Start 1th round imagination --------------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel4
+yellow_trapezoid is on panel2
+
+---------- Time step 0 ----------
+----- Use memory -----
+Imagination step 0:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel1
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+---------- Time step 1 ----------
+----- Use memory -----
+Imagination step 1:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+---------- Time step 2 ----------
+----- Use memory -----
+Imagination step 2:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel3
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+---------- Time step 3 ----------
+----- Use memory -----
+Imagination step 3:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel5
+
+---------- Time step 4 ----------
+----- Use memory -----
+Imagination step 4:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Imagination reaches the target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+-------------- End 1th round imagination --------------
+
+-------------- Start testing case 0 --------------
+Initial state: [State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel4
+yellow_trapezoid is on panel2
+
+Target state: [State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+------ Step 0 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel1
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+------ Step 1 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+------ Step 2 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel3
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+------ Step 3 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel5
+
+------ Step 4 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Run finished after 5 timesteps
+
+============ Case 40 ends ============
+
+
+============ Case 41 starts ============
+---------- Task Information ----------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel7
+pink_polygon is on panel6
+yellow_trapezoid is on panel5
+
+
+Target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+
+Initial Information:
+nothing
+
+-------------------------------------
+-------------- Start 1th round imagination --------------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel7
+pink_polygon is on panel6
+yellow_trapezoid is on panel5
+
+---------- Time step 0 ----------
+----- Use LLM -----
+Time elapsed: 12.84
+----- Check the action -----
+Time elapsed: 9.95
+Time elapsed: 6.43
+----- Imagine the transition -----
+Time elapsed: 5.06
+----- Check the prediction -----
+Time elapsed: 10.28
+Time elapsed: 5.30
+Imagination step 0:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel3
+NAME Chad ACTION PICK pink_polygon PLACE panel5
+
+[State]
+[Cube States]
+blue_square is on panel7
+pink_polygon is on panel5
+yellow_trapezoid is on panel3
+
+---------- Time step 1 ----------
+----- Use memory -----
+Imagination step 1:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION PICK blue_square PLACE panel5
+
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+---------- Time step 2 ----------
+----- Use memory -----
+Imagination step 2:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel1
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+---------- Time step 3 ----------
+----- Use memory -----
+Imagination step 3:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+---------- Time step 4 ----------
+----- Use memory -----
+Imagination step 4:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel3
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+---------- Time step 5 ----------
+----- Use memory -----
+Imagination step 5:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel5
+
+---------- Time step 6 ----------
+----- Use memory -----
+Imagination step 6:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Imagination reaches the target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+-------------- End 1th round imagination --------------
+
+-------------- Start testing case 0 --------------
+Initial state: [State]
+[Cube States]
+blue_square is on panel7
+pink_polygon is on panel6
+yellow_trapezoid is on panel5
+
+Target state: [State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+------ Step 0 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel3
+NAME Chad ACTION PICK pink_polygon PLACE panel5
+State: 
+[State]
+[Cube States]
+blue_square is on panel7
+pink_polygon is on panel5
+yellow_trapezoid is on panel3
+
+------ Step 1 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION PICK blue_square PLACE panel5
+State: 
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+------ Step 2 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel1
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+------ Step 3 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+------ Step 4 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel3
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+------ Step 5 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel5
+
+------ Step 6 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Run finished after 7 timesteps
+
+-------------- Start 2th round imagination --------------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel7
+pink_polygon is on panel6
+yellow_trapezoid is on panel5
+
+---------- Time step 0 ----------
+----- Use memory -----
+Imagination step 0:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel3
+NAME Chad ACTION PICK pink_polygon PLACE panel5
+
+[State]
+[Cube States]
+blue_square is on panel7
+pink_polygon is on panel5
+yellow_trapezoid is on panel3
+
+---------- Time step 1 ----------
+----- Use memory -----
+Imagination step 1:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION PICK blue_square PLACE panel5
+
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+---------- Time step 2 ----------
+----- Use memory -----
+Imagination step 2:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel1
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+---------- Time step 3 ----------
+----- Use memory -----
+Imagination step 3:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+---------- Time step 4 ----------
+----- Use memory -----
+Imagination step 4:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel3
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+---------- Time step 5 ----------
+----- Use memory -----
+Imagination step 5:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel5
+
+---------- Time step 6 ----------
+----- Use memory -----
+Imagination step 6:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Imagination reaches the target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+-------------- End 2th round imagination --------------
+
+-------------- Start 2th round imagination --------------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel7
+pink_polygon is on panel6
+yellow_trapezoid is on panel5
+
+---------- Time step 0 ----------
+----- Use memory -----
+Imagination step 0:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel3
+NAME Chad ACTION PICK pink_polygon PLACE panel5
+
+[State]
+[Cube States]
+blue_square is on panel7
+pink_polygon is on panel5
+yellow_trapezoid is on panel3
+
+---------- Time step 1 ----------
+----- Use memory -----
+Imagination step 1:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION PICK blue_square PLACE panel5
+
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+---------- Time step 2 ----------
+----- Use memory -----
+Imagination step 2:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel1
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+---------- Time step 3 ----------
+----- Use memory -----
+Imagination step 3:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+---------- Time step 4 ----------
+----- Use memory -----
+Imagination step 4:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel3
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+---------- Time step 5 ----------
+----- Use memory -----
+Imagination step 5:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel5
+
+---------- Time step 6 ----------
+----- Use memory -----
+Imagination step 6:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Imagination reaches the target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+-------------- End 2th round imagination --------------
+
+-------------- Start 2th round imagination --------------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel7
+pink_polygon is on panel6
+yellow_trapezoid is on panel5
+
+---------- Time step 0 ----------
+----- Use memory -----
+Imagination step 0:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel3
+NAME Chad ACTION PICK pink_polygon PLACE panel5
+
+[State]
+[Cube States]
+blue_square is on panel7
+pink_polygon is on panel5
+yellow_trapezoid is on panel3
+
+---------- Time step 1 ----------
+----- Use LLM -----
+Time elapsed: 17.12
+Time elapsed: 18.19
+Time elapsed: 7.69
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 1:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel1
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION PICK blue_square PLACE panel5
+
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+---------- Time step 2 ----------
+----- Use LLM -----
+Time elapsed: 12.74
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 2:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+---------- Time step 3 ----------
+----- Use LLM -----
+Time elapsed: 14.38
+Time elapsed: 12.60
+Time elapsed: 9.47
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 3:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION PICK pink_polygon PLACE panel5
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel5
+yellow_trapezoid is on panel1
+
+---------- Time step 4 ----------
+----- Use LLM -----
+Time elapsed: 4.65
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 4:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel3
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+---------- Time step 5 ----------
+----- Use LLM -----
+Time elapsed: 12.41
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 5:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel1
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel1
+pink_polygon is on panel4
+yellow_trapezoid is on panel5
+
+---------- Time step 6 ----------
+----- Use LLM -----
+Time elapsed: 5.90
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 6:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Imagination reaches the target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+-------------- End 2th round imagination --------------
+
+-------------- Start 3th round imagination --------------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel7
+pink_polygon is on panel6
+yellow_trapezoid is on panel5
+
+---------- Time step 0 ----------
+----- Use memory -----
+Imagination step 0:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel3
+NAME Chad ACTION PICK pink_polygon PLACE panel5
+
+[State]
+[Cube States]
+blue_square is on panel7
+pink_polygon is on panel5
+yellow_trapezoid is on panel3
+
+---------- Time step 1 ----------
+----- Use memory -----
+Imagination step 1:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel1
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION PICK blue_square PLACE panel5
+
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+---------- Time step 2 ----------
+----- Use LLM -----
+Time elapsed: 16.26
+Time elapsed: 5.06
+Time elapsed: 7.87
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 2:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel2
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel4
+yellow_trapezoid is on panel2
+
+---------- Time step 3 ----------
+----- Use LLM -----
+Time elapsed: 4.69
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 3:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel1
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel1
+pink_polygon is on panel4
+yellow_trapezoid is on panel2
+
+---------- Time step 4 ----------
+----- Use LLM -----
+Time elapsed: 5.56
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 4:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel3
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel1
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+---------- Time step 5 ----------
+----- Use LLM -----
+Time elapsed: 11.67
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 5:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel5
+
+---------- Time step 6 ----------
+----- Use LLM -----
+Time elapsed: 18.81
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 6:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel1
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel1
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+---------- Time step 7 ----------
+----- Use LLM -----
+Time elapsed: 11.60
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 7:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Imagination reaches the target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+-------------- End 3th round imagination --------------
+
+-------------- Start 4th round imagination --------------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel7
+pink_polygon is on panel6
+yellow_trapezoid is on panel5
+
+---------- Time step 0 ----------
+----- Use LLM -----
+Time elapsed: 20.80
+Time elapsed: 19.48
+Time elapsed: 4.37
+----- Check the action -----
+Time elapsed: 16.42
+Time elapsed: 15.85
+----- Imagine the transition -----
+Time elapsed: 10.25
+----- Check the prediction -----
+Time elapsed: 16.82
+Time elapsed: 11.10
+Imagination step 0:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel4
+NAME Chad ACTION PICK blue_square PLACE panel5
+
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel6
+yellow_trapezoid is on panel4
+
+---------- Time step 1 ----------
+----- Use memory -----
+Imagination step 1:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION PICK pink_polygon PLACE panel5
+
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel5
+yellow_trapezoid is on panel4
+
+---------- Time step 2 ----------
+----- Use memory -----
+Imagination step 2:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION PICK pink_polygon PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel3
+yellow_trapezoid is on panel4
+
+---------- Time step 3 ----------
+----- Use memory -----
+Imagination step 3:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel3
+yellow_trapezoid is on panel5
+
+---------- Time step 4 ----------
+----- Use LLM -----
+Time elapsed: 9.28
+Time elapsed: 7.26
+Time elapsed: 12.83
+----- Check the action -----
+Time elapsed: 13.75
+Time elapsed: 3.06
+----- Imagine the transition -----
+Time elapsed: 5.47
+----- Check the prediction -----
+Time elapsed: 10.50
+Time elapsed: 3.02
+Imagination step 4:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel5
+
+---------- Time step 5 ----------
+----- Use memory -----
+Imagination step 5:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel1
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel1
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+---------- Time step 6 ----------
+----- Use LLM -----
+Time elapsed: 14.60
+Time elapsed: 10.51
+Time elapsed: 4.60
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 6:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION PICK pink_polygon PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel3
+yellow_trapezoid is on panel6
+
+---------- Time step 7 ----------
+----- Use LLM -----
+Time elapsed: 17.25
+Time elapsed: 5.06
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 7:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Imagination reaches the target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+-------------- End 4th round imagination --------------
+
+-------------- Start testing case 1 --------------
+Initial state: [State]
+[Cube States]
+blue_square is on panel7
+pink_polygon is on panel6
+yellow_trapezoid is on panel5
+
+Target state: [State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+------ Step 0 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel4
+NAME Chad ACTION PICK blue_square PLACE panel5
+State: 
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel6
+yellow_trapezoid is on panel4
+
+------ Step 1 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION PICK pink_polygon PLACE panel5
+State: 
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel5
+yellow_trapezoid is on panel4
+
+------ Step 2 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION PICK pink_polygon PLACE panel3
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel3
+yellow_trapezoid is on panel4
+
+------ Step 3 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel3
+yellow_trapezoid is on panel5
+
+------ Step 4 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Run finished after 5 timesteps
+
+============ Case 41 ends ============
+
+
+============ Case 42 starts ============
+---------- Task Information ----------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel7
+pink_polygon is on panel5
+yellow_trapezoid is on panel4
+
+
+Target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+
+Initial Information:
+nothing
+
+-------------------------------------
+-------------- Start 1th round imagination --------------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel7
+pink_polygon is on panel5
+yellow_trapezoid is on panel4
+
+---------- Time step 0 ----------
+----- Use memory -----
+Imagination step 0:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel7
+pink_polygon is on panel5
+yellow_trapezoid is on panel3
+
+---------- Time step 1 ----------
+----- Use memory -----
+Imagination step 1:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION PICK blue_square PLACE panel5
+
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+---------- Time step 2 ----------
+----- Use memory -----
+Imagination step 2:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel1
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+---------- Time step 3 ----------
+----- Use memory -----
+Imagination step 3:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+---------- Time step 4 ----------
+----- Use memory -----
+Imagination step 4:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel3
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+---------- Time step 5 ----------
+----- Use memory -----
+Imagination step 5:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel5
+
+---------- Time step 6 ----------
+----- Use memory -----
+Imagination step 6:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Imagination reaches the target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+-------------- End 1th round imagination --------------
+
+-------------- Start testing case 0 --------------
+Initial state: [State]
+[Cube States]
+blue_square is on panel7
+pink_polygon is on panel5
+yellow_trapezoid is on panel4
+
+Target state: [State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+------ Step 0 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel3
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel7
+pink_polygon is on panel5
+yellow_trapezoid is on panel3
+
+------ Step 1 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION PICK blue_square PLACE panel5
+State: 
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+------ Step 2 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel1
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+------ Step 3 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+------ Step 4 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel3
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+------ Step 5 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel5
+
+------ Step 6 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Run finished after 7 timesteps
+
+-------------- Start 1th round imagination --------------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel7
+pink_polygon is on panel5
+yellow_trapezoid is on panel4
+
+---------- Time step 0 ----------
+----- Use memory -----
+Imagination step 0:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel7
+pink_polygon is on panel5
+yellow_trapezoid is on panel3
+
+---------- Time step 1 ----------
+----- Use memory -----
+Imagination step 1:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION PICK blue_square PLACE panel5
+
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+---------- Time step 2 ----------
+----- Use memory -----
+Imagination step 2:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel1
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+---------- Time step 3 ----------
+----- Use memory -----
+Imagination step 3:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+---------- Time step 4 ----------
+----- Use memory -----
+Imagination step 4:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel3
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+---------- Time step 5 ----------
+----- Use memory -----
+Imagination step 5:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel5
+
+---------- Time step 6 ----------
+----- Use memory -----
+Imagination step 6:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Imagination reaches the target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+-------------- End 1th round imagination --------------
+
+-------------- Start 2th round imagination --------------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel7
+pink_polygon is on panel5
+yellow_trapezoid is on panel4
+
+---------- Time step 0 ----------
+----- Use memory -----
+Imagination step 0:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel7
+pink_polygon is on panel5
+yellow_trapezoid is on panel3
+
+---------- Time step 1 ----------
+----- Use memory -----
+Imagination step 1:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION PICK blue_square PLACE panel5
+
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+---------- Time step 2 ----------
+----- Use memory -----
+Imagination step 2:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel1
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+---------- Time step 3 ----------
+----- Use memory -----
+Imagination step 3:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+---------- Time step 4 ----------
+----- Use memory -----
+Imagination step 4:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel3
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+---------- Time step 5 ----------
+----- Use memory -----
+Imagination step 5:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel5
+
+---------- Time step 6 ----------
+----- Use memory -----
+Imagination step 6:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Imagination reaches the target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+-------------- End 2th round imagination --------------
+
+-------------- Start 2th round imagination --------------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel7
+pink_polygon is on panel5
+yellow_trapezoid is on panel4
+
+---------- Time step 0 ----------
+----- Use LLM -----
+Time elapsed: 18.09
+Time elapsed: 4.52
+Time elapsed: 3.66
+----- Check the action -----
+Time elapsed: 21.99
+Time elapsed: 8.72
+----- Imagine the transition -----
+Time elapsed: 9.07
+----- Check the prediction -----
+Time elapsed: 11.54
+Time elapsed: 9.15
+Imagination step 0:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel3
+NAME Chad ACTION PICK blue_square PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel6
+pink_polygon is on panel5
+yellow_trapezoid is on panel3
+
+---------- Time step 1 ----------
+----- Use LLM -----
+Time elapsed: 10.71
+Time elapsed: 11.21
+Time elapsed: 4.44
+----- Check the action -----
+Time elapsed: 16.50
+Time elapsed: 3.10
+----- Imagine the transition -----
+Time elapsed: 9.56
+----- Check the prediction -----
+Time elapsed: 7.25
+Time elapsed: 2.78
+Imagination step 1:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION PICK blue_square PLACE panel5
+
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+---------- Time step 2 ----------
+----- Use LLM -----
+Time elapsed: 23.68
+Time elapsed: 11.45
+Time elapsed: 3.88
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 2:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel2
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel4
+yellow_trapezoid is on panel2
+
+---------- Time step 3 ----------
+----- Use LLM -----
+Time elapsed: 5.63
+Time elapsed: 4.53
+Time elapsed: 3.63
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 3:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel1
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel1
+pink_polygon is on panel4
+yellow_trapezoid is on panel2
+
+---------- Time step 4 ----------
+----- Use LLM -----
+Time elapsed: 7.32
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 4:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel3
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel1
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+---------- Time step 5 ----------
+----- Use LLM -----
+Time elapsed: 6.26
+Time elapsed: 4.60
+Time elapsed: 3.83
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 5:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel5
+
+---------- Time step 6 ----------
+----- Use LLM -----
+Time elapsed: 5.62
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 6:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel1
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel1
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+---------- Time step 7 ----------
+----- Use LLM -----
+Time elapsed: 8.09
+Time elapsed: 4.42
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 7:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Imagination reaches the target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+-------------- End 2th round imagination --------------
+
+-------------- Start 3th round imagination --------------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel7
+pink_polygon is on panel5
+yellow_trapezoid is on panel4
+
+---------- Time step 0 ----------
+----- Use memory -----
+Imagination step 0:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel3
+NAME Chad ACTION PICK blue_square PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel6
+pink_polygon is on panel5
+yellow_trapezoid is on panel3
+
+---------- Time step 1 ----------
+----- Use LLM -----
+Time elapsed: 3.49
+----- Check the action -----
+Time elapsed: 11.34
+Time elapsed: 2.30
+----- Imagine the transition -----
+Time elapsed: 5.03
+----- Check the prediction -----
+Time elapsed: 7.53
+Time elapsed: 2.74
+Imagination step 1:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel1
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION PICK blue_square PLACE panel5
+
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+---------- Time step 2 ----------
+----- Use LLM -----
+Time elapsed: 9.62
+Time elapsed: 3.63
+Time elapsed: 3.68
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 2:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+---------- Time step 3 ----------
+----- Use LLM -----
+Time elapsed: 6.33
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 3:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION PICK pink_polygon PLACE panel5
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel5
+yellow_trapezoid is on panel1
+
+---------- Time step 4 ----------
+----- Use LLM -----
+Time elapsed: 9.77
+Time elapsed: 6.03
+Time elapsed: 5.05
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 4:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel3
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+---------- Time step 5 ----------
+----- Use LLM -----
+Time elapsed: 7.58
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 5:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel1
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel1
+pink_polygon is on panel4
+yellow_trapezoid is on panel5
+
+---------- Time step 6 ----------
+----- Use LLM -----
+Time elapsed: 5.04
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 6:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Imagination reaches the target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+-------------- End 3th round imagination --------------
+
+-------------- Start 4th round imagination --------------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel7
+pink_polygon is on panel5
+yellow_trapezoid is on panel4
+
+---------- Time step 0 ----------
+----- Use memory -----
+Imagination step 0:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel3
+NAME Chad ACTION PICK blue_square PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel6
+pink_polygon is on panel5
+yellow_trapezoid is on panel3
+
+---------- Time step 1 ----------
+----- Use memory -----
+Imagination step 1:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel1
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION PICK blue_square PLACE panel5
+
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+---------- Time step 2 ----------
+----- Use LLM -----
+Time elapsed: 4.81
+Time elapsed: 4.55
+Time elapsed: 4.83
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 2:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel3
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+---------- Time step 3 ----------
+----- Use memory -----
+Imagination step 3:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel2
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel4
+yellow_trapezoid is on panel2
+
+---------- Time step 4 ----------
+----- Use memory -----
+Imagination step 4:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel1
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel1
+pink_polygon is on panel4
+yellow_trapezoid is on panel2
+
+---------- Time step 5 ----------
+----- Use memory -----
+Imagination step 5:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel3
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel1
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+---------- Time step 6 ----------
+----- Use LLM -----
+Time elapsed: 7.96
+Time elapsed: 7.68
+Time elapsed: 3.58
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 6:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel1
+pink_polygon is on panel4
+yellow_trapezoid is on panel5
+
+---------- Time step 7 ----------
+----- Use LLM -----
+Time elapsed: 5.99
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 7:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel1
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+---------- Time step 8 ----------
+----- Use LLM -----
+Time elapsed: 11.97
+----- Check the action -----
+Time elapsed: 6.49
+Time elapsed: 4.11
+----- Re-plan the action -----
+Time elapsed: 6.00
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 8:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION PICK pink_polygon PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel3
+yellow_trapezoid is on panel6
+
+---------- Time step 9 ----------
+----- Use LLM -----
+Time elapsed: 5.25
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 9:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Imagination reaches the target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+-------------- End 4th round imagination --------------
+
+-------------- Start 5th round imagination --------------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel7
+pink_polygon is on panel5
+yellow_trapezoid is on panel4
+
+---------- Time step 0 ----------
+----- Use memory -----
+Imagination step 0:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel3
+NAME Chad ACTION PICK blue_square PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel6
+pink_polygon is on panel5
+yellow_trapezoid is on panel3
+
+---------- Time step 1 ----------
+----- Use memory -----
+Imagination step 1:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel1
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION PICK blue_square PLACE panel5
+
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+---------- Time step 2 ----------
+----- Use memory -----
+Imagination step 2:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+---------- Time step 3 ----------
+----- Use memory -----
+Imagination step 3:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION PICK pink_polygon PLACE panel5
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel5
+yellow_trapezoid is on panel1
+
+---------- Time step 4 ----------
+----- Use LLM -----
+Time elapsed: 10.65
+Time elapsed: 4.55
+Time elapsed: 5.74
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 4:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+---------- Time step 5 ----------
+----- Use LLM -----
+Time elapsed: 9.10
+Time elapsed: 4.66
+Time elapsed: 4.23
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 5:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel3
+NAME Bob ACTION PICK pink_polygon PLACE panel5
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel5
+yellow_trapezoid is on panel3
+
+---------- Time step 6 ----------
+----- Use LLM -----
+Time elapsed: 6.77
+Time elapsed: 5.10
+Time elapsed: 6.42
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 6:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+---------- Time step 7 ----------
+----- Use memory -----
+Imagination step 7:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel1
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel1
+pink_polygon is on panel4
+yellow_trapezoid is on panel5
+
+---------- Time step 8 ----------
+----- Use memory -----
+Imagination step 8:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel1
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+---------- Time step 9 ----------
+----- Use memory -----
+Imagination step 9:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION PICK pink_polygon PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel3
+yellow_trapezoid is on panel6
+
+---------- Time step 10 ----------
+----- Use LLM -----
+Time elapsed: 6.89
+Time elapsed: 4.07
+Time elapsed: 4.54
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 10:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel1
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel1
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+---------- Time step 11 ----------
+----- Use memory -----
+Imagination step 11:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION PICK pink_polygon PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel3
+yellow_trapezoid is on panel6
+
+---------- Time step 12 ----------
+----- Use memory -----
+Imagination step 12:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel1
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel1
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+---------- Time step 13 ----------
+----- Use memory -----
+Imagination step 13:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION PICK pink_polygon PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel3
+yellow_trapezoid is on panel6
+
+---------- Time step 14 ----------
+----- Use memory -----
+Imagination step 14:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel1
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel1
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+---------- Time step 15 ----------
+----- Use memory -----
+Imagination step 15:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION PICK pink_polygon PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel3
+yellow_trapezoid is on panel6
+
+---------- Time step 16 ----------
+----- Use LLM -----
+Time elapsed: 8.00
+Time elapsed: 7.52
+Time elapsed: 3.88
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 16:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel7
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel7
+
+---------- Time step 17 ----------
+----- Use LLM -----
+Time elapsed: 3.17
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 17:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Imagination reaches the target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+-------------- End 5th round imagination --------------
+
+-------------- Start 6th round imagination --------------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel7
+pink_polygon is on panel5
+yellow_trapezoid is on panel4
+
+---------- Time step 0 ----------
+----- Use memory -----
+Imagination step 0:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel7
+pink_polygon is on panel5
+yellow_trapezoid is on panel3
+
+---------- Time step 1 ----------
+----- Use LLM -----
+Time elapsed: 3.83
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 1:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel1
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION PICK blue_square PLACE panel5
+
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+---------- Time step 2 ----------
+----- Use LLM -----
+Time elapsed: 11.46
+Time elapsed: 4.26
+Time elapsed: 3.68
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 2:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel2
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel4
+yellow_trapezoid is on panel2
+
+---------- Time step 3 ----------
+----- Use memory -----
+Imagination step 3:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel1
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel1
+pink_polygon is on panel4
+yellow_trapezoid is on panel2
+
+---------- Time step 4 ----------
+----- Use memory -----
+Imagination step 4:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel3
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel1
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+---------- Time step 5 ----------
+----- Use memory -----
+Imagination step 5:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel1
+pink_polygon is on panel4
+yellow_trapezoid is on panel5
+
+---------- Time step 6 ----------
+----- Use LLM -----
+Time elapsed: 4.74
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 6:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION PICK pink_polygon PLACE panel3
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel3
+yellow_trapezoid is on panel6
+
+---------- Time step 7 ----------
+----- Use memory -----
+Imagination step 7:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel7
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel7
+
+---------- Time step 8 ----------
+----- Use LLM -----
+Time elapsed: 7.79
+Time elapsed: 4.50
+Time elapsed: 7.21
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 8:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Imagination reaches the target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+-------------- End 6th round imagination --------------
+
+-------------- Start 7th round imagination --------------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel7
+pink_polygon is on panel5
+yellow_trapezoid is on panel4
+
+---------- Time step 0 ----------
+----- Use memory -----
+Imagination step 0:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel3
+NAME Chad ACTION PICK blue_square PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel6
+pink_polygon is on panel5
+yellow_trapezoid is on panel3
+
+---------- Time step 1 ----------
+----- Use memory -----
+Imagination step 1:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel1
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION PICK blue_square PLACE panel5
+
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+---------- Time step 2 ----------
+----- Use memory -----
+Imagination step 2:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel2
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel4
+yellow_trapezoid is on panel2
+
+---------- Time step 3 ----------
+----- Use memory -----
+Imagination step 3:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel1
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel1
+pink_polygon is on panel4
+yellow_trapezoid is on panel2
+
+---------- Time step 4 ----------
+----- Use memory -----
+Imagination step 4:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel3
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel1
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+---------- Time step 5 ----------
+----- Use memory -----
+Imagination step 5:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel1
+pink_polygon is on panel4
+yellow_trapezoid is on panel5
+
+---------- Time step 6 ----------
+----- Use memory -----
+Imagination step 6:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION PICK pink_polygon PLACE panel3
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel3
+yellow_trapezoid is on panel6
+
+---------- Time step 7 ----------
+----- Use memory -----
+Imagination step 7:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel7
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel7
+
+---------- Time step 8 ----------
+----- Use LLM -----
+Time elapsed: 6.89
+Time elapsed: 6.96
+Time elapsed: 6.84
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 8:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK pink_polygon PLACE panel3
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel3
+yellow_trapezoid is on panel6
+
+---------- Time step 9 ----------
+----- Use memory -----
+Imagination step 9:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel7
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel7
+
+---------- Time step 10 ----------
+----- Use LLM -----
+Time elapsed: 9.76
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 10:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel1
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel1
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+---------- Time step 11 ----------
+----- Use LLM -----
+Time elapsed: 14.45
+Time elapsed: 5.17
+Time elapsed: 3.23
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 11:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel7
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel7
+
+---------- Time step 12 ----------
+----- Use memory -----
+Imagination step 12:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel1
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel1
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+---------- Time step 13 ----------
+----- Use memory -----
+Imagination step 13:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel7
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel7
+
+---------- Time step 14 ----------
+----- Use LLM -----
+Time elapsed: 6.16
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 14:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK pink_polygon PLACE panel5
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel5
+yellow_trapezoid is on panel6
+
+---------- Time step 15 ----------
+----- Use LLM -----
+Time elapsed: 5.68
+Time elapsed: 3.81
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 15:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Imagination reaches the target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+-------------- End 7th round imagination --------------
+
+-------------- Start testing case 1 --------------
+Initial state: [State]
+[Cube States]
+blue_square is on panel7
+pink_polygon is on panel5
+yellow_trapezoid is on panel4
+
+Target state: [State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+------ Step 0 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel3
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel7
+pink_polygon is on panel5
+yellow_trapezoid is on panel3
+
+------ Step 1 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION PICK blue_square PLACE panel5
+State: 
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+------ Step 2 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel1
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+------ Step 3 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+------ Step 4 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel3
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+------ Step 5 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel5
+
+------ Step 6 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Run finished after 7 timesteps
+
+-------------- Start 8th round imagination --------------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel7
+pink_polygon is on panel5
+yellow_trapezoid is on panel4
+
+---------- Time step 0 ----------
+----- Use LLM -----
+Time elapsed: 3.36
+----- Check the action -----
+Time elapsed: 9.42
+Time elapsed: 3.72
+----- Re-plan the action -----
+Time elapsed: 9.26
+----- Check the action -----
+Time elapsed: 11.02
+Time elapsed: 6.13
+----- Re-plan the action -----
+Imagination step 0:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel3
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel7
+pink_polygon is on panel5
+yellow_trapezoid is on panel3
+
+---------- Time step 1 ----------
+----- Use LLM -----
+Time elapsed: 6.74
+Time elapsed: 4.18
+Time elapsed: 4.37
+----- Check the action -----
+The action is valid because it is in the full memory.
+Transition exists. Use the existing transition.
+
+Imagination step 1:
+EXECUTE
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel2
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION PICK blue_square PLACE panel5
+
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel4
+yellow_trapezoid is on panel2
+
+The temporary language tree is too large. The imagination process is terminated.
+-------------- Start testing case 2 --------------
+Initial state: [State]
+[Cube States]
+blue_square is on panel7
+pink_polygon is on panel5
+yellow_trapezoid is on panel4
+
+Target state: [State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+------ Step 0 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel3
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel7
+pink_polygon is on panel5
+yellow_trapezoid is on panel3
+
+------ Step 1 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION PICK blue_square PLACE panel5
+State: 
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+------ Step 2 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel1
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+------ Step 3 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel1
+
+------ Step 4 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION PICK yellow_trapezoid PLACE panel3
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel3
+
+------ Step 5 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel5
+
+------ Step 6 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Run finished after 7 timesteps
+
+============ Case 42 ends ============
+
+
+============ Case 43 starts ============
+---------- Task Information ----------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel7
+pink_polygon is on panel1
+yellow_trapezoid is on panel4
+
+
+Target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+
+Initial Information:
+nothing
+
+-------------------------------------
+-------------- Start 1th round imagination --------------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel7
+pink_polygon is on panel1
+yellow_trapezoid is on panel4
+
+---------- Time step 0 ----------
+----- Use LLM -----
+Time elapsed: 9.81
+Time elapsed: 7.84
+----- Check the action -----
+Time elapsed: 14.81
+Time elapsed: 2.16
+----- Imagine the transition -----
+Time elapsed: 6.72
+----- Check the prediction -----
+Time elapsed: 10.68
+Time elapsed: 2.15
+Imagination step 0:
+EXECUTE
+NAME Alice ACTION PICK pink_polygon PLACE panel3
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION PICK blue_square PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel6
+pink_polygon is on panel3
+yellow_trapezoid is on panel5
+
+---------- Time step 1 ----------
+----- Use memory -----
+Imagination step 1:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel7
+
+[State]
+[Cube States]
+blue_square is on panel6
+pink_polygon is on panel4
+yellow_trapezoid is on panel7
+
+---------- Time step 2 ----------
+----- Use memory -----
+Imagination step 2:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK blue_square PLACE panel5
+
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel4
+yellow_trapezoid is on panel7
+
+---------- Time step 3 ----------
+----- Use memory -----
+Imagination step 3:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+---------- Time step 4 ----------
+----- Use memory -----
+Imagination step 4:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Imagination reaches the target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+-------------- End 1th round imagination --------------
+
+-------------- Start testing case 0 --------------
+Initial state: [State]
+[Cube States]
+blue_square is on panel7
+pink_polygon is on panel1
+yellow_trapezoid is on panel4
+
+Target state: [State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+------ Step 0 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION PICK pink_polygon PLACE panel3
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION PICK blue_square PLACE panel6
+State: 
+[State]
+[Cube States]
+blue_square is on panel6
+pink_polygon is on panel3
+yellow_trapezoid is on panel5
+
+------ Step 1 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel7
+State: 
+[State]
+[Cube States]
+blue_square is on panel6
+pink_polygon is on panel4
+yellow_trapezoid is on panel7
+
+------ Step 2 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK blue_square PLACE panel5
+State: 
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel4
+yellow_trapezoid is on panel7
+
+------ Step 3 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+State: 
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+------ Step 4 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Run finished after 5 timesteps
+
+============ Case 43 ends ============
+
+
+============ Case 44 starts ============
+---------- Task Information ----------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel7
+pink_polygon is on panel2
+yellow_trapezoid is on panel4
+
+
+Target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+
+Initial Information:
+nothing
+
+-------------------------------------
+-------------- Start 1th round imagination --------------
+Original state:
+[State]
+[Cube States]
+blue_square is on panel7
+pink_polygon is on panel2
+yellow_trapezoid is on panel4
+
+---------- Time step 0 ----------
+----- Use LLM -----
+Time elapsed: 7.50
+----- Check the action -----
+Time elapsed: 11.32
+Time elapsed: 2.13
+----- Imagine the transition -----
+Time elapsed: 5.30
+----- Check the prediction -----
+Time elapsed: 7.80
+Time elapsed: 2.04
+Imagination step 0:
+EXECUTE
+NAME Alice ACTION PICK pink_polygon PLACE panel3
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION PICK blue_square PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel6
+pink_polygon is on panel3
+yellow_trapezoid is on panel5
+
+---------- Time step 1 ----------
+----- Use memory -----
+Imagination step 1:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel7
+
+[State]
+[Cube States]
+blue_square is on panel6
+pink_polygon is on panel4
+yellow_trapezoid is on panel7
+
+---------- Time step 2 ----------
+----- Use memory -----
+Imagination step 2:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK blue_square PLACE panel5
+
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel4
+yellow_trapezoid is on panel7
+
+---------- Time step 3 ----------
+----- Use memory -----
+Imagination step 3:
+EXECUTE
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+---------- Time step 4 ----------
+----- Use memory -----
+Imagination step 4:
+EXECUTE
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Imagination reaches the target state:
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+-------------- End 1th round imagination --------------
+
+-------------- Start testing case 0 --------------
+Initial state: [State]
+[Cube States]
+blue_square is on panel7
+pink_polygon is on panel2
+yellow_trapezoid is on panel4
+
+Target state: [State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+------ Step 0 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION PICK pink_polygon PLACE panel3
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION PICK blue_square PLACE panel6
+State: 
+[State]
+[Cube States]
+blue_square is on panel6
+pink_polygon is on panel3
+yellow_trapezoid is on panel5
+
+------ Step 1 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel7
+State: 
+[State]
+[Cube States]
+blue_square is on panel6
+pink_polygon is on panel4
+yellow_trapezoid is on panel7
+
+------ Step 2 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK blue_square PLACE panel5
+State: 
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel4
+yellow_trapezoid is on panel7
+
+------ Step 3 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+State: 
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+------ Step 4 ------
+Given 6 waypoints, found 6 valid waypoints via IK
+Given 6 waypoints, found 6 valid waypoints via IK
+Found a path to return to Home
+Action: 
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION WAIT
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Run finished after 5 timesteps
+
+============ Case 44 ends ============
+
+
+=== mlaq_tipfix optimal_steps=5 done 2026-12-04 03:00:10

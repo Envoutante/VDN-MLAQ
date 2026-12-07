@@ -1,0 +1,122 @@
+% C² 论文中文详细稿（英文论文的写作底稿）。编译：在本目录 latexmk -xelatex c2_paper_zh.tex
+% 全部实验数字经 \Nb{键} 读自 ../numbers.tex（由 $D/analysis/c2_paper_numbers.py 从批次数据生成），正文不手写实验数字。
+% 段首灰色标签 [¶x.y] 对应大纲 ../c2_outline.pdf 第一部分的段号；把 \showtagstrue 改为 \showtagsfalse 即可隐藏。
+\documentclass[11pt,a4paper]{article}
+\usepackage[UTF8,fontset=fandol]{ctex}
+\usepackage[margin=2.2cm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,longtable,tabularx,array,multirow,makecell}
+\usepackage{graphicx,xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,decorations.pathreplacing,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=green!35!black,urlcolor=blue!45!black,
+            bookmarksnumbered=true]{hyperref}
+
+% ---------------------------------------------------------------- numbers
+\makeatletter
+\newcommand{\NumDef}[2]{\expandafter\def\csname c2n@#1\endcsname{#2}}
+\newcommand{\Nb}[1]{\ifcsname c2n@#1\endcsname\csname c2n@#1\endcsname\else\PackageError{c2}{Undefined number: #1}{}\fi}
+\newcommand{\Nx}[1]{\csname c2n@#1\endcsname}
+\makeatother
+\input{../numbers.tex}
+
+% ---------------------------------------------------------------- styling
+\definecolor{GapC}{RGB}{190,30,45}
+\definecolor{OursC}{RGB}{31,98,190}
+\definecolor{TagC}{RGB}{150,150,150}
+\newcommand{\Csq}{C\ensuremath{^{2}}}
+\newcommand{\todo}[1]{\textcolor{GapC}{\textbf{【待补】}#1}}
+\newcommand{\note}[1]{\textcolor{GapC}{\small【写作注：#1】}}
+\newif\ifshowtags \showtagstrue
+\newcommand{\PT}[1]{\ifshowtags\leavevmode\hbox{\textcolor{TagC}{\scriptsize[¶#1]}}\enspace\fi}
+\newcommand{\en}[1]{（\textit{#1}）}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.18}
+\setlist{itemsep=2pt,topsep=3pt}
+\captionsetup{font=small,labelfont=bf}
+\urlstyle{tt}
+\setlength{\parskip}{3pt}
+
+% ---------------------------------------------------------------- theorems
+\newtheoremstyle{cnplain}{6pt}{6pt}{\normalfont}{}{\bfseries}{.}{0.6em}{}
+\theoremstyle{cnplain}
+\newtheorem{theorem}{定理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{lemma}{引理}
+\newtheorem{corollary}{推论}[theorem]
+\theoremstyle{definition}
+\newtheorem{definition}{定义}
+\newtheorem{assumption}{假设}
+\renewcommand{\theassumption}{A\arabic{assumption}}
+\theoremstyle{remark}
+\newtheorem{remark}{注}
+\renewcommand{\proofname}{证明}
+\algrenewcommand\algorithmicrequire{\textbf{输入：}}
+\algrenewcommand\algorithmicensure{\textbf{输出：}}
+\algrenewcommand\algorithmicif{\textbf{若}}
+\algrenewcommand\algorithmicthen{\textbf{则}}
+\algrenewcommand\algorithmicelse{\textbf{否则}}
+\algrenewcommand\algorithmicfor{\textbf{对}}
+\algrenewcommand\algorithmicdo{\textbf{执行}}
+\algrenewcommand\algorithmicwhile{\textbf{当}}
+\algrenewcommand\algorithmicreturn{\textbf{返回}}
+\floatname{algorithm}{算法}
+
+% ---------------------------------------------------------------- math shorthands
+\newcommand{\dstar}{d^{\star}}
+\newcommand{\Vstar}{V^{\star}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\Out}{\operatorname{Out}}
+\newcommand{\Bell}{\mathfrak{B}}
+\newcommand{\Astar}{\cA^{\star}}
+\newcommand{\supp}{\operatorname{supp}}
+
+\hypersetup{pdftitle={C2 论文中文详细稿}, pdfauthor={（作者待定）}}
+
+\title{\textbf{保留原则，重设形式：\\让多智能体强化学习在冻结的 LLM 智能体上成立}\\[6pt]
+\large \Csq：经验证的反事实修正与价值认证探索\\[10pt]
+\normalsize\itshape Keep the Principle, Redesign the Form: Making MARL Work for Frozen LLM Agents\\
+\Csq: Verified Counterfactual Corrections and Value-Certified Exploration}
+\author{（作者待定）}
+\date{中文详细稿（英文论文的写作底稿）\quad·\quad 2026 年 12 月\quad·\quad 数据截止 \Nb{spend_asof}}
+
+\begin{document}
+\maketitle
+
+\input{zh_s0_abstract.tex}
+
+\tableofcontents
+\clearpage
+
+\input{zh_s1_intro.tex}
+\input{zh_s2_related.tex}
+\input{zh_s3_setting.tex}
+\input{zh_s4_failure.tex}
+\input{zh_s5_method.tex}
+\input{zh_s6_theory.tex}
+\input{zh_s7_experiments.tex}
+\input{zh_s8_end.tex}
+
+\bibliographystyle{unsrtnat}
+\bibliography{../refs}
+
+\clearpage
+\appendix
+\input{zh_appendix.tex}
+
+\end{document}

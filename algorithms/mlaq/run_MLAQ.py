@@ -1,5 +1,6 @@
 from runtime_layout import ALGORITHM, VALUE_MODE, PROJECT_ROOT, DATA_ROOT, bootstrap, validate_epoch
 bootstrap()
+from llm_options import REASONING_MODELS, REASONING_EFFORTS, DEFAULT_REASONING_EFFORT
 
 import os
 import ssl
@@ -62,6 +63,7 @@ _LLM_ENV_FIELDS = {
     "deepseek-v4-flash":  ("DEEPSEEK_API_KEY", "DEEPSEEK_API_BASE", "https://api.deepseek.com"),
     "deepseek-v4-pro":    ("DEEPSEEK_API_KEY", "DEEPSEEK_API_BASE", "https://api.deepseek.com"),
     "MiniMax-M3":         ("MINIMAX_API_KEY",  "MINIMAX_API_BASE",  "https://api.minimax.cn/v1"),
+    "gpt-6.1-sol":        ("GPT61_API_KEY",    "GPT61_API_BASE",    "http://YOUR_GPT61_ENDPOINT/v1"),
     "gpt-4":              ("OPENAI_API_KEY",   "OPENAI_API_BASE",   "https://api.openai.com/v1"),
     "gpt-3.5-turbo":      ("OPENAI_API_KEY",   "OPENAI_API_BASE",   "https://api.openai.com/v1"),
     "gpt-4-1106-preview": ("OPENAI_API_KEY",   "OPENAI_API_BASE",   "https://api.openai.com/v1"),
@@ -98,6 +100,12 @@ def main(args):
     if args.epoch:
         args.epoch = validate_epoch(args.epoch)
     args.data_dir = str((PROJECT_ROOT / args.data_dir).resolve())
+    if args.llm_source in REASONING_MODELS:
+        # 推理模型：接口只稳定接受默认 temperature=1；推理强度经环境变量传给 prompter，并随 args 落盘
+        os.environ["LLM_REASONING_EFFORT"] = args.reasoning_effort
+        args.temperature = 1.0
+    else:
+        args.reasoning_effort = None
     _setup_llm_api(args.llm_source, args.env_file)
     if args.task == "overcooked_dialog":
         from runner.overcooked_runner import run_overcooked
@@ -135,6 +143,7 @@ def main(args):
         )
         # 为环境设置最优步数
         env.set_optimal_steps(args.optimal_steps)
+        env.record_video = not args.no_video  # 关闭回放视频时跳过相机渲染与 mp4 导出
 
         # 获取环境中的机械臂
         robots = env.get_sim_robots()
@@ -237,6 +246,8 @@ if __name__ == "__main__":
     # [6, 8, 10] for Sandwich
     parser.add_argument("--optimal_steps", "-ostep", type=int, default=2)
     parser.add_argument("--temperature", "-temp", type=float, default=0)
+    parser.add_argument("--reasoning_effort", type=str, default=DEFAULT_REASONING_EFFORT, choices=REASONING_EFFORTS,
+                        help="Reasoning effort for reasoning models such as gpt-6.1-sol (they use temperature 1)")
     parser.add_argument("--tsteps", "-t", type=int,
                         help="Search batch size in Overcooked (40), or rollout decision limit in other tasks (20)")
 
@@ -249,6 +260,7 @@ if __name__ == "__main__":
     parser.add_argument("--comm_mode", type=str, default="dialog", choices=["chat", "plan", "dialog"])
     parser.add_argument("--control_freq", "-cf", type=int, default=15)
     parser.add_argument("--skip_display", "-sd", action="store_true")
+    parser.add_argument("--no_video", action="store_true", help="Skip camera rendering and replay videos (Sort/Sandwich)")
     parser.add_argument("--direct_waypoints", "-dw", type=int, default=5)
     parser.add_argument("--num_replans", "-nr", type=int, default=5)
     parser.add_argument("--cont", "-c", action="store_true")

@@ -1,0 +1,6 @@
+vdn_mlaq_v6 4 vdn_mlaq_v6/20261125_1358_gpt61sol_ws3 $D/logs/val_vdn_mlaq_v6_d4_20261125_1358.log
+vdn_mlaq_v6 5 vdn_mlaq_v6/20261125_1358_gpt61sol_ws4 $D/logs/val_vdn_mlaq_v6_d5_20261125_1358.log
+vdn_mlaq_v6 6 vdn_mlaq_v6/20261125_1358_gpt61sol_ws5 $D/logs/val_vdn_mlaq_v6_d6_20261125_1358.log
+mlaq_langmarl_v4 4 mlaq_langmarl_v4/20261125_1358_gpt61sol_ws3 $D/logs/val_mlaq_langmarl_v4_d4_20261125_1358.log
+mlaq_langmarl_v4 5 mlaq_langmarl_v4/20261125_1358_gpt61sol_ws4 $D/logs/val_mlaq_langmarl_v4_d5_20261125_1358.log
+mlaq_langmarl_v4 6 mlaq_langmarl_v4/20261125_1358_gpt61sol_ws5 $D/logs/val_mlaq_langmarl_v4_d6_20261125_1358.log

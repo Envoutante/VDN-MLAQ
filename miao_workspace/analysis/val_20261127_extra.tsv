@@ -1,0 +1,6 @@
+L4+plan d4	mlaq_langmarl_v5/20261127_1211_gpt61sol_ws3	val_mlaq_langmarl_v5_d4_20261127_1211.log	L4	4
+L4+plan d5	mlaq_langmarl_v5/20261127_1211_gpt61sol_ws4	val_mlaq_langmarl_v5_d5_20261127_1211.log	L4	5
+MLAQ+tipfix d4	mlaq_tipfix/20261127_1241_gpt61sol_ws3	val_mlaq_tipfix_d4_20261127_1241.log	base	4
+MLAQ+tipfix d5	mlaq_tipfix/20261127_1241_gpt61sol_ws4	val_mlaq_tipfix_d5_20261127_1241.log	base	5
+L4-nohint d4	mlaq_langmarl_v4_nohint/20261127_1241_gpt61sol_ws3	val_mlaq_langmarl_v4_nohint_d4_20261127_1241.log	L4	4
+L4-nohint d5	mlaq_langmarl_v4_nohint/20261127_1241_gpt61sol_ws4	val_mlaq_langmarl_v4_nohint_d5_20261127_1241.log	L4	5

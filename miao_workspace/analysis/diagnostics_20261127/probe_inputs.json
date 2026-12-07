@@ -1,0 +1,847 @@
+{
+ "must_handoff": [
+  {
+   "state": [
+    5,
+    7,
+    6
+   ],
+   "difficulty": 2,
+   "dist": 2
+  },
+  {
+   "state": [
+    1,
+    2,
+    3
+   ],
+   "difficulty": 2,
+   "dist": 2
+  },
+  {
+   "state": [
+    5,
+    6,
+    7
+   ],
+   "difficulty": 2,
+   "dist": 2
+  },
+  {
+   "state": [
+    2,
+    1,
+    3
+   ],
+   "difficulty": 2,
+   "dist": 2
+  },
+  {
+   "state": [
+    7,
+    5,
+    6
+   ],
+   "difficulty": 3,
+   "dist": 3
+  },
+  {
+   "state": [
+    6,
+    5,
+    7
+   ],
+   "difficulty": 3,
+   "dist": 3
+  },
+  {
+   "state": [
+    3,
+    5,
+    4
+   ],
+   "difficulty": 3,
+   "dist": 3
+  },
+  {
+   "state": [
+    5,
+    7,
+    4
+   ],
+   "difficulty": 4,
+   "dist": 4
+  },
+  {
+   "state": [
+    4,
+    5,
+    3
+   ],
+   "difficulty": 4,
+   "dist": 4
+  },
+  {
+   "state": [
+    4,
+    2,
+    3
+   ],
+   "difficulty": 4,
+   "dist": 4
+  },
+  {
+   "state": [
+    4,
+    1,
+    3
+   ],
+   "difficulty": 4,
+   "dist": 4
+  },
+  {
+   "state": [
+    4,
+    3,
+    1
+   ],
+   "difficulty": 5,
+   "dist": 5
+  },
+  {
+   "state": [
+    5,
+    4,
+    3
+   ],
+   "difficulty": 5,
+   "dist": 5
+  },
+  {
+   "state": [
+    4,
+    3,
+    2
+   ],
+   "difficulty": 5,
+   "dist": 5
+  },
+  {
+   "state": [
+    6,
+    7,
+    5
+   ],
+   "difficulty": 5,
+   "dist": 5
+  },
+  {
+   "state": [
+    6,
+    5,
+    4
+   ],
+   "difficulty": 5,
+   "dist": 5
+  },
+  {
+   "state": [
+    3,
+    2,
+    1
+   ],
+   "difficulty": 5,
+   "dist": 5
+  },
+  {
+   "state": [
+    7,
+    6,
+    5
+   ],
+   "difficulty": 5,
+   "dist": 5
+  },
+  {
+   "state": [
+    7,
+    5,
+    4
+   ],
+   "difficulty": 5,
+   "dist": 5
+  }
+ ],
+ "control": [
+  {
+   "state": [
+    7,
+    6,
+    1
+   ],
+   "difficulty": 6,
+   "dist": 6
+  },
+  {
+   "state": [
+    3,
+    5,
+    6
+   ],
+   "difficulty": 4,
+   "dist": 1
+  },
+  {
+   "state": [
+    7,
+    1,
+    2
+   ],
+   "difficulty": 5,
+   "dist": 6
+  },
+  {
+   "state": [
+    3,
+    7,
+    1
+   ],
+   "difficulty": 5,
+   "dist": 4
+  },
+  {
+   "state": [
+    1,
+    3,
+    6
+   ],
+   "difficulty": 5,
+   "dist": 1
+  },
+  {
+   "state": [
+    2,
+    5,
+    4
+   ],
+   "difficulty": 4,
+   "dist": 3
+  },
+  {
+   "state": [
+    4,
+    6,
+    1
+   ],
+   "difficulty": 5,
+   "dist": 5
+  },
+  {
+   "state": [
+    4,
+    5,
+    2
+   ],
+   "difficulty": 5,
+   "dist": 5
+  },
+  {
+   "state": [
+    3,
+    6,
+    1
+   ],
+   "difficulty": 4,
+   "dist": 4
+  },
+  {
+   "state": [
+    7,
+    2,
+    1
+   ],
+   "difficulty": 6,
+   "dist": 6
+  },
+  {
+   "state": [
+    7,
+    4,
+    3
+   ],
+   "difficulty": 5,
+   "dist": 5
+  },
+  {
+   "state": [
+    2,
+    6,
+    5
+   ],
+   "difficulty": 3,
+   "dist": 3
+  },
+  {
+   "state": [
+    4,
+    5,
+    1
+   ],
+   "difficulty": 5,
+   "dist": 5
+  },
+  {
+   "state": [
+    3,
+    2,
+    6
+   ],
+   "difficulty": 3,
+   "dist": 3
+  },
+  {
+   "state": [
+    5,
+    2,
+    1
+   ],
+   "difficulty": 5,
+   "dist": 5
+  },
+  {
+   "state": [
+    2,
+    3,
+    7
+   ],
+   "difficulty": 4,
+   "dist": 1
+  },
+  {
+   "state": [
+    4,
+    5,
+    7
+   ],
+   "difficulty": 2,
+   "dist": 2
+  },
+  {
+   "state": [
+    1,
+    7,
+    2
+   ],
+   "difficulty": 4,
+   "dist": 4
+  },
+  {
+   "state": [
+    2,
+    6,
+    1
+   ],
+   "difficulty": 4,
+   "dist": 4
+  }
+ ],
+ "raw_lessons": [
+  {
+   "case": "d2/10",
+   "agent": "Alice",
+   "action": "PICK blue_square PLACE panel2",
+   "condition": "blue_square is on panel1 and panel2 is free, while Bob moves yellow_trapezoid from panel4 to panel5.",
+   "advice": "Move blue_square directly to panel2; leave pink_polygon for Bob at step 2."
+  },
+  {
+   "case": "d2/10",
+   "agent": "Bob",
+   "action": "PICK yellow_trapezoid PLACE panel5",
+   "condition": "yellow_trapezoid is on panel4 and panel5 is free; Chad will pick it from panel5 at step 2.",
+   "advice": "Move yellow_trapezoid to panel5 now. At step 2, move pink_polygon from panel3 to panel4 in parallel with Chad's delivery."
+  },
+  {
+   "case": "d2/10",
+   "agent": "Chad",
+   "action": "PICK yellow_trapezoid PLACE panel6",
+   "condition": "Bob has placed yellow_trapezoid on panel5 at step 1, panel6 is free, and Bob moves pink_polygon to panel4 at step 2.",
+   "advice": "Deliver yellow_trapezoid to panel6 while Bob delivers pink_polygon to panel4; the moves use different cubes and destinations."
+  },
+  {
+   "case": "d2/15",
+   "agent": "Alice",
+   "action": "PICK pink_polygon PLACE panel3",
+   "condition": "Bob moves yellow_trapezoid from panel3 to panel5 in the same step, freeing panel3.",
+   "advice": "Move pink_polygon to panel3 in step 1 alongside Bob's yellow move. In step 2, move blue_square to panel2 while Bob moves pink_polygon to panel4 and Chad moves yellow_trapezoid to panel6; these picks and destinations are distinct."
+  },
+  {
+   "case": "d2/15",
+   "agent": "Bob",
+   "action": "PICK yellow_trapezoid PLACE panel5",
+   "condition": "Alice simultaneously moves pink_polygon from panel2 to panel3; panel3 is freed by Bob's pick in that same step.",
+   "advice": "Keep moving yellow_trapezoid to panel5 in step 1. Then move pink_polygon from panel3 to panel4 in step 2, alongside Alice's blue move and Chad's yellow move. This coordinated two-step route is untested."
+  },
+  {
+   "case": "d2/15",
+   "agent": "Alice",
+   "action": "PICK pink_polygon PLACE panel3",
+   "condition": "Bob moves yellow_trapezoid from panel3 to panel5 in the same step, freeing panel3.",
+   "advice": "Keep moving pink_polygon to panel3 alongside Bob's yellow move. In step 2, move blue_square to panel2 while Bob moves pink_polygon to panel4 and Chad moves yellow_trapezoid to panel6. These joint moves use distinct cubes and destinations, and the completed log confirms the route works."
+  },
+  {
+   "case": "d2/15",
+   "agent": "Bob",
+   "action": "PICK yellow_trapezoid PLACE panel5",
+   "condition": "Alice simultaneously moves pink_polygon from panel2 to panel3; Bob's pick frees panel3 in that same step.",
+   "advice": "Keep moving yellow_trapezoid to panel5 in step 1. In step 2, move pink_polygon from panel3 to panel4 alongside Alice moving blue_square to panel2 and Chad moving yellow_trapezoid to panel6. This coordinated two-step route is now confirmed by the log."
+  },
+  {
+   "case": "d2/17",
+   "agent": "Alice",
+   "action": "PICK blue_square PLACE panel2",
+   "condition": "Bob has placed blue_square on panel3 in step1, and panel2 is free.",
+   "advice": "Keep the step2 handoff from Bob. The two-step route is already minimal because blue_square requires moves by both Bob and Alice."
+  },
+  {
+   "case": "d2/17",
+   "agent": "Bob",
+   "action": "PICK pink_polygon PLACE panel4",
+   "condition": "Chad has placed pink_polygon on panel5 and Bob has freed panel4 by moving blue_square to panel3 in step1.",
+   "advice": "Keep the step2 handoff from Chad while Alice moves blue_square to panel2 and Chad moves yellow_trapezoid to panel6."
+  },
+  {
+   "case": "d2/17",
+   "agent": "Chad",
+   "action": "PICK yellow_trapezoid PLACE panel6",
+   "condition": "Chad has freed panel6 by placing pink_polygon on panel5 in step1; Alice and Bob perform their respective step2 target placements.",
+   "advice": "Keep the step2 placement after the step1 pink_polygon handoff. No earlier handoff is possible, and no untested alternative is needed to shorten this minimal route."
+  },
+  {
+   "case": "d2/2",
+   "agent": "Bob",
+   "action": "PICK yellow_trapezoid PLACE panel5",
+   "condition": "At the initial state, with Alice placing pink_polygon on panel3 in this same step.",
+   "advice": "Move yellow_trapezoid to panel5 now, then move pink_polygon from panel3 to panel4 on step 2 alongside Chad's delivery to panel6."
+  },
+  {
+   "case": "d2/20",
+   "agent": "Bob",
+   "action": "PICK blue_square PLACE panel3",
+   "condition": "blue_square is on panel4 and panel3 is free; Chad concurrently moves pink_polygon from panel7 to panel5.",
+   "advice": "Keep moving blue_square to panel3 at step 1. At step 2, let Alice move it to panel2 while you move pink_polygon from panel5 to panel4."
+  },
+  {
+   "case": "d2/20",
+   "agent": "Chad",
+   "action": "PICK pink_polygon PLACE panel5",
+   "condition": "pink_polygon is on panel7 and panel5 is free; Bob concurrently moves blue_square to panel3.",
+   "advice": "Keep moving pink_polygon to panel5 at step 1, then wait at step 2 while Bob delivers it to panel4 and Alice delivers blue_square to panel2. Leave yellow_trapezoid on panel6."
+  },
+  {
+   "case": "d2/21",
+   "agent": "Bob",
+   "action": "PICK blue_square PLACE panel3",
+   "condition": "Chad simultaneously picks pink_polygon from panel6 and places it on panel5. Same-step freeing of panel5 is allowed.",
+   "advice": "Keep moving blue_square from panel5 to panel3 in step1. In the untested accelerated continuation, move pink_polygon from panel5 to panel4 in step2, alongside Alice's blue_square delivery and Chad's yellow_trapezoid delivery."
+  },
+  {
+   "case": "d2/21",
+   "agent": "Chad",
+   "action": "PICK pink_polygon PLACE panel5",
+   "condition": "Bob simultaneously moves blue_square from panel5 to panel3 in step1, freeing Chad's destination. The two moves pick different cubes and use different destinations.",
+   "advice": "Move pink_polygon from panel6 to panel5 in step1 instead of waiting. Then move yellow_trapezoid from panel7 to panel6 in step2 while Bob delivers pink_polygon to panel4 and Alice delivers blue_square to panel2."
+  },
+  {
+   "case": "d2/21",
+   "agent": "Bob",
+   "action": "PICK blue_square PLACE panel3",
+   "condition": "Chad simultaneously picks pink_polygon from panel6 and places it on panel5; same-step freeing of panel5 is allowed.",
+   "advice": "Keep moving blue_square from panel5 to panel3 in step1. In step2, move pink_polygon from panel5 to panel4 while Alice delivers blue_square to panel2 and Chad delivers yellow_trapezoid to panel6."
+  },
+  {
+   "case": "d2/21",
+   "agent": "Chad",
+   "action": "PICK pink_polygon PLACE panel5",
+   "condition": "Bob simultaneously moves blue_square from panel5 to panel3, freeing panel5; the two moves pick different cubes and use different destinations.",
+   "advice": "Keep moving pink_polygon from panel6 to panel5 in step1. In step2, move yellow_trapezoid from panel7 to panel6 while Bob delivers pink_polygon to panel4 and Alice delivers blue_square to panel2."
+  },
+  {
+   "case": "d2/22",
+   "agent": "Alice",
+   "action": "PICK pink_polygon PLACE panel3",
+   "condition": "Bob simultaneously picks yellow_trapezoid from panel3 and places it on panel5, freeing panel3. At step 2, Bob moves pink_polygon from panel3 to panel4 while Chad moves yellow_trapezoid from panel5 to panel6.",
+   "advice": "Move pink_polygon from panel1 to panel3 instead of waiting, using the panel Bob frees in the same step."
+  },
+  {
+   "case": "d2/22",
+   "agent": "Alice",
+   "action": "PICK pink_polygon PLACE panel3",
+   "condition": "Bob simultaneously picks yellow_trapezoid from panel3 and places it on panel5; at step 2, Bob moves pink_polygon to panel4 while Chad moves yellow_trapezoid to panel6.",
+   "advice": "Keep moving pink_polygon from panel1 to panel3 at step 1, using the panel Bob frees in the same step."
+  },
+  {
+   "case": "d2/24",
+   "agent": "Bob",
+   "action": "PICK pink_polygon PLACE panel4",
+   "condition": "Chad has completed the step-1 move of pink_polygon from panel7 to panel5, and panel4 is free.",
+   "advice": "Keep picking pink_polygon from panel5 and placing it on panel4 in step2. No earlier useful cube move is needed."
+  },
+  {
+   "case": "d2/24",
+   "agent": "Chad",
+   "action": "PICK pink_polygon PLACE panel5",
+   "condition": "Pink_polygon is on panel7, panel5 is free, and Bob will move pink_polygon from panel5 to panel4 in step2.",
+   "advice": "Keep moving pink_polygon to panel5 immediately, then wait in step2 while Bob completes the handoff. No untested alternative is needed to shorten this already minimal route."
+  },
+  {
+   "case": "d2/26",
+   "agent": "Alice",
+   "action": "PICK blue_square PLACE panel2",
+   "condition": "Initially, blue_square is on panel1 and panel2 is empty; Bob moves yellow_trapezoid to panel5 in the same step.",
+   "advice": "Keep moving blue_square directly to panel2 alongside Bob's handoff preparation."
+  },
+  {
+   "case": "d2/27",
+   "agent": "Chad",
+   "action": "PICK pink_polygon PLACE panel5",
+   "condition": "At the initial state, with panel5 free and Bob available to move pink_polygon to panel4 in step 2.",
+   "advice": "Keep moving pink_polygon from panel7 to panel5 in step 1, in parallel with Alice's blue_square move, then leave the step 2 handoff to Bob."
+  },
+  {
+   "case": "d2/3",
+   "agent": "Alice",
+   "action": "PICK pink_polygon PLACE panel3",
+   "condition": "Initially pink_polygon is on panel2, blue_square is on panel1, and panel3 is empty.",
+   "advice": "Move pink_polygon to panel3 now. At step2, move blue_square to panel2 while Bob moves pink_polygon from panel3 to panel4. This alternative-free, completed route already achieves the minimum of two steps."
+  },
+  {
+   "case": "d2/4",
+   "agent": "Bob",
+   "action": "PICK blue_square PLACE panel3",
+   "condition": "blue_square is on panel5 and panel3 is free; Alice will move it to panel2 in step2.",
+   "advice": "Keep placing blue_square on panel3 in step1, then wait in step2. Moving pink_polygon during that wait would disturb its achieved target rather than shorten the route."
+  },
+  {
+   "case": "d2/4",
+   "agent": "Chad",
+   "action": "PICK yellow_trapezoid PLACE panel6",
+   "condition": "yellow_trapezoid is on panel7 and panel6 is free while Bob moves blue_square to panel3.",
+   "advice": "Keep moving yellow_trapezoid to panel6 in step1, then wait in step2. No useful earlier handoff or additional move is needed; the logged two-step route is already minimal."
+  },
+  {
+   "case": "d2/6",
+   "agent": "Alice",
+   "action": "PICK blue_square PLACE panel2",
+   "condition": "blue_square is on panel1 and panel2 is free.",
+   "advice": "Move blue_square directly to panel2 while Chad moves pink_polygon to panel5."
+  },
+  {
+   "case": "d2/6",
+   "agent": "Bob",
+   "action": "PICK pink_polygon PLACE panel4",
+   "condition": "Chad has placed pink_polygon on panel5 in step 1, and panel4 is free.",
+   "advice": "Keep moving pink_polygon from panel5 to panel4 at step 2, concurrently with Chad moving yellow_trapezoid from panel7 to panel6."
+  },
+  {
+   "case": "d2/6",
+   "agent": "Chad",
+   "action": "PICK pink_polygon PLACE panel5",
+   "condition": "pink_polygon is on panel6 and panel5 is free; Bob will move it to panel4 at step 2.",
+   "advice": "Keep placing pink_polygon on panel5 at step 1 alongside Alice's move. At step 2, move yellow_trapezoid to the now-free panel6 while Bob completes the handoff."
+  },
+  {
+   "case": "d2/7",
+   "agent": "Bob",
+   "action": "PICK blue_square PLACE panel3",
+   "condition": "blue_square is on panel5, panel3 is free, and Chad moves pink_polygon from panel7 to panel5 in this same step.",
+   "advice": "Keep moving blue_square to panel3 at step1. Then, at step2, move pink_polygon from panel5 to panel4 alongside Alice's blue_square delivery. That later move was completed at step3 in the log; advancing it is untested."
+  },
+  {
+   "case": "d2/7",
+   "agent": "Chad",
+   "action": "PICK pink_polygon PLACE panel5",
+   "condition": "Bob simultaneously picks blue_square from panel5 and places it on panel3, freeing panel5 in the same step.",
+   "advice": "Move pink_polygon from panel7 to panel5 at step1 while Bob clears panel5. At step2, wait while Bob moves pink_polygon to panel4 and Alice moves blue_square to panel2; leave yellow_trapezoid on panel6."
+  },
+  {
+   "case": "d2/7",
+   "agent": "Bob",
+   "action": "PICK blue_square PLACE panel3",
+   "condition": "blue_square is on panel5, panel3 is free, and Chad simultaneously moves pink_polygon from panel7 to panel5.",
+   "advice": "Move blue_square to panel3 at step1, freeing panel5 for Chad. At step2 move pink_polygon from panel5 to panel4 while Alice moves blue_square from panel3 to panel2, as completed in the log."
+  },
+  {
+   "case": "d2/7",
+   "agent": "Chad",
+   "action": "PICK pink_polygon PLACE panel5",
+   "condition": "Bob simultaneously picks blue_square from panel5 and places it on panel3, freeing panel5 in the same step.",
+   "advice": "Keep moving pink_polygon from panel7 to panel5 at step1 while Bob clears panel5. At step2 wait while Bob delivers pink_polygon to panel4 and Alice delivers blue_square to panel2; leave yellow_trapezoid on panel6."
+  },
+  {
+   "case": "d2/9",
+   "agent": "Alice",
+   "action": "PICK blue_square PLACE panel2",
+   "condition": "Initially, blue_square is on panel1 and panel2 is free.",
+   "advice": "Move blue_square directly to panel2 while Chad moves pink_polygon to panel5."
+  },
+  {
+   "case": "d2/9",
+   "agent": "Bob",
+   "action": "PICK pink_polygon PLACE panel4",
+   "condition": "Chad has moved pink_polygon to panel5 in step 1, and panel4 is free.",
+   "advice": "Keep moving pink_polygon from panel5 to panel4 in step 2, completing the goal."
+  },
+  {
+   "case": "d2/9",
+   "agent": "Chad",
+   "action": "PICK pink_polygon PLACE panel5",
+   "condition": "Initially, pink_polygon is on panel7 and panel5 is free; Bob will transfer it to panel4 in step 2.",
+   "advice": "Keep moving pink_polygon to panel5 in parallel with Alice's move, enabling Bob's step-2 handoff."
+  },
+  {
+   "case": "d3/1",
+   "agent": "Alice",
+   "action": "PICK blue_square PLACE panel2",
+   "condition": "Bob has placed blue_square on panel3 in step2 and panel2 is free.",
+   "advice": "Keep moving blue_square from panel3 to panel2 immediately after Bob's handoff. Alice cannot advance this handoff during her earlier waits because no cube is within her reach then."
+  },
+  {
+   "case": "d3/1",
+   "agent": "Bob",
+   "action": "PICK blue_square PLACE panel3",
+   "condition": "Chad has placed blue_square on panel5 in step1 and panel3 is free.",
+   "advice": "Keep handing blue_square to panel3 in step2, alongside Chad's yellow_trapezoid move to panel6; Alice should then place blue_square on panel2 in step3."
+  },
+  {
+   "case": "d3/1",
+   "agent": "Chad",
+   "action": "PICK blue_square PLACE panel5",
+   "condition": "blue_square is on panel6 and panel5 is free.",
+   "advice": "Keep moving blue_square to panel5 in step1. In step2, move yellow_trapezoid to the freed panel6 while Bob moves blue_square from panel5 to panel3. This preserves the successful three-step route; Chad's later wait needs no change."
+  },
+  {
+   "case": "d3/11",
+   "agent": "Alice",
+   "action": "PICK yellow_trapezoid PLACE panel3",
+   "condition": "yellow_trapezoid is on panel2 and panel3 is empty.",
+   "advice": "Move yellow_trapezoid to panel3 for Bob to pick at step 2. Keep moving blue_square to the freed panel2 at step 2, in parallel with Bob."
+  },
+  {
+   "case": "d3/15",
+   "agent": "Chad",
+   "action": "PICK yellow_trapezoid PLACE panel6",
+   "condition": "yellow_trapezoid is on panel7 and panel6 is empty; Alice moves blue_square to panel2 in the same step.",
+   "advice": "Move yellow_trapezoid directly to panel6 at step1, then wait while Alice and Bob complete their handoff. Together these recommendations retain the successful three-step route; no safe shortening is established."
+  },
+  {
+   "case": "d3/16",
+   "agent": "Alice",
+   "action": "PICK blue_square PLACE panel2",
+   "condition": "Chad moves blue_square to panel5 at step 1 while Bob clears panel5, and Bob transfers blue_square to panel3 at step 2.",
+   "advice": "Move blue_square from panel3 to panel2 at step 3 rather than waiting."
+  },
+  {
+   "case": "d3/17",
+   "agent": "Alice",
+   "action": "PICK yellow_trapezoid PLACE panel3",
+   "condition": "Bob simultaneously moves pink_polygon from panel3 to panel4, freeing panel3. The robots pick different cubes and use different destinations.",
+   "advice": "Move yellow_trapezoid to panel3 while Bob clears it. At step 2, move blue_square to panel2 while Bob transfers yellow_trapezoid from panel3 to panel5; Chad can finish at step 3."
+  },
+  {
+   "case": "d3/17",
+   "agent": "Bob",
+   "action": "PICK pink_polygon PLACE panel4",
+   "condition": "Alice simultaneously moves yellow_trapezoid from panel2 to the panel3 that Bob frees.",
+   "advice": "Keep moving pink_polygon to panel4 at step 1. Then move yellow_trapezoid from panel3 to panel5 at step 2, as demonstrated in completed step 3, while Alice moves blue_square to panel2."
+  },
+  {
+   "case": "d3/17",
+   "agent": "Chad",
+   "action": "PICK yellow_trapezoid PLACE panel6",
+   "condition": "Alice prepares yellow_trapezoid on panel3 at step 1 while Bob clears panel3, and Bob transfers it to panel5 at step 2 while Alice places blue_square on panel2.",
+   "advice": "Perform the demonstrated final transfer one step earlier, after Bob has placed yellow_trapezoid on panel5. Wait until that handoff is complete rather than attempting to pick the same cube concurrently with Bob."
+  },
+  {
+   "case": "d3/17",
+   "agent": "Bob",
+   "action": "PICK pink_polygon PLACE panel4",
+   "condition": "Alice simultaneously moves yellow_trapezoid from panel2 to panel3, which Bob frees.",
+   "advice": "Keep moving pink_polygon to panel4 at step 1, then transfer yellow_trapezoid from panel3 to panel5 at step 2 while Alice moves blue_square to panel2."
+  },
+  {
+   "case": "d3/19",
+   "agent": "Alice",
+   "action": "PICK blue_square PLACE panel2",
+   "condition": "Bob has placed blue_square on panel3 in step 1, and panel2 is free.",
+   "advice": "Move blue_square directly to panel2 while Chad moves pink_polygon to panel5. No shorter route is available: Chad needs separate turns to clear yellow_trapezoid from panel5 and bring pink_polygon there, followed by Bob's delivery."
+  },
+  {
+   "case": "d3/19",
+   "agent": "Bob",
+   "action": "PICK blue_square PLACE panel3",
+   "condition": "blue_square is on panel4 and panel3 is free.",
+   "advice": "Place blue_square on panel3 for Alice. Wait in step 2, then pick pink_polygon from panel5 and place it on panel4 in step 3 after Chad's handoff."
+  },
+  {
+   "case": "d3/19",
+   "agent": "Chad",
+   "action": "PICK yellow_trapezoid PLACE panel6",
+   "condition": "yellow_trapezoid is on panel5, pink_polygon is on panel7, and panel6 is free.",
+   "advice": "Move yellow_trapezoid to panel6 alongside Bob's blue_square transfer. In step 2, move pink_polygon to panel5 for Bob's step-3 delivery. Keep waiting in step 3 rather than disturbing yellow_trapezoid or trying to move the same cube Bob picks."
+  },
+  {
+   "case": "d3/2",
+   "agent": "Alice",
+   "action": "PICK blue_square PLACE panel2",
+   "condition": "Initially, blue_square is on panel1 and panel2 is free; Bob moves pink_polygon to panel4.",
+   "advice": "Keep moving blue_square directly to panel2. The existing three-step route cannot be shortened by a useful move from a waiting robot."
+  },
+  {
+   "case": "d3/2",
+   "agent": "Bob",
+   "action": "PICK pink_polygon PLACE panel4",
+   "condition": "Pink_polygon is on panel5 and panel4 is free; Alice independently moves blue_square to panel2.",
+   "advice": "Keep moving pink_polygon to panel4, then move yellow_trapezoid from panel3 to panel5 at step 2 for Chad's step-3 pickup."
+  },
+  {
+   "case": "d3/2",
+   "agent": "Chad",
+   "action": "PICK yellow_trapezoid PLACE panel6",
+   "condition": "Bob has completed PICK yellow_trapezoid PLACE panel5 at step 2, and panel6 is free.",
+   "advice": "Keep picking yellow_trapezoid from panel5 and placing it directly on panel6. The earlier waits do not offer a beneficial legal move that shortens this route."
+  },
+  {
+   "case": "d3/22",
+   "agent": "Alice",
+   "action": "PICK pink_polygon PLACE panel1",
+   "condition": "Bob places blue_square on panel3 in this same step. Subsequently, Alice moves blue_square to panel2 in step2 and pink_polygon back to panel3 in step3; Bob finishes pink_polygon in step4.",
+   "advice": "Keep moving pink_polygon to panel1, freeing panel3 for Bob's simultaneous placement."
+  },
+  {
+   "case": "d3/22",
+   "agent": "Bob",
+   "action": "PICK blue_square PLACE panel3",
+   "condition": "Alice picks pink_polygon from panel3 in step1, freeing Bob's destination. Alice then moves blue_square to panel2 in step2 and pink_polygon to panel3 in step3. Bob waits in steps2\u20133 and moves pink_polygon to panel4 in step4.",
+   "advice": "Move blue_square directly from panel4 to panel3 alongside Alice's clearing move."
+  },
+  {
+   "case": "d3/23",
+   "agent": "Alice",
+   "action": "PICK yellow_trapezoid PLACE panel3",
+   "condition": "Initially, yellow_trapezoid is on panel1 and panel3 is free; Bob concurrently moves pink_polygon from panel5 to panel4.",
+   "advice": "Move yellow_trapezoid to panel3 for Bob's step-2 handoff. Leave blue_square at its goal on panel2."
+  },
+  {
+   "case": "d3/23",
+   "agent": "Chad",
+   "action": "PICK yellow_trapezoid PLACE panel6",
+   "condition": "Bob completed the step-2 transfer of yellow_trapezoid to panel5, and panel6 is free.",
+   "advice": "Move yellow_trapezoid from panel5 to panel6 while Alice and Bob wait, preserving the other two goal placements."
+  },
+  {
+   "case": "d3/24",
+   "agent": "Bob",
+   "action": "PICK yellow_trapezoid PLACE panel5",
+   "condition": "Chad simultaneously picks pink_polygon from panel5 and places it on panel7, freeing panel5.",
+   "advice": "Move yellow_trapezoid directly from panel4 to panel5. Wait at steps 2 and 3 while Chad delivers yellow_trapezoid to panel6 and returns pink_polygon to panel5, respectively. At step 4, move pink_polygon from panel5 to panel4."
+  },
+  {
+   "case": "d3/24",
+   "agent": "Bob",
+   "action": "PICK yellow_trapezoid PLACE panel5",
+   "condition": "Chad simultaneously picks pink_polygon from panel5 and places it on panel7, freeing panel5.",
+   "advice": "Move yellow_trapezoid directly from panel4 to panel5. Wait at steps 2 and 3 while Chad delivers yellow_trapezoid to panel6 and returns pink_polygon to panel5, respectively. At step 4, move pink_polygon from panel5 to panel4."
+  },
+  {
+   "case": "d3/26",
+   "agent": "Bob",
+   "action": "PICK pink_polygon PLACE panel4",
+   "condition": "Chad simultaneously picks blue_square from panel6 and places it on panel5. The picks and destinations are distinct, and Bob's pick frees panel5 in the same step.",
+   "advice": "Keep moving pink_polygon to panel4 in step 1. In step 2, move blue_square from panel5 to panel3, preparing Alice's step-3 transfer to panel2. This accelerated schedule is untested; the blue_square handoff itself succeeded in completed step 3."
+  },
+  {
+   "case": "d3/26",
+   "agent": "Chad",
+   "action": "PICK blue_square PLACE panel5",
+   "condition": "Bob picks pink_polygon from panel5 and places it on panel4 in step 1, freeing Chad's destination. In step 2, Bob picks blue_square from panel5 and places it on panel3.",
+   "advice": "Move blue_square to panel5 in step 1 alongside Bob's pink_polygon move. In step 2, move yellow_trapezoid from panel7 to panel6 alongside Bob's blue_square handoff, as those parallel transfers succeeded in completed step 3. Alice can then finish in step 3. This accelerated alternative is untested."
+  },
+  {
+   "case": "d3/26",
+   "agent": "Chad",
+   "action": "PICK blue_square PLACE panel5",
+   "condition": "Bob picks pink_polygon from panel5 and places it on panel4 in step 1, freeing panel5; Bob then transfers blue_square from panel5 to panel3 in step 2.",
+   "advice": "PICK blue_square PLACE panel5 in step 1 alongside Bob's pink_polygon move. In step 2, PICK yellow_trapezoid PLACE panel6 alongside Bob's blue_square transfer. This finishes Chad's work without delaying Alice's step-3 handoff."
+  },
+  {
+   "case": "d3/27",
+   "agent": "Bob",
+   "action": "PICK yellow_trapezoid PLACE panel5",
+   "condition": "Chad picks pink_polygon from panel5 and places it on panel7 in the same step.",
+   "advice": "Move yellow_trapezoid to panel5 now instead of waiting. Then wait while Chad moves yellow_trapezoid to panel6 at step 2 and pink_polygon to panel5 at step 3; move pink_polygon to panel4 at step 4. This four-step alternative is untested."
+  },
+  {
+   "case": "d3/27",
+   "agent": "Chad",
+   "action": "PICK pink_polygon PLACE panel7",
+   "condition": "Bob moves yellow_trapezoid from panel4 to the panel5 freed by this pick; Alice moves blue_square to panel2.",
+   "advice": "Keep moving pink_polygon to panel7. In the untested coordinated continuation, move yellow_trapezoid from panel5 to panel6 at step 2, then return pink_polygon to panel5 at step 3 for Bob's final move to panel4 at step 4."
+  },
+  {
+   "case": "d3/27",
+   "agent": "Alice",
+   "action": "PICK blue_square PLACE panel2",
+   "condition": "At the initial state, while Bob moves pink_polygon from panel5 to panel3 and Chad waits.",
+   "advice": "Keep moving blue_square directly to panel2, freeing panel3 for Bob's simultaneous placement. Wait afterward while Bob and Chad complete the remaining handoffs."
+  },
+  {
+   "case": "d3/27",
+   "agent": "Bob",
+   "action": "PICK pink_polygon PLACE panel3",
+   "condition": "At the initial state, while Alice picks blue_square from panel3 and places it on panel2, and Chad waits.",
+   "advice": "Move pink_polygon to the panel3 freed by Alice. At step 2, move yellow_trapezoid from panel4 to panel5 while Chad waits. At step 3, move pink_polygon from panel3 to panel4 while Chad moves yellow_trapezoid from panel5 to panel6. These joint moves pick different cubes and use different destinations."
+  },
+  {
+   "case": "d3/27",
+   "agent": "Alice",
+   "action": "PICK blue_square PLACE panel2",
+   "condition": "At the initial state, while Bob moves pink_polygon from panel5 to panel3 and Chad waits.",
+   "advice": "Keep moving blue_square to panel2, freeing panel3 for Bob's simultaneous placement. Wait afterward: at step 2, pink_polygon is within your reach, but its target panel4 is not, so moving it would not accelerate the remaining handoffs."
+  },
+  {
+   "case": "d3/27",
+   "agent": "Bob",
+   "action": "PICK pink_polygon PLACE panel3",
+   "condition": "At the initial state, while Alice places blue_square on panel2 and Chad waits.",
+   "advice": "Keep placing pink_polygon on the panel3 Alice frees. At step 2, move yellow_trapezoid from panel4 to panel5. At step 3, place pink_polygon on panel4 while Chad places yellow_trapezoid on panel6. These simultaneous moves pick different cubes and use different destinations."
+  },
+  {
+   "case": "d3/28",
+   "agent": "Chad",
+   "action": "PICK yellow_trapezoid PLACE panel6",
+   "condition": "Bob has placed yellow_trapezoid on panel5 in step 1, and panel6 is free.",
+   "advice": "Move yellow_trapezoid to panel6 while Alice moves pink_polygon to panel3 and Bob waits; leave it there during the final handoff."
+  },
+  {
+   "case": "d3/29",
+   "agent": "Bob",
+   "action": "PICK blue_square PLACE panel3",
+   "condition": "Alice simultaneously picks pink_polygon from panel3, freeing your destination; the two moves pick different cubes and use different destinations.",
+   "advice": "Move blue_square directly to panel3. Alice takes it to panel2 at step2. Wait at steps2 and3 while Alice returns pink_polygon to panel3, then move pink_polygon to panel4 at step4."
+  },
+  {
+   "case": "d3/5",
+   "agent": "Chad",
+   "action": "PICK yellow_trapezoid PLACE panel6",
+   "condition": "yellow_trapezoid is on panel5 and panel6 is free, while Alice moves blue_square to panel1 and Bob waits.",
+   "advice": "Place yellow_trapezoid on panel6 now and leave it there during steps2 and 3."
+  },
+  {
+   "case": "d3/6",
+   "agent": "Bob",
+   "action": "PICK pink_polygon PLACE panel4",
+   "condition": "Chad has moved yellow_trapezoid to panel7 in step1 and pink_polygon to panel5 in step2; panel4 is free.",
+   "advice": "Keep moving pink_polygon from panel5 to panel4 in step3 while Chad moves yellow_trapezoid from panel7 to panel6. Preserve Bob's earlier waits rather than introducing an extra yellow_trapezoid handoff."
+  }
+ ]
+}

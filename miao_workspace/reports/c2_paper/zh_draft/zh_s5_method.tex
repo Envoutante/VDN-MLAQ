@@ -1,0 +1,233 @@
+% 第 5 节 方法（大纲 ¶5.1--¶5.12；图 3、图 4、算法 1--3）
+\section{方法：\texorpdfstring{\Csq}{C2}}\label{sec:method}
+
+\subsection{总览}
+
+\PT{5.1}%
+\Csq 在实现框架的“想象—执行”循环上增加了两条回路（图~\ref{fig:loops}）。
+\emph{原有的循环}是：从记忆中把最优路线复制到临时搜索树，沿 UCB 下降并调用 LLM 展开，最后在环境中执行贪心路线。
+\emph{评审回路}（组件 A）是：执行日志 $\to$ 评审给出反事实修正 $\to$ 编译与逐步验证 $\to$ 写入记忆 $\to$ 价值迭代决定是否采用。
+\emph{认证回路}（组件 B）是：case 以最优步数完成 $\to$ 认证路线上的状态 $\to$ 刷新临时树时关闭这些状态。
+一句话的原则是：LLM 提出反事实修正，Bellman 价值决定取舍，证书决定在哪里停止探索。
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\small, box/.style={draw, rounded corners=3pt, align=center, minimum height=11mm, minimum width=31mm, inner sep=3pt, fill=white}, arr/.style={-Latex, thick}, lab/.style={font=\scriptsize, fill=white, inner sep=1.5pt}]
+\node[box] (mem) at (0,0) {永久记忆 $G_t$\\价值迭代 $V_t=\gamma^{U_t}$};
+\node[box] (imag) at (5.4,0) {想象：UCB 临时树\\提议 $\pi$ · 检查 $\chi$ · 预测 $f$};
+\node[box] (exec) at (10.8,0) {在环境中执行\\沿 $V_t$ 贪心};
+\node[box, fill=blue!8, draw=blue!60] (critic) at (10.8,-3.0) {评审 $\kappa$\\逐人修正 + 多步计划};
+\node[box, fill=blue!8, draw=blue!60] (verify) at (5.4,-3.0) {编译与逐步验证\\（算法~\ref{alg:verify}）};
+\node[box, fill=teal!10, draw=teal!70] (cert) at (5.4,3.0) {证书表 $\cC_t$\\$U_t=L_t$ 的状态};
+\draw[arr] (mem) -- node[lab, above=2pt] {复制最优路线} (imag);
+\draw[arr] (imag) -- (exec);
+\draw[arr, blue!70] (exec) -- node[lab, right=2pt] {执行日志} (critic);
+\draw[arr, blue!70] (critic) -- node[lab, below=2pt] {反事实修正} (verify);
+\draw[arr, blue!70] (verify) -| node[lab, pos=0.25, below=2pt] {通过验证的转移} (mem);
+\draw[arr, teal!80!black] (exec) |- node[lab, pos=0.25, right=2pt] {以 $\ell$ 步完成：认证} (cert);
+\draw[arr, teal!80!black] (cert) -- node[lab, left=2pt] {关闭已认证状态} (imag);
+\node[font=\small\bfseries, blue!70!black] at (10.8,-4.15) {组件 A：评审回路};
+\node[font=\small\bfseries, teal!70!black] at (5.4,4.15) {组件 B：认证回路};
+\end{tikzpicture}
+\caption{\Csq 的两条回路。黑色为实现框架原有的“想象—执行”循环；蓝色为组件 A（经验证的反事实修正），青色为组件 B（价值认证探索）。两个组件都只读写记忆图与临时树，不训练 LLM，也不训练价值网络。}
+\label{fig:loops}
+\end{figure}
+
+\PT{5.2}%
+每个组件保留一条 MARL 原则，只换掉它的形式。
+\emph{信用分配}的形式，从“分给个体的数值”变为“指出个体该怎样做、可以验证的反事实”，满足 R1。
+\emph{Bellman 一致性}体现在：是否采用修正、执行哪条路线，都由价值迭代决定，满足 R2。
+\emph{探索与利用}的依据，从“访问次数”变为“价值的确定程度”，也就是上下界之差，满足 R3。
+这就是表~\ref{tab:mismatch} 的第三列。
+
+\subsection{组件 A：经验证的反事实修正}\label{sec:compA}
+
+\PT{5.3}%
+每次执行之后，评审读取整条联合轨迹，给出两类反事实修正。
+评审的输入是任务规则（各机械臂的可达范围、联合动作的规则）、整条执行日志（每一步的联合动作与执行后的状态、执行步数与结局），以及此前在这些状态上给出、仍然有效的建议（若有）。
+评审\emph{不知道}标注的最优步数，只被要求判断：机械臂能否用更少的步数到达同一目标，例如某台等待的机械臂能否并行搬一个方块，或者提前一步准备交接。
+它输出两类修正。
+\emph{逐人修正}\en{per-agent corrections}：对每台机械臂，指出它在某一步应当换成的确切动作（\texttt{PICK <方块> PLACE <面板>} 或 \texttt{WAIT}），并给出依据所在的步骤。
+\emph{多步修正计划}\en{multi-step correction plan}：若能用更少的步数到达，再给出从第一处应修改的步骤起直到目标的联合动作序列，至多 8 步。
+输出采用结构化的 JSON 格式，可以直接解析成联合动作（附录~\ref{app:impl}）；格式不合法、起点不是已执行的步骤，或者计划并不比已执行的后缀更短时，计划被丢弃。
+在 \Csq 的第一次运行中，评审共被调用 \Nb{v5c_reviews} 次，给出 \Nb{v5c_plans} 条计划。
+
+\PT{5.4}%
+修正不写进提示，而是被编译成联合转移，并逐步验证（算法~\ref{alg:verify}）。
+对计划的每一步：如果记忆中已有这条转移，就直接沿用；否则先由检查器判断是否合法，再由预测器给出后继状态，然后写入记忆和临时树。
+任何一步被否决或预测失败，就停在这里，只保留此前已经验证的部分。
+整个过程不调用提议者，因此产生新边的来源从 $\supp\pi$ 扩展到了 $\supp\pi\cup\supp\kappa$（命题~\ref{prop:compile}）。
+逐人修正同样被编译成联合动作：在某个状态上，有修正的机械臂取修正给出的动作，其余机械臂沿用临时树中该状态当前最好的联合动作里各自的部分（没有则等待）；拼成的联合动作在 UCB 展开时优先于对话提议被尝试，同样要经过检查和预测。
+第一次运行中，\Nb{v5c_plan_tried} 条计划被处理，共新验证 \Nb{v5c_plan_steps_verified} 步、沿用已知 \Nb{v5c_plan_known_steps} 步；\Nb{v5c_plan_reached_goal} 条到达目标，\Nb{v5c_plan_rejected} 条被检查器否决。
+
+\begin{algorithm}[t]
+\caption{\textsc{VerifyPlan}：逐步验证一条修正计划（组件 A）}
+\label{alg:verify}
+\begin{algorithmic}[1]
+\Require 计划 $(s_{\mathrm{start}},a_1,\dots,a_m)$，$m\le8$；记忆 $G$，临时树 $\cT$
+\State $s\gets s_{\mathrm{start}}$
+\For{$i=1,\dots,m$}
+  \If{$(s,a_i,s')\in G$} 沿用 $s'$ \Comment{已知转移不再调用 LLM}
+  \Else
+    \If{$\chi(s,a_i)=0$} \Return \Comment{检查器否决：停止}\EndIf
+    \State $s'\gets f(s,a_i)$；\textbf{若}预测失败 \Return；$G\gets G\cup\{(s,a_i,s')\}$
+  \EndIf
+  \If{$s'$ 是失败状态} \Return \EndIf
+  \State $\cT\gets\cT\cup\{(s,a_i,s')\}$；\textbf{若} $s'=g$ \Return；为 $s'$ 挂虚拟子节点；$s\gets s'$
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+\PT{5.5}%
+写入记忆并不等于被采用：是否改变执行，完全由价值迭代决定。
+新边加入后重新做价值迭代；只有当新边让某个状态到目标的最短距离严格变短时，贪心执行才会改道。
+因此，一条错误的修正（例如比现有路线更长的计划）最多浪费几次验证调用，不会让执行变差（定理~\ref{thm:mono}）。
+这对应 COMA 的反事实思想：比较“换成这个动作之后”的价值。不同的是，反事实动作由评审直接写出，价值由记忆图精确计算，而不是由梯度估计（注~\ref{rem:coma}）。
+这样也不需要 LLM 评价自己的修正好不好，从而避开了 LLM 自我验证不可靠的问题~\cite{stechly2024selfverification}。
+
+\PT{5.6}%
+为什么还需要多步计划？因为逐人修正挂在已经执行过的状态上：第一处修正改变路线之后，后面的修正就对不上新的状态了。
+需要两次以上交接的 case，最优路线和执行路线在多个步骤上都不同，而逐人修正每一轮实际上只能修好一步。
+命题~\ref{prop:depth} 把这一点说清楚：若每轮修复至多写入 $m$ 条最优路线上的边，那么至少需要 $\lceil D/m\rceil$ 轮修复，其中 $D$ 是记忆中缺少的最优边数；而 \Nb{budget_execs} 次执行只留下 2 轮修复，所以 $m=1$ 时，缺 3 条以上最优边的 case 修不完。
+多步计划一次给出整条后缀；计划正确时，一轮就能修好（定理~\ref{thm:oneround}）。
+引入多步计划之前，我们先用一个探针检验评审能否写出这样的计划：在 \Nb{prA_cases} 个需要多次交接的 case 上，单次询问评审，\Nb{prA_cases_optplan} 个 case 至少得到一条最优计划。
+
+\subsection{组件 B：价值认证探索}\label{sec:compB}
+
+\PT{5.7}%
+组件 B 为每个状态维护“到目标还要几步”的上下界；上下界相等，就得到证书。
+\emph{上界} $U_t(s)$ 是记忆中从 $s$ 到目标的最短路线长度；在 \ref{as:sound} 下，这是一条真实可走的路线。
+\emph{下界} $L_t(s)$ 由起点的可采纳下界（标注的最优步数）沿记忆边传播得到：若记忆中从 $u$ 到 $s$ 有 $k$ 步，则 $\dstar(s)\ge\dstar(u)-k$（定义~\ref{def:lb}）。
+\emph{已认证集合}是 $\cC_t=\{s:\ U_t(s)=L_t(s)<\infty\}$。
+证书一旦成立，就等于 Bellman 最优值，而且永久有效（定理~\ref{thm:cert}）。
+
+\PT{5.8}%
+在实现中，证书来自真实执行：一个 case 以标注的最优步数完成时，它路线上的每个状态都得到认证。
+推论~\ref{cor:exec} 保证：一次真实执行恰好用了 $\ell(s_0)$ 步时，路线上第 $k$ 个状态的最优剩余步数就是 $\ell(s_0)-k$。这一结论只用到确定性和下界，不依赖 LLM 的预测。
+实现中，我们把记忆里从起点出发的贪心路线写入证书表（状态 $\mapsto$ 最优剩余步数）；这条路线的长度等于 $\ell(s_0)$，所以写入的状态都属于 $\cC_t$。
+证书跨 case 保留：记忆图是共享的，后面的 case 经过这些状态时直接受益。认证本身不调用 LLM。
+第一次运行累计写入 \Nb{v5c_certs} 条证书，覆盖最终记忆中 \Nb{v5c_certshare} 的状态。
+
+\PT{5.9}%
+每次刷新临时树时，已认证的状态都被关闭，不再在它上面调用 LLM（算法~\ref{alg:cert}）。
+具体做法是删除它的虚拟子节点，并标记为“动作已穷尽”；这正是定理~\ref{thm:ucb} 中缺少的停止信号。
+如果它在临时树中还没有别的子节点，就把记忆中长度等于证书的那条路线接入临时树，沿途的状态一并认证并关闭。
+定理~\ref{thm:prune} 保证这样剪枝不会让任何状态能找到的最短路线变长。
+省下的预算留给尚未解决的状态，以及组件 A 的修正。
+第一次运行中，组件 B 共删去 \Nb{v5c_vremoved} 个虚拟子节点，接入 \Nb{v5c_spliced} 条记忆边。
+
+\PT{5.10}%
+认证需要一个可采纳的下界。基准中我们用标注的最优步数，但组件 B 并不依赖标注。
+首先，实现框架原本就用标注的最优步数判断“已经最优、停止搜索”，所以组件 B 没有引入新的监督信息。
+其次，一般情形只需要一个可采纳的启发式 $h\le\dstar$。命题~\ref{prop:pdb} 表明，Sort 上的两两模式数据库是可采纳的；离线评估中，用它代替标注时可认证的状态约为标注版的 \Nb{pdb_share}，并且没有错误（第~\ref{sec:exp-fair} 节）。
+下界越紧，认证越早；下界为 0 时，组件 B 退化为只在目标处认证，也就是不剪枝。
+
+\subsection{完整算法与开销}
+
+\PT{5.11}%
+算法~\ref{alg:c2} 给出 \Csq 处理一个 case 的完整流程；两个组件各自只插入两三行。
+每次执行前刷新临时树并剪枝；第一轮想象之前，先验证尚未处理的修正计划。
+UCB 展开时，优先尝试由逐人修正拼成的联合动作。
+执行之后调用评审；若以最优步数完成，则认证路线。
+额外开销是：每次执行一次评审调用；计划中每个新步两次验证调用（检查与预测）；认证不调用 LLM。
+净效果是总调用减少 \Nb{v5c2_save_base}--\Nb{v5c_save_base}（第~\ref{sec:exp-main} 节）。
+
+\begin{algorithm}[t]
+\caption{\Csq 处理一个 case（组件 A、B 新增的步骤已在右侧标出）}
+\label{alg:c2}
+\begin{algorithmic}[1]
+\Require 起点 $s_0$，目标 $g$，标注 $\ell$；记忆 $G$ 与证书表 $\cC$（跨 case 保留）；预算 $B$ 个节点、\Nb{budget_rounds} 轮、每轮 \Nb{budget_expand} 次展开、\Nb{budget_execs} 次执行
+\State $\cT\gets$ 只含 $s_0$ 的临时树
+\For{执行 $e=1,\dots,\Nb{budget_execs}$}
+  \State \textsc{Refresh}$(\cT)$ \Comment{价值迭代，复制最优路线，挂虚拟子节点，再 \textsc{CertPrune}（组件 B）}
+  \For{想象轮次 $r=1,\dots,\Nb{budget_rounds}$}
+    \If{$r=1$ 且有尚未验证的修正计划} 对每条计划调用 \textsc{VerifyPlan}；\textsc{Refresh}$(\cT)$ \Comment{组件 A}\EndIf
+    \State 从 $s_0$ 沿 UCB 下降；遇到虚拟子节点时展开：先试由逐人修正拼成的联合动作（组件 A），否则由对话提出；检查、预测后写入 $G$ 与 $\cT$
+    \If{$|\cT|>B$} 结束想象 \EndIf
+    \If{记忆中已有 $s_0$ 到 $g$ 的路线，且长度 $\le\ell$ 或比上一轮更短} 结束想象 \EndIf
+  \EndFor
+  \State $\tau\gets$ 在环境中沿 $V$ 贪心执行
+  \State （逐人修正，修正计划）$\gets\kappa(\tau)$ \Comment{组件 A}
+  \If{$|\tau|=\ell$} \textsc{Certify}$(s_0,\ell)$；\Return 成功 \Comment{组件 B}\EndIf
+  \If{$|\cT|>B$} \Return 失败 \EndIf
+\EndFor
+\State \Return 失败
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[t]
+\caption{\textsc{Certify} 与 \textsc{CertPrune}（组件 B）}
+\label{alg:cert}
+\begin{algorithmic}[1]
+\Statex \textsc{Certify}$(s_0,\ell)$：case 以 $\ell$ 步完成后调用
+\State 价值迭代，取 $s_0$ 出发的贪心路线 $(s_0,\dots,s_\ell=g)$；\textbf{若}长度 $\ne\ell$ \Return
+\For{$k=0,\dots,\ell-1$} $\cC[s_k]\gets\min(\cC[s_k],\ell-k)$ \EndFor
+\Statex \textsc{CertPrune}$(\cT)$：每次刷新临时树、计算 UCB 之前调用
+\For{$\cT$ 中每个 $\cC[s]\ge1$ 的状态 $s$}
+  \State 删除 $s$ 的虚拟子节点，标记动作已穷尽 \Comment{不再在 $s$ 上调用 LLM}
+  \If{$s$ 在 $\cT$ 中没有其他子节点}
+    \State $P\gets$ 记忆中 $s$ 出发的贪心路线；\textbf{若} $|P|=\cC[s]$，把 $P$ 接入 $\cT$，沿途状态写入证书并关闭
+  \EndIf
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{一个例子}
+
+\PT{5.12}%
+图~\ref{fig:case25} 用 4 步难度的 case 25 展示两个组件如何配合。
+首次执行用了 \Nb{ex_first_len} 步：对话没有想到同一步交接，Bob 先把黄块从 3 号挪到 5 号，后面的步骤只能绕行。
+评审读完这条轨迹，把两次同一步交接合进一条 \Nb{ex_final_len} 步的计划：其中 \Nb{ex_new} 步是新验证的转移（两次交接），\Nb{ex_known} 步是记忆中已有的转移。
+价值迭代采纳这条计划，起点的上界由 \Nb{ex_first_len} 降为 \Nb{ex_final_len}，等于下界；第二次执行 \Nb{ex_final_len} 步完成。
+路线上的状态随之被认证：新增 \Nb{ex_cert_new} 个，另有 \Nb{ex_cert_old} 个此前已经认证。
+在同一个 case 上，逐人修正与 + 多步修正分别用了 \Nb{ex_calls_L4} 和 \Nb{ex_calls_v5} 次调用，都撞上了节点上限，最终停在 \Nb{ex_first_len} 步；
+\Csq 两次运行只用了 \Nb{ex_calls_v5c} 和 \Nb{ex_calls_v5c2} 次调用，并且两次给出了相同的计划。
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\small,
+  st/.style={draw, rounded corners=3pt, minimum width=14mm, minimum height=7mm, inner sep=2pt, fill=white},
+  old/.style={-Latex, thick, gray!60, dashed},
+  plan/.style={-Latex, very thick, blue!70!black},
+  known/.style={-Latex, thick, black!80},
+  lab/.style={font=\scriptsize, align=center, inner sep=1.5pt},
+  ann/.style={font=\scriptsize, align=center, inner sep=1pt}]
+\node[st] (s0) at (0,0) {$(4,2,3)$};
+\node[st] (a1) at (3.2,1.9) {$(4,2,5)$};
+\node[st] (a2) at (6.4,1.9) {$(4,3,6)$};
+\node[st, draw=blue!70!black] (b1) at (4.8,-1.9) {$(4,3,5)$};
+\node[st] (m) at (9.6,0) {$(4,5,6)$};
+\node[st] (n) at (12.1,0) {$(3,5,6)$};
+\node[st, fill=green!8] (g) at (14.5,0) {$(2,4,6)$};
+\draw[old] (s0) -- (a1);
+\draw[old] (a1) -- (a2);
+\draw[old] (a2) -- (m);
+\draw[plan] (s0) -- (b1);
+\draw[plan] (b1) -- (m);
+\draw[known] (m) -- (n);
+\draw[known] (n) -- (g);
+% 首次执行（灰）的动作：放在上方外侧
+\node[lab, text=gray!45!black, anchor=south east] at (1.45,1.0) {Bob：黄 3$\to$5};
+\node[lab, text=gray!45!black, anchor=south] at (4.8,2.3) {Alice：粉 2$\to$3\\Chad：黄 5$\to$6};
+\node[lab, text=gray!45!black, anchor=south west] at (8.15,1.0) {Bob：粉 3$\to$5};
+% 计划（蓝）的前两步：放在两条分支之间
+\node[lab, text=blue!70!black, anchor=south west] at (2.55,-0.95) {Alice：粉 2$\to$3\\Bob：黄 3$\to$5\\（交接，新验证）};
+\node[lab, text=blue!70!black, anchor=south east] at (7.05,-0.95) {Bob：粉 3$\to$5\\Chad：黄 5$\to$6\\（交接，新验证）};
+% 沿用的已知转移（黑）
+\node[lab, anchor=south] at (10.85,0.45) {Bob：蓝 4$\to$3};
+\node[lab, anchor=south] at (13.3,0.45) {Alice：蓝 3$\to$2\\Bob：粉 5$\to$4};
+% 上下界与证书
+\node[ann, anchor=north] at (0,-0.5) {$L=\ell=4$\\$U$：$5\to4$，新证书};
+\node[ann, anchor=north, text=blue!70!black] at (4.8,-2.4) {新证书 $U=L=3$};
+\node[ann, anchor=north] at (9.6,-0.5) {已有证书 2};
+\node[ann, anchor=north] at (12.1,-0.5) {已有证书 1};
+\node[ann, anchor=north] at (14.5,-0.5) {目标};
+\end{tikzpicture}
+\caption{case 25（4 步难度）上两个组件的配合。状态记为（蓝, 粉, 黄）所在的面板号，目标为 $(2,4,6)$。
+灰色虚线：首次执行，\Nb{ex_first_len} 步，对话没有想到同一步交接。
+蓝色粗线：评审给出的 \Nb{ex_final_len} 步计划的前两步，即两次同一步交接，由检查器与预测器新验证后写入记忆；黑色实线：计划的后两步，沿用首次执行写入记忆的转移。
+价值迭代采纳计划后，$U(s_0)$ 由 \Nb{ex_first_len} 降为 \Nb{ex_final_len}，等于下界 $L(s_0)=\ell(s_0)$，第二次执行 \Nb{ex_final_len} 步完成；路线上新增 \Nb{ex_cert_new} 个证书，另 \Nb{ex_cert_old} 个此前已认证。}
+\label{fig:case25}
+\end{figure}
+
+\todo{附录~\ref{app:impl} 已给出评审回复格式的要点，定稿时附上评审提示全文（代码中已有）。}

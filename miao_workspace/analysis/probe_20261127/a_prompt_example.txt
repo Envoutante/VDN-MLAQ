@@ -1,0 +1,104 @@
+Read the execution log. Could the robots reach the same goal in fewer steps?
+Even if they succeeded, check whether a robot that waited could safely move a cube
+in parallel or prepare a handoff one step earlier. Suggest the exact move and any
+teammate move it depends on. Use completed moves as evidence and treat alternatives as untested.
+
+Alice can pick and place on panels 1–3, Bob on 3–5, Chad on 5–7.
+Each robot can move one cube or wait per step. Joint moves must pick different cubes
+and use different destinations. A destination can be freed by a pick in the same step.
+
+Give one individual recommendation for each robot. If a robot acted well, say
+what specific action it should keep doing and why. For a coordinated change, use
+the same step for the affected robots and give each its own part of the plan.
+Check that the recommendations work together, including any later handoff.
+
+Return only JSON. Each robot must appear exactly once, using this format:
+{"updates":[{"step":1,"agent":"Alice","decision":"add","evidence_step":1,"reason":"why this could help","condition":"when it applies","advice":"what to do","action":"PICK <cube> PLACE <panel> or WAIT"}]}
+Use completed step numbers from the log. The suggestion applies before "step",
+and "evidence_step" supports it. Use "add" when the robot has no existing advice
+at that state. Include the full set of robots even if the route needs no change.
+"action" is the exact single action this robot should take at that step, written as
+PICK <cube> PLACE <panel> or WAIT.
+
+Required robots: Alice, Bob, Chad
+
+Execution log:
+Initial state: [State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel7
+yellow_trapezoid is on panel4
+
+Target state: [State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+------ Step 1 ------
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK blue_square PLACE panel3
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel3
+pink_polygon is on panel7
+yellow_trapezoid is on panel4
+
+------ Step 2 ------
+Action: 
+NAME Alice ACTION PICK blue_square PLACE panel2
+NAME Bob ACTION PICK yellow_trapezoid PLACE panel5
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel7
+yellow_trapezoid is on panel5
+
+------ Step 3 ------
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK yellow_trapezoid PLACE panel6
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel7
+yellow_trapezoid is on panel6
+
+------ Step 4 ------
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION WAIT
+NAME Chad ACTION PICK pink_polygon PLACE panel5
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel5
+yellow_trapezoid is on panel6
+
+------ Step 5 ------
+Action: 
+NAME Alice ACTION WAIT
+NAME Bob ACTION PICK pink_polygon PLACE panel4
+NAME Chad ACTION WAIT
+State: 
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+Run finished after 5 timesteps (goal_reached)
+
+Also add a top-level key "plan" to the same JSON object, giving a complete corrected plan for this task:
+"plan":{"from_step":k,"joint_actions":[{"Alice":"<action>","Bob":"<action>","Chad":"<action>"}, ...]}
+The robots keep the logged actions of completed steps 1 to k-1 and then follow "joint_actions" from the state
+just before step k. List every joint action, in order, until all cubes are on their target panels, using as few
+total steps as possible. Write each robot's action as PICK <cube> PLACE <panel> or WAIT.

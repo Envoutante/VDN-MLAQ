@@ -1,0 +1,156 @@
+% 第 4 节 为什么原样移植会失败（大纲 ¶4.1--¶4.12；表 1、表 4、表 5）
+\section{为什么原样移植会失败}\label{sec:failure}
+
+本节是全文的问题陈述。我们先给出机制错配表，再分别证明两个困境，并用数据说明它们确实发生，最后归纳出三条设计要求。
+
+\subsection{机制错配}\label{sec:mismatch}
+
+\PT{4.1}%
+表~\ref{tab:mismatch}（见第~\ref{sec:intro} 节）把 MARL 的三种核心机制放在两种条件下对比。
+\emph{价值估计}：传统做法用时序差分从大量样本中学习价值函数；LLM 条件下样本昂贵，但环境是确定的，LLM 也能预测转移，所以价值可以在记忆图上精确计算（引理~\ref{lem:vi}）。这一项实现框架已经做对了，我们保留它。
+\emph{信用分配}：传统做法把联合回报分给个体（值分解、反事实基线），再变成梯度；LLM 被冻结，梯度无处可去，数值只能在已经提出的动作之间排序。
+\emph{探索}：传统做法按访问次数分配，访问够多以后自然转向利用；LLM 的动作是开放生成的，计数永远不会饱和。
+表的第三列预告 \Csq 采用的形式。下面两小节分别展开第二行和第三行。
+
+\subsection{数值信用造不出新候选}\label{sec:numeric}
+
+\PT{4.2}%
+提议者被冻结时，任何价值函数都只能在 LLM 已经提出的动作中做选择。为了把这一点说精确，我们需要“最优路线必须经过的状态”这一概念。
+
+\begin{definition}[最优路线割集]\label{def:cut}
+非目标状态的集合 $\cB$ 称为 $s_0$ 的\emph{最优路线割集}，若从 $s_0$ 出发、长度为 $\dstar(s_0)$ 的每一条路线都经过 $\cB$ 中的某个状态。
+\end{definition}
+
+\begin{theorem}[支撑受限：价值造不出候选]\label{thm:support}
+设 \ref{as:det}、\ref{as:sound} 成立；记忆中的新边只来自提议者展开（在状态 $b$ 上按 $\pi(\cdot\mid b,c)$ 抽取 $a$，写入 $(b,a,f(b,a))$），执行只沿记忆边进行；初始记忆中没有从 $\cB$ 出发、动作属于 $\Astar$ 的边。
+若对所有 $b\in\cB$ 以及方法可能构造的所有上下文 $c$，都有 $\pi(\Astar(b)\mid b,c)\le\varepsilon$，那么对任意选择规则和任意价值函数（联合的或分解的），只要在 $\cB$ 上的提议者展开不超过 $K$ 次，就有
+\[
+\Pr\bigl[\exists t:\ U_t(s_0)=\dstar(s_0)\bigr]\ \le\ 1-(1-\varepsilon)^K\ \le\ K\varepsilon .
+\]
+特别地，$\varepsilon=0$ 时几乎必然对所有 $t$ 都有 $U_t(s_0)>\dstar(s_0)$。
+\end{theorem}
+\noindent\emph{证明思路。}若 $U_t(s_0)=\dstar(s_0)$，记忆中就有一条长为 $\dstar(s_0)$ 的路线；由 \ref{as:sound} 它是真实的最优路线，因而经过某个 $b\in\cB$，并且离开 $b$ 的那条边的动作属于 $\Astar(b)$。
+这条边只能由一次“在 $b$ 上抽到 $\Astar(b)$ 中动作”的提议者展开写入，而每次这样的抽取成功的条件概率至多为 $\varepsilon$。完整证明见附录~\ref{app:proofs}。
+
+\noindent 定理~\ref{thm:support} 的含义是：价值和选择规则只决定在哪里展开、执行哪条已有的边，不改变提议的分布；冻结的 $\pi$ 也接收不到数值信用的梯度。因此修正必须绕过提议者进入记忆（命题~\ref{prop:compile}）。
+
+\PT{4.3}%
+不仅如此：在同一份记忆上，值分解最多只能与联合价值打平。
+\begin{proposition}[同一记忆上，联合价值不劣于任何分解]\label{prop:joint}
+设 \ref{as:det}、\ref{as:sound} 成立。任何只沿记忆边选择动作的规则 $\sigma$，从 $s_0$ 执行到达 $g$ 的路线长度都不小于 $U_t(s_0)$；
+等号成立当且仅当 $\sigma$ 每一步都选择使 $U_t$ 下降 $1$ 的边，而联合价值的贪心规则正是如此（引理~\ref{lem:vi}）。
+因此在同一份记忆上，任何价值分解（例如按 $\sum_iQ_i$ 取 $\arg\max$）都不能缩短执行路线。
+\end{proposition}
+\noindent 实验与此一致。我们在实现框架上原样移植了 VDN 式的值分解，并做了一个修复版（个体探索 + 联合价值选路）。修复版在 \Nb{vdn_dec} 次真实决策中，只有 \Nb{vdn_dis} 次与联合价值的选择不同。
+两个版本的完整实验最终分别解出 \Nb{vdn4_final} 和 \Nb{v7_final} 个 case，基线为 \Nb{base_final}；逐 case 对基线分别为 \Nb{pw_vdn4_base}:\Nb{pl_vdn4_base}（\Nb{pp_vdn4_base}，显著变差）和 \Nb{pw_v7_base}:\Nb{pl_v7_base}（\Nb{pp_v7_base}）。
+LLM 调用分别多 \Nb{vdn4_calls_more} 和 \Nb{v7_calls_more}，因为值分解要逐个智能体请求提议。
+
+\PT{4.4}%
+数据还表明，在关键状态上，LLM 提议者确实几乎不提出最优动作。
+在必须交接的状态上，对话提出的联合动作中，交接动作在逐人修正实验中占 \Nb{must_L4_dialog}，在基线中占 \Nb{must_base_dialog}。
+值分解按固定队友逐个询问，也没有改善这一点：\Nb{pq_single_n} 次单体请求中，只有 \Nb{pq_single_room}（\Nb{pq_single_roompct}）落在仍有改进余地的状态（即记忆中从该状态出发的最好路线还不是最优），而每次单体请求的 token 约为联合请求的 \Nb{pq_tok_ratio} 倍。
+所以关键状态上的 $\varepsilon$ 确实很小，选择规则再好也无济于事。
+需要说明的是，这里的 $\varepsilon$ 小，部分源于对话提示中一条与环境不一致的规则；改正之后基线在交接 case 上有所改善，但仍明显不如组件 A（第~\ref{sec:exp-fair} 节）。
+
+\subsection{语言信用说了，却没有做到}\label{sec:language}
+
+\PT{4.5}%
+语言路线绕开了梯度：集中评审读完轨迹之后，往往知道该怎么改。
+在必须交接的状态上，按评审建议拼出的联合动作有 \Nb{must_L4_advice} 是交接。
+在 \Nb{aq_n} 次按建议进行的定向展开中，\Nb{aq_room}（\Nb{aq_roompct}）落在仍有改进余地的状态，其中 \Nb{aq_roomopt}（\Nb{aq_roomoptpct}）是最优动作，\Nb{aq_roomoptvf} 次是交接。
+知识本身也并不缺少：用单次调用直接询问时，在必须交接的状态上有 \Nb{prB_nolesson_must_optpct} 给出最优动作；再在提示中加入跨 case 的经验条目，并不能进一步提高（\Nb{prB_lesson_must_optpct}）。
+问题在于，多智能体对话式的提议很少走到这一步。
+
+\PT{4.6}%
+从写下建议到真正执行，中间是一个很窄的漏斗（表~\ref{tab:funnel}）。
+我们从同一份基线记忆出发，在 4 步和 6 步难度上热启动比较三种让建议进入搜索的方式。
+只把建议写进提示时，\Nb{f_v2_added} 条建议有 \Nb{f_v2_prompt_uses} 次出现在提议时的提示里，产生 \Nb{f_v2_new_edges} 条新转移，最后只有 \Nb{f_v2_executed_edges} 次被执行。
+按建议定向展开、但仍由对话决定最终动作时，\Nb{f_v3_directed_expansions} 次定向展开产生 \Nb{f_v3_new_edges} 条新转移，\Nb{f_v3_executed_edges} 次被执行。
+作为对照（第~\ref{sec:compA} 节的做法），把建议直接编译成联合动作并验证时，\Nb{f_v4_directed_expansions} 次产生 \Nb{f_v4_new_edges} 条新转移，\Nb{f_v4_executed_edges} 次被执行，是定向展开的 \Nb{f_v4_exec_ratio} 倍。
+瓶颈不在评审，而在于由谁把建议变成动作。
+
+\begin{table}[t]
+\centering\small
+\caption{建议漏斗：4、6 步难度热启动，三种方式从同一份基线记忆出发}
+\label{tab:funnel}
+\begin{tabular}{L{5.0cm}C{1.8cm}C{2.9cm}C{1.5cm}C{1.5cm}}
+\toprule
+建议怎样进入搜索 & 写下的建议 & 进入提议 & 新转移 & 被执行 \\
+\midrule
+只写进提示 & \Nb{f_v2_added} & \Nb{f_v2_prompt_uses}（出现在提示中） & \Nb{f_v2_new_edges} & \Nb{f_v2_executed_edges} \\
+定向展开、由对话决定动作 & \Nb{f_v3_added} & \Nb{f_v3_directed_expansions}（定向展开） & \Nb{f_v3_new_edges} & \Nb{f_v3_executed_edges} \\
+编译为联合动作并验证（组件 A） & \Nb{f_v4_added} & \Nb{f_v4_directed_expansions}（直接验证） & \Nb{f_v4_new_edges} & \textbf{\Nb{f_v4_executed_edges}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\PT{4.7}%
+这一现象正是定理~\ref{thm:support} 在语言信用上的表现。
+把建议写进提示，只改变了上下文 $c$；而定理~\ref{thm:support} 对方法可能构造的所有 $c$ 都成立：只要 $\pi(\Astar\mid b,c)$ 仍然很小，建议就进不了记忆。
+定向展开虽然把搜索引到了正确的状态，但最终动作仍由对话生成，评审的意思在多智能体对话中被改写。
+因此，修正必须绕过提议者，直接成为候选转移（要求 R1，见第~\ref{sec:req} 节）。
+
+\subsection{计数式探索永不停止}\label{sec:counting}
+
+\PT{4.8}%
+探索这一侧的问题是：在开放的动作空间里，UCB 没有“这个状态已经解决”的概念。
+实现框架用一个虚拟子节点表示“再请 LLM 提一个新动作”，它的 Q 值和计数是固定的（实现中为 \Nb{virt_q} 和 \Nb{virt_n}）。
+\begin{theorem}[计数式探索在已解决的状态上永不停止]\label{thm:ucb}
+考虑节点 $s$ 上的 UCB 选择：子节点 $a$ 的指标为 $I(a)=Q(s,a)+c\sqrt{\ln N(s)/n(s,a)}$，其中 $c>0$，$Q\in[-1,1]$。虚拟子节点 $v$ 的 $Q_v\in[-1,1]$ 与 $n_v\ge1$ 固定，在 $s$ 被标记为“动作已穷尽”之前一直存在，选中 $v$ 即发起一次 LLM 展开。
+设除了通过 $v$ 的展开之外，$s$ 的真实子节点只增加有限次。若 $N(s)\to\infty$ 且 $s$ 从不被标记为已穷尽，则 $v$ 被选中无穷多次。
+\end{theorem}
+\noindent\emph{证明思路。}反设 $v$ 只被选中有限次，那么此后真实子节点的集合是有限的。计数达到 $4n_v$ 的真实子节点要胜过 $v$，需要 $\ln N(s)\le16n_v/c^2$；所以 $N(s)$ 足够大以后，只有计数小于 $4n_v$ 的子节点可能被选中，这只能再发生有限次，与 $N(s)\to\infty$ 矛盾。完整证明见附录~\ref{app:proofs}。
+\begin{corollary}[预算泄漏无界]\label{cor:leak}
+设 $s$ 已经解决，即记忆中已有从 $s$ 出发、长为 $\dstar(s)$ 的路线。在 $s$ 上的每次 LLM 展开只能加入离开 $s$ 的边，不会缩短任何状态到目标的最短距离（定理~\ref{thm:prune}）。若 $s$ 被访问无穷多次而不被关闭，浪费在它上面的 LLM 调用就是无穷多次。
+\end{corollary}
+\noindent 定理~\ref{thm:ucb} 说明，计数式探索需要一个外部的停止信号；组件 B 的证书就是这个信号。
+
+\PT{4.9}%
+这种浪费在实验中占了 LLM 展开的大头（表~\ref{tab:leak}）。
+我们统计每次 LLM 展开发生时，该状态是否已经解决（记忆中已有从它出发、长度等于其最优剩余步数的路线）。
+基线有 \Nb{leak_base}（\Nb{leak_base_n}）的展开落在已解决的状态上；加入逐人修正后为 \Nb{leak_L4}，再加入多步修正后为 \Nb{leak_v5}。
+泄漏直接造成失败：在没有达到最优的 case 中，撞上节点上限而提前结束的比例分别为 \Nb{capfail_base}、\Nb{capfail_L4} 和 \Nb{capfail_v5}。
+也就是说，失败的 case 往往不是想不到正确的动作，而是预算在想到之前就已经用完。
+
+\begin{table}[t]
+\centering\small
+\caption{预算泄漏：LLM 展开中落在已解决状态的比例，以及失败 case 中撞上节点上限的比例}
+\label{tab:leak}
+\begin{tabular}{L{4.2cm}L{5.6cm}L{4.8cm}}
+\toprule
+配置 & LLM 展开中落在已解决状态的比例 & 未达最优的 case 中撞上限的比例 \\
+\midrule
+基线 MLAQ & \Nb{leak_base}（\Nb{leak_base_n}） & \Nb{capfail_base} \\
+逐人修正 & \Nb{leak_L4}（\Nb{leak_L4_n}） & \Nb{capfail_L4} \\
++ 多步修正 & \Nb{leak_v5}（\Nb{leak_v5_n}） & \Nb{capfail_v5} \\
+\Csq 第一次 / 第二次 & \Nb{leak_v5c}（\Nb{leak_v5c_n}）/ \Nb{leak_v5c2}（\Nb{leak_v5c2_n}）；按设计，只用于核对机制生效 & 没有失败 / \Nb{capfail_v5c2} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\PT{4.10}%
+一个直接的补救是禁止 LLM 重复提出记忆中已有的动作，但这并不能解决问题。
+我们在 4 步和 6 步难度上做了排除已知动作的热启动对照：最终最优为 \Nb{ws_exk_f} 对 \Nb{ws_exk_rf}（\Nb{ws_exk_w}:\Nb{ws_exk_l}），没有变化。
+原因在于，去重只能避免重复，不能告诉 UCB 何时停止；LLM 仍然在已解决的状态上提出新的、更差的动作。
+我们需要的是一个可证无损的停止信号（要求 R3）。
+\note{正文篇幅紧张时，这一段可移到附录。}
+
+\subsection{两个困境互相放大}\label{sec:compound}
+
+\PT{4.11}%
+两个困境互相放大，所以只解决其中一个，收益有限。
+修正需要预算：每条修正计划都要逐步验证，再执行一次，才能生效。
+泄漏吃掉的正是这部分预算：只加多步修正时，\Nb{v5_fail} 个失败 case 全部撞上了节点上限。
+反过来，只省预算而修正不够好，省下的预算也无处可用：在逐人修正之上单加认证，只多解出 \Nb{gain_B} 个 case。
+由此得到一个预测：两个组件的效果相乘，而不是相加（命题~\ref{prop:mult}）。第~\ref{sec:exp-ablation} 节检验这一预测。
+
+\subsection{设计要求}\label{sec:req}
+
+\PT{4.12}%
+综上，要在冻结的 LLM 上保留 MARL 的原则，需要满足三条设计要求。
+\begin{itemize}[leftmargin=2.6em]
+\item[\textbf{R1}] 修正必须绕过提议者，直接成为经过验证的候选转移。
+\item[\textbf{R2}] 采纳修正不能让执行变差；是否采纳由 Bellman 价值决定，而不是由 LLM 自己判断。
+\item[\textbf{R3}] 探索需要一个外部的停止信号，而且停止必须可证无损。
+\end{itemize}
+第~\ref{sec:method} 节的组件 A 满足 R1 与 R2，组件 B 满足 R3。

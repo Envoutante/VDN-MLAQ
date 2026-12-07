@@ -1,0 +1,4 @@
+vdn_mlaq_v4 vdn_mlaq_v4/20261125_0620_gpt61sol_ws3 $D/logs/warmstart_vdn_mlaq_v4_20261125_0620.log
+mlaq_langmarl_v2 mlaq_langmarl_v2/20261125_0620_gpt61sol_ws3 $D/logs/warmstart_mlaq_langmarl_v2_20261125_0620.log
+vdn_mlaq_v4 vdn_mlaq_v4/20261125_0623_gpt61sol_ws5 $D/logs/warmstart_vdn_mlaq_v4_d6_20261125_0623.log
+mlaq_langmarl_v2 mlaq_langmarl_v2/20261125_0623_gpt61sol_ws5 $D/logs/warmstart_mlaq_langmarl_v2_d6_20261125_0623.log

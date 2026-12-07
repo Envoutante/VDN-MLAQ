@@ -1,0 +1,118 @@
+% 第 3 节 问题设定（大纲 ¶3.1--¶3.5；表 3、图 2）
+\section{问题设定}\label{sec:setting}
+
+\PT{3.1}%
+我们考虑这样一类问题：$n$ 个智能体合作，从起点出发，用尽量少的步数到达目标；转移是确定的，联合动作由语言开放生成。
+
+\begin{definition}[合作多智能体确定性到达问题]\label{def:problem}
+一个问题实例是 $M=(\cN,\cS,\{\cA_i\}_{i\in\cN},T,g)$。其中 $\cN=\{1,\dots,n\}$ 是智能体集合；
+联合动作 $a=(a_1,\dots,a_n)\in\cA=\prod_i\cA_i$，每个 $\cA_i$ 可数且开放（由语言生成，事先无法枚举）；
+转移 $T:\cS\times\cA\to\cS\cup\{\bot\}$ 是确定的，$\bot$ 表示动作不合法或执行失败；$g$ 是吸收的目标状态；每一步的代价为 $1$。
+从 $s$ 出发的一条\emph{路线}是序列 $s_0=s,a_0,s_1,\dots,s_L=g$，满足 $T(s_k,a_k)=s_{k+1}\in\cS$。
+\end{definition}
+
+\noindent 记 $\dstar(s)$ 为从 $s$ 到 $g$ 的最短路线长度（不可达时为 $\infty$），最优价值 $\Vstar(s)=\gamma^{\dstar(s)}$，其中 $\gamma\in(0,1)$（实现取 $\gamma=\Nb{gamma}$，约定 $\gamma^{\infty}=0$）。
+二者满足 Bellman 方程
+\begin{gather*}
+\dstar(g)=0,\qquad \dstar(s)=1+\min_{a:\,T(s,a)\in\cS}\dstar\bigl(T(s,a)\bigr)\quad(s\ne g),\\
+\Vstar(g)=1,\qquad \Vstar(s)=\gamma\max_{a:\,T(s,a)\in\cS}\Vstar\bigl(T(s,a)\bigr)\quad(s\ne g).
+\end{gather*}
+评价标准是：从起点 $s_0$ 出发，能否用 $\dstar(s_0)$ 步到达目标。
+我们还定义\emph{最优动作集合} $\Astar(s)=\{a:\ T(s,a)\in\cS,\ \dstar(T(s,a))=\dstar(s)-1\}$；沿任何一条最优路线，每一步的动作都属于 $\Astar$。
+
+\PT{3.2}%
+LLM 不经训练，以四种冻结的角色参与求解。
+\emph{提议者} $\pi(\cdot\mid s,c)$ 在状态 $s$ 与上下文 $c$ 下，通过多智能体对话给出联合动作，$c$ 中可以包含评审的建议；
+\emph{检查器} $\chi:\cS\times\cA\to\{0,1\}$ 判断联合动作是否合法；
+\emph{预测器} $f:\cS\times\cA\to\cS\cup\{\bot\}$ 预测执行后的状态；
+\emph{评审} $\kappa$ 读一次执行的完整轨迹 $\tau$，输出修正（第~\ref{sec:compA} 节）。
+检查器与预测器合称\emph{验证器} $(\chi,f)$。验证器有两个性质，后文的定理分别用到它们：
+\begin{itemize}
+\item \textbf{可靠}\en{sound}：若 $\chi(s,a)=1$ 且 $f(s,a)=s'\in\cS$，则 $T(s,a)=s'$。可靠性保证不会把错误的转移写进记忆。
+\item \textbf{完备}\en{complete}：若 $T(s,a)\in\cS$，则 $\chi(s,a)=1$ 且 $f(s,a)=T(s,a)$。完备性保证正确的修正能够进入记忆。
+\end{itemize}
+
+\PT{3.3}%
+LLM 想象出的转移保存在一张只增不删的\emph{记忆图} $G_t=(\cV_t,\cE_t)$ 上，$\cE_t\subseteq\cS\times\cA\times\cS$ 且 $\cE_t\subseteq\cE_{t+1}$。
+边有三个来源：经过验证的提议者展开、经过验证的修正（\Csq 新增），以及真实执行。
+记 $\delta_G(x,y)$ 为 $G$ 中从 $x$ 到 $y$ 的最短路长度，$U_t(s):=\delta_{G_t}(s,g)$。记忆图上的价值迭代算子为
+\[
+(\Bell V)(g)=1,\qquad (\Bell V)(s)=\gamma\max_{(s,a,s')\in\cE_t}V(s')\quad(s\ne g,\ \text{空集上的最大值取 }0).
+\]
+\begin{lemma}[记忆图上的价值迭代]\label{lem:vi}
+从 $V^0(s)=\mathbb{1}[s=g]$ 出发迭代 $V^{k+1}=\Bell V^k$：若 $\delta_{G_t}(s,g)\le k$，则 $V^k(s)=\gamma^{\delta_{G_t}(s,g)}$，否则 $V^k(s)=0$。
+因此至多 $|\cV_t|$ 次迭代收敛到 $V_t=\gamma^{U_t}$；在 $s$ 上按 $V_t$ 贪心选择的边，恰是满足 $U_t(s')=U_t(s)-1$ 的边。
+\end{lemma}
+\noindent 引理~\ref{lem:vi}（证明见附录~\ref{app:proofs}）让我们可以把实现框架中的价值读作记忆图上的最短距离，后文的结论都用 $U_t$ 表述。
+求解每个 case 时，实现框架还维护一棵\emph{临时搜索树}：先把记忆中的最优路线复制进来，再沿 UCB 下降；每个状态下挂一个\emph{虚拟子节点}，选中它就请 LLM 提出一个新的联合动作。
+每个 case 的预算为：临时树至多 $B=\Nb{budget_nodes}$ 个节点（几次执行共用），至多 \Nb{budget_rounds} 轮想象、每轮至多 \Nb{budget_expand} 次展开，至多 \Nb{budget_execs} 次执行。
+实现框架（MLAQ~\cite{mlaq}）只是载体：\Csq 的两个组件只依赖“记忆图 + 价值迭代 + 临时搜索树”这三样东西，可以移植到任何具备这三者的框架。
+
+\PT{3.4}%
+我们的结论依赖三条假设，每一条都可以在数据上检验（第~\ref{sec:exp-assump} 节）。
+\begin{assumption}[确定性与单位代价]\label{as:det}
+$T$ 是确定的，每个联合动作耗时一步。
+\end{assumption}
+\begin{assumption}[记忆可靠]\label{as:sound}
+对所有 $t$，$(s,a,s')\in\cE_t\Rightarrow T(s,a)=s'$。验证器可靠时这一条成立；由真实执行写入的边按构造就成立。
+\end{assumption}
+\begin{assumption}[可采纳下界]\label{as:lb}
+每个 case 的起点 $s_0$ 有已知的下界 $\ell(s_0)\le\dstar(s_0)$。基准中取标注的最优步数，此时取等；更一般地，给定一个可采纳的启发式 $0\le h\le\dstar$（未给定时取 $h\equiv0$）。
+\end{assumption}
+\noindent 这三条假设在我们的数据上都成立：\ref{as:det} 方面，\Nb{chk_replay_total} 条执行轨迹用精确模拟器重放，全部一致；\ref{as:sound} 方面，六次完整运行的最终记忆共 \Nb{chk_edges_all} 条边，全部是真实转移；\ref{as:lb} 方面，标注的最优步数在 \Nb{label_ok}/\allowbreak\Nb{n_cases} 个 case 上等于精确 BFS 给出的最优步数。
+记号汇总见表~\ref{tab:notation}。
+
+\begin{table}[t]
+\centering\small
+\caption{记号}
+\label{tab:notation}
+\begin{tabular}{L{4.4cm}L{10.6cm}}
+\toprule
+记号 & 含义 \\
+\midrule
+$\cN,\ \cA=\prod_i\cA_i$ & 智能体集合；联合动作空间（开放、可数） \\
+$T,\ g,\ \bot$ & 确定性转移；目标；不合法或失败 \\
+$\dstar(s),\ \Vstar(s)=\gamma^{\dstar(s)}$ & 最优剩余步数；最优价值 \\
+$\Astar(s)$ & 最优动作集合 $\{a:T(s,a)\in\cS,\ \dstar(T(s,a))=\dstar(s)-1\}$ \\
+$\pi,\ \chi,\ f,\ \kappa$ & 提议者；检查器；预测器；评审（均为冻结的 LLM） \\
+$G_t=(\cV_t,\cE_t),\ \delta_{G}$ & 第 $t$ 时刻的永久记忆图；图上的最短路长度 \\
+$U_t(s)=\delta_{G_t}(s,g)$ & 上界：记忆中真实可走的最短路线长度 \\
+$\ell(s_0),\ h,\ b(u)$ & 起点下界（标注）；可采纳启发式；$b(u)=\max\{h(u),\ell(u)\}$ \\
+$L_t(s)$ & 下界：$\max_{u}[\,b(u)-\delta_{G_t}(u,s)\,]$（定义~\ref{def:lb}） \\
+$\cC_t$ & 已认证集合 $\{s:U_t(s)=L_t(s)<\infty\}$ \\
+$B$ & 临时搜索树的节点上限 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\PT{3.5}%
+我们在 RoCoBench 的 Sort 任务~\cite{mandi2024roco} 上实例化这一设定（图~\ref{fig:sort}）。
+三台机械臂 Alice、Bob、Chad 要把蓝、粉、黄三个方块分别送到 2、4、6 号目标面板。
+桌上共有七块面板，每台机械臂够得到连续的三块（Alice 1--3，Bob 3--5，Chad 5--7），相邻两台共享一块；每一步每台机械臂至多搬一个方块或等待，联合动作中被搬的方块互不相同、目标面板互不相同，而且目标面板必须是空的，\emph{或者它上面的方块在同一步被搬走}。
+后一种情形就是同一步交接：一台机械臂拿走某块面板上的方块的同一步，另一台把方块放上这块面板。这是 LLM 最容易忽略的协调。
+三个方块在七块面板上的放法共 $7\times6\times5=\Nb{lib_states}$ 种，所以 Sort 一共只有 \Nb{lib_states} 个状态；RoCoBench 的用例库把每个状态各列一次作为起点，按最优步数 1--6 分成 \Nb{n_diff} 个难度，各难度依次有 \Nb{lib_per_d} 个（另有 1 个就是目标状态）。
+按实现框架的默认设置，每个难度取用例库中的前 \Nb{lib_cap} 个（不足 \Nb{lib_cap} 个则全取），共 \Nb{n_cases} 个 case（各难度 \Nb{cases_per_d} 个），全部开发都在这些 case 上进行；其余 \Nb{lib_untested} 个（\Nb{lib_untested_per_d}）在方法确定之后才补测，作为留出集（第~\ref{sec:exp-ext} 节）。
+精确 BFS 表明，在这 \Nb{n_cases} 个 case 中，\Nb{n_hand} 个的最优路线必须交接，其中 \Nb{n_h2} 个至少要交接两次。
+后文的提升主要就出现在这些 case 上（第~\ref{sec:exp-where} 节）。
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.55cm, y=1cm, font=\small]
+\foreach \i in {1,...,7} { \draw[rounded corners=2pt, thick, gray!70] (\i-0.42,0) rectangle (\i+0.42,0.84); \node[anchor=north west, font=\scriptsize, gray] at (\i-0.4,0.83) {\i}; }
+\draw[decorate, decoration={brace, amplitude=4pt}, thick] (0.58,2.05) -- (3.42,2.05) node[midway, above=4pt] {Alice 够到 1--3};
+\draw[decorate, decoration={brace, amplitude=4pt}, thick] (2.58,2.85) -- (5.42,2.85) node[midway, above=4pt] {Bob 够到 3--5};
+\draw[decorate, decoration={brace, amplitude=4pt}, thick] (4.58,2.05) -- (7.42,2.05) node[midway, above=4pt] {Chad 够到 5--7};
+\node[fill=pink!60, draw=pink!80!black, minimum size=5mm, inner sep=1pt] at (2,0.38) {粉};
+\node[fill=yellow!50, draw=yellow!60!black, minimum size=5mm, inner sep=1pt] at (3,0.38) {黄};
+\node[fill=blue!25, draw=blue!60!black, minimum size=5mm, inner sep=1pt] at (4,0.38) {蓝};
+\draw[-Latex, thick, orange!80!black] (3.05,0.9) .. controls (3.5,1.6) and (4.5,1.6) .. (4.95,0.9);
+\node[font=\scriptsize, orange!80!black] at (4,1.62) {Bob：黄 3$\to$5};
+\draw[-Latex, thick, orange!80!black] (2.05,0.9) .. controls (2.3,1.35) and (2.7,1.35) .. (2.95,0.9);
+\node[font=\scriptsize, orange!80!black] at (2.5,1.55) {Alice：粉 2$\to$3};
+\node[font=\scriptsize, draw, dashed, gray] at (2,-0.4) {蓝的目标};
+\node[font=\scriptsize, draw, dashed, gray] at (4,-0.4) {粉的目标};
+\node[font=\scriptsize, draw, dashed, gray] at (6,-0.4) {黄的目标};
+\end{tikzpicture}
+\caption{Sort 任务与同一步交接。七块面板，每台机械臂够到三块，相邻两台共享一块。图中为 4 步难度 case 25 的起点：Bob 拿走 3 号面板上的黄块的同一步，Alice 把粉块放上 3 号面板。这一步合法，因为 3 号面板在同一步被腾空。}
+\label{fig:sort}
+\end{figure}

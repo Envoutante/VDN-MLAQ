@@ -36,3 +36,9 @@ python algorithms/vdn_mlaq_v1/run_MLAQ.py --task sort_dialog --optimal_steps 2 -
 
 VDN 只支持 sort_dialog / sandwich_dialog；中央提案及 BlocksWorld 尚未接入 VDN，入口会拒绝以 VDN 名义运行它们。
 已做的离线验证不等于真实 LLM 效果实验。未来改变价值学习或探索规则时，从完整目录复制为下一个编号 v3、v4，并更新本文、runtime_layout.py 的 ALGORITHM 及默认临时保存目录。不要命名为 latest/final，也不要在已发表结果对应版本中悄悄更改算法。
+
+## 已知问题（2026-11-26）
+
+`fill_temp_lang_tree` 沿永久图上 `Q_tot = ΣQ_i` 最大的边复制记忆路线时没有防环检查。各人 Q 值之和选出的边可能绕回走过的状态，
+此时循环永远到不了目标，进程占满 CPU 且不再输出。gpt-6.1-sol 完整实验（`vdn_mlaq_v1/20261126_0854_gpt61sol_full`）在 2 步 case 22 触发，已停止。
+v2 起的版本在同一处有 `visited_states` 检查；v7 改为按 MLAQ 联合价值选路。

@@ -1,0 +1,8 @@
+[Lessons from previous tasks]
+Rules:
+1. Allow a placement onto an occupied location when another robot picks its occupant in the same step; require distinct picked cubes and distinct destinations, and keep every pick and placement within the acting robot's reach.
+2. Route cubes through shared reach locations toward their goals, but let the receiving robot pick a transferred cube only in a later step, never concurrently with its sender.
+3. Choose joint actions that minimize the remaining completion time: parallelize useful transfers and direct deliveries, avoid unnecessary detours, and wait when moving would not accelerate the plan.
+Examples:
+1. State: blue_square on panel5, pink_polygon on panel6, yellow_trapezoid on panel7. Joint action: Alice: WAIT; Bob: PICK blue_square PLACE panel3; Chad: PICK pink_polygon PLACE panel5. Bob frees panel5 for Chad in the same step, enabling all three cubes to reach their goals in the next step.
+2. State: blue_square on panel3, pink_polygon on panel5, yellow_trapezoid on panel4. Joint action: Alice: PICK blue_square PLACE panel2; Bob: PICK pink_polygon PLACE panel3; Chad: WAIT. Alice's delivery frees panel3 for Bob's temporary placement, clearing the route for the remaining cubes to finish in two more steps.

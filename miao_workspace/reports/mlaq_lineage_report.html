@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root { color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+body { margin: 0; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+</style>
+<title>MLAQ 改进谱系</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap">
+<style>
+/* Layout: one reading column for prose, wide figures break out to the container; lineage first, then mechanism, then numbers. */
+:root {
+  --bg: #f3f5f7;
+  --surface: #ffffff;
+  --band: #eaeef2;
+  --ink: #14181e;
+  --muted: #566170;
+  --faint: #8b95a2;
+  --rule: #d9dfe6;
+  --base: #66707c;
+  --act: #a3abb6;
+  --vdn: #2a78d6;
+  --lang: #eb6834;
+  --vdn-soft: #e4eefa;
+  --lang-soft: #fdebe2;
+  --good-ink: #0b6b0b;
+  --good-soft: #e2f3e2;
+  --warn-ink: #8a5a00;
+  --warn-soft: #fbefd2;
+  --seg-always: #c7d0da;
+  --seg-vary: #3b4450;
+  --seg-vary-ink: #ffffff;
+  --display: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  --sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1216; --surface: #161b21; --band: #12171d; --ink: #e6eaef; --muted: #a2acb9; --faint: #78838f;
+    --rule: #2a323c; --base: #a9b2bd; --act: #5f6873; --vdn: #3987e5; --lang: #d95926;
+    --vdn-soft: #15263b; --lang-soft: #37200f; --good-ink: #5fcf5f; --good-soft: #132c17;
+    --warn-ink: #f0b640; --warn-soft: #34290e; --seg-always: #36404b; --seg-vary: #cfd6de; --seg-vary-ink: #14181e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1216; --surface: #161b21; --band: #12171d; --ink: #e6eaef; --muted: #a2acb9; --faint: #78838f;
+  --rule: #2a323c; --base: #a9b2bd; --act: #5f6873; --vdn: #3987e5; --lang: #d95926;
+  --vdn-soft: #15263b; --lang-soft: #37200f; --good-ink: #5fcf5f; --good-soft: #132c17;
+  --warn-ink: #f0b640; --warn-soft: #34290e; --seg-always: #36404b; --seg-vary: #cfd6de; --seg-vary-ink: #14181e;
+  color-scheme: dark;
+}
+
+body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.75; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-block: 40px 72px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-family: var(--display); font-size: clamp(30px, 5vw, 44px); line-height: 1.2; font-weight: 700; }
+h2 { font-family: var(--display); font-size: 24px; line-height: 1.35; font-weight: 700; }
+h3 { font-size: 16px; font-weight: 700; }
+p { margin: 0; max-width: 68ch; }
+.eyebrow { font-size: 12px; letter-spacing: .12em; color: var(--muted); text-transform: uppercase; }
+.lead { font-size: 17px; color: var(--ink); max-width: 64ch; }
+.note { font-size: 13px; color: var(--muted); max-width: 80ch; }
+code, .mono { font-family: var(--mono); font-size: .92em; }
+a { color: var(--vdn); }
+a:focus-visible, [tabindex]:focus-visible, summary:focus-visible { outline: 2px solid var(--vdn); outline-offset: 2px; }
+
+/* header */
+header { display: grid; gap: 14px; }
+.verdicts { display: grid; gap: 0; border-top: 1px solid var(--rule); margin-top: 8px; }
+.verdict { display: grid; grid-template-columns: 9.5em 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+.verdict > div { min-width: 0; }
+.verdict b { font-weight: 700; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 500; padding: 2px 10px; border-radius: 999px; white-space: nowrap; justify-self: start; }
+.chip-good { background: var(--good-soft); color: var(--good-ink); }
+.chip-warn { background: var(--warn-soft); color: var(--warn-ink); }
+.chip-none { background: var(--band); color: var(--muted); }
+.chip-dash { border: 1px dashed var(--faint); color: var(--muted); }
+
+/* figures */
+figure { margin: 0; display: grid; gap: 10px; min-width: 0; }
+figcaption { font-size: 13px; color: var(--muted); max-width: 90ch; }
+.panel { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 18px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.scroll > svg { display: block; width: 100%; height: auto; }
+.lineage { min-width: 980px; }
+.chart-wide { min-width: 640px; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 13px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+.sw { width: 18px; height: 12px; border-radius: 3px; display: inline-block; }
+.sw-line { width: 18px; height: 0; border-top: 2px solid; display: inline-block; }
+.sw-box { width: 18px; height: 12px; border-radius: 3px; border: 1.5px solid; display: inline-block; }
+
+/* svg type */
+svg text { font-family: var(--sans); }
+.t-name { font-size: 14px; font-weight: 700; fill: var(--ink); }
+.t-delta { font-size: 12px; fill: var(--muted); }
+.t-res { font-size: 12px; fill: var(--ink); font-family: var(--mono); }
+.t-band { font-size: 12px; fill: var(--muted); letter-spacing: .06em; }
+.t-edge { font-size: 11px; fill: var(--muted); }
+.t-tick { font-size: 11.5px; fill: var(--muted); font-family: var(--mono); }
+.t-row { font-size: 13px; fill: var(--ink); }
+.t-val { font-size: 12px; fill: var(--ink); font-family: var(--mono); }
+.t-valm { font-size: 12px; fill: var(--muted); font-family: var(--mono); }
+.t-sig { font-size: 12px; fill: var(--ink); font-family: var(--mono); font-weight: 600; }
+.t-head { font-size: 13px; fill: var(--ink); font-weight: 700; }
+.band-sort, .band-kit { fill: var(--band); stroke: var(--rule); }
+.node { fill: var(--surface); stroke-width: 1.6; }
+.n-base { stroke: var(--base); }
+.n-vdn { stroke: var(--vdn); }
+.n-lang { stroke: var(--lang); }
+.n-src { stroke: var(--faint); fill: var(--band); stroke-dasharray: 2 3; }
+.n-dash { stroke-dasharray: 6 4; }
+.n-key { stroke-width: 3.2; }
+.edge { fill: none; stroke: var(--faint); stroke-width: 1.6; }
+.arrowhead { fill: var(--faint); }
+.grid { stroke: var(--rule); stroke-width: 1; }
+.axis { stroke: var(--faint); stroke-width: 1; }
+.refband { fill: var(--band); }
+.refline { stroke: var(--ink); stroke-width: 1.4; stroke-dasharray: 5 4; }
+.c-base { stroke: var(--base); fill: var(--base); }
+.c-vdn { stroke: var(--vdn); fill: var(--vdn); }
+.c-lang { stroke: var(--lang); fill: var(--lang); }
+.c-act { stroke: var(--act); fill: var(--act); }
+.ring { fill: var(--surface); stroke-width: 2.2; }
+.ring-out { stroke: var(--surface); stroke-width: 2; }
+.conn { stroke-width: 2.5; opacity: .45; fill: none; }
+.bar-lose { fill: var(--act); }
+.hit { fill: transparent; cursor: default; }
+.hit:hover, .hit:focus { fill: var(--ink); fill-opacity: .045; outline: none; }
+
+/* cards */
+.series { display: grid; gap: 14px; }
+.series-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.series-tag { font-size: 12.5px; font-weight: 700; padding: 2px 10px; border-radius: 999px; }
+.tag-base { background: var(--band); color: var(--muted); }
+.tag-vdn { background: var(--vdn-soft); color: var(--vdn); }
+.tag-lang { background: var(--lang-soft); color: var(--lang); }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 14px; }
+.card { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 18px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.card-key { border-color: var(--lang); border-width: 2px; }
+.card-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.card-top h3 { margin-right: auto; }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
+.meta { font-size: 12.5px; color: var(--muted); font-family: var(--mono); }
+.card dl { margin: 0; display: grid; gap: 8px; }
+.card dt { font-size: 12px; color: var(--muted); letter-spacing: .08em; }
+.card dd { margin: 0; font-size: 14px; line-height: 1.7; }
+.res { font-family: var(--mono); font-size: 13px; }
+
+/* claim box for VDN Q_i argument */
+.argue { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 18px 20px; display: grid; gap: 12px; }
+.argue ol { margin: 0; padding-left: 1.3em; display: grid; gap: 8px; max-width: 78ch; }
+
+/* stacked bar */
+.stack { display: flex; height: 34px; border-radius: 6px; overflow: hidden; gap: 2px; background: var(--surface); }
+.stack > div { display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 13px; font-weight: 600; min-width: 0; }
+.s-always { background: var(--seg-always); color: var(--ink); }
+.s-vary { background: var(--seg-vary); color: var(--seg-vary-ink); }
+.s-never { background: repeating-linear-gradient(135deg, var(--faint) 0 2px, transparent 2px 7px); color: var(--ink); border: 1.5px solid var(--faint); border-radius: 0 6px 6px 0; }
+.stack-legend { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 13px; color: var(--muted); }
+.stack-legend span { display: inline-flex; gap: 8px; align-items: center; }
+
+/* stat tiles */
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 14px; }
+.tile { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 18px; display: grid; gap: 6px; align-content: start; }
+.tile .num { font-family: var(--mono); font-size: 30px; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.tile p { font-size: 13.5px; color: var(--muted); }
+
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 16px; }
+.cols3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 14px; }
+.cols3 .tile ul { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; font-size: 14px; }
+
+table { border-collapse: collapse; font-size: 13.5px; width: 100%; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+td.n, th.n { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+details { font-size: 14px; }
+summary { cursor: pointer; color: var(--muted); }
+
+.tip { position: fixed; z-index: 20; max-width: 300px; background: var(--ink); color: var(--bg); font-size: 12.5px; line-height: 1.55; padding: 8px 10px; border-radius: 6px; pointer-events: none; box-shadow: 0 4px 16px rgba(0,0,0,.18); }
+
+footer { font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 16px; display: grid; gap: 6px; }
+footer p { max-width: 100ch; }
+
+@media (max-width: 560px) {
+  .verdict { grid-template-columns: 1fr; gap: 6px; }
+  .cards { grid-template-columns: 1fr; }
+  .panel { padding: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">研究进展汇报 · 截至 2026-11-24</div>
+  <h1>MLAQ 改进谱系</h1>
+  <p class="lead">在 MLAQ 基线上，我们走了两条改进线。<b>VDN 系列</b>把联合价值 <code>Q_tot</code> 分解成每个机械臂的 <code>Q_i</code>，想让个体价值参与决策；<b>MLAQ + LangMARL 系列</b>把 MLAQ 的外部 Q 规划和 LangMARL 的逐人语言反馈结合起来。两条线都在 RoCoBench 的 Sort 任务上评测，后一条还搬到了 Overcooked-AI 厨房。</p>
+  <div class="verdicts" aria-label="结论速览">
+    <div class="verdict">
+      <span class="chip chip-good">✓ 初步显著</span>
+      <div><b>MLAQ + LangMARL v2</b>：Sort 最终最优 148/162，高于两次 MLAQ 基线（139、140）；逐 case 配对 9:1（p≈0.02）和 12:3（p≈0.04）。只跑了一批，需要重复验证。</div>
+    </div>
+    <div class="verdict">
+      <span class="chip chip-warn">◐ 部分成立</span>
+      <div><b>VDN v1 / v4</b>：首次成功就走最短路线的 case 更多（136、134，对比 125），但重试之后基线追平，最终最优没有显著差别。分解出的 <code>Q_i</code> 是否带来了独立于联合价值的信息，现有数据还不足以判断。</div>
+    </div>
+    <div class="verdict">
+      <span class="chip chip-none">– 未见提升</span>
+      <div><b>厨房</b>：MLAQ、LangMARL v2、直接行动（Act-only）都是 260 分，搜索和反馈多花 2–4 倍请求；离线路线能到 340 分。</div>
+    </div>
+  </div>
+</header>
+
+<section aria-labelledby="h-lineage">
+  <h2 id="h-lineage">版本系谱</h2>
+  <p>从左到右是派生顺序，大致对应 7 月到 11 月。每个框第二行写它相对上一代改了什么，第三行是结果。“首优”指首次成功时就是最短步数，“终优”指最后一次执行是最短步数，分母都是 162 个 case。</p>
+  <figure class="panel">
+    <div class="scroll">
+      <svg class="lineage" viewBox="0 0 1260 620" role="img" aria-label="版本系谱：MLAQ 基线派生出 VDN 系列（v1 到 v4）和 MLAQ+LangMARL 系列（v1、v2），后者与基线一起移植到厨房环境。">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path class="arrowhead" d="M0 0 L10 5 L0 10 z"/>
+          </marker>
+        </defs>
+        <rect class="band-sort" x="205" y="14" width="1045" height="476" rx="10"/>
+        <rect class="band-kit" x="205" y="506" width="1045" height="104" rx="10"/>
+        <text class="t-band" x="221" y="36">ROCOBENCH · SORT　三机械臂，162 个 case</text>
+        <text class="t-band" x="221" y="527">OVERCOOKED-AI · FORCED COORDINATION　双厨师，400 网格步</text>
+
+        <!-- edges -->
+        <path class="edge" d="M186 262 H222" marker-end="url(#arr)"/>
+        <path class="edge" d="M396 262 H415"/>
+        <path class="edge" d="M415 82 V568"/>
+        <path class="edge" d="M415 82 H432" marker-end="url(#arr)"/>
+        <path class="edge" d="M415 432 H432" marker-end="url(#arr)"/>
+        <path class="edge" d="M415 568 H432" marker-end="url(#arr)"/>
+        <path class="edge" d="M606 82 H642" marker-end="url(#arr)"/>
+        <path class="edge" d="M816 82 H852" marker-end="url(#arr)"/>
+        <path class="edge" d="M835 82 V352"/>
+        <path class="edge" d="M835 172 H852" marker-end="url(#arr)"/>
+        <path class="edge" d="M835 262 H852" marker-end="url(#arr)"/>
+        <path class="edge" d="M835 352 H852" marker-end="url(#arr)"/>
+        <path class="edge" d="M1026 82 H1062" marker-end="url(#arr)"/>
+        <path class="edge" d="M606 432 H642" marker-end="url(#arr)"/>
+        <path class="edge" d="M730 464 V534" marker-end="url(#arr)"/>
+        <text class="t-edge" x="423" y="501">移植到厨房</text>
+        <text class="t-edge" x="738" y="501">移植到厨房</text>
+
+        <!-- source -->
+        <rect class="node n-src" x="14" y="230" width="172" height="64" rx="8"/>
+        <text class="t-name" x="100" y="250" text-anchor="middle">MLAQ 原论文</text>
+        <text class="t-delta" x="100" y="267" text-anchor="middle">ICLR 2025 · 作者代码</text>
+        <text class="t-delta" x="100" y="284" text-anchor="middle">Q 规划 + LLM 世界模型</text>
+
+        <!-- baseline -->
+        <rect class="node n-base" x="224" y="230" width="172" height="64" rx="8"/>
+        <text class="t-name" x="310" y="250" text-anchor="middle">MLAQ 基线</text>
+        <text class="t-delta" x="310" y="267" text-anchor="middle">同模型复现（3f5088a）</text>
+        <text class="t-res" x="310" y="284" text-anchor="middle">终优 139 · 140</text>
+
+        <!-- VDN series -->
+        <rect class="node n-vdn n-dash" x="434" y="50" width="172" height="64" rx="8"/>
+        <text class="t-name" x="520" y="70" text-anchor="middle">VDN 原型</text>
+        <text class="t-delta" x="520" y="87" text-anchor="middle">每人一表，键为联合动作</text>
+        <text class="t-res" x="520" y="104" text-anchor="middle">9/3 · 已弃用</text>
+
+        <rect class="node n-vdn" x="644" y="50" width="172" height="64" rx="8"/>
+        <text class="t-name" x="730" y="70" text-anchor="middle">VDN v1</text>
+        <text class="t-delta" x="730" y="87" text-anchor="middle">+ Q_i(s,a_i)，团队 TD</text>
+        <text class="t-res" x="730" y="104" text-anchor="middle">首优 136 · 终优 143</text>
+
+        <rect class="node n-vdn" x="854" y="50" width="172" height="64" rx="8"/>
+        <text class="t-name" x="940" y="70" text-anchor="middle">VDN v2</text>
+        <text class="t-delta" x="940" y="87" text-anchor="middle">+ 个体 UCB 选参与者</text>
+        <text class="t-res" x="940" y="104" text-anchor="middle">首优 130 · 终优 138</text>
+
+        <rect class="node n-vdn" x="1064" y="50" width="172" height="64" rx="8"/>
+        <text class="t-name" x="1150" y="70" text-anchor="middle">VDN v4</text>
+        <text class="t-delta" x="1150" y="87" text-anchor="middle">+ 固定队友、改善率选人</text>
+        <text class="t-res" x="1150" y="104" text-anchor="middle">首优 134 · 终优 142</text>
+
+        <rect class="node n-vdn n-dash" x="854" y="140" width="172" height="64" rx="8"/>
+        <text class="t-name" x="940" y="160" text-anchor="middle">P1 局部提案</text>
+        <text class="t-delta" x="940" y="177" text-anchor="middle">轮换或随机只换一人</text>
+        <text class="t-res" x="940" y="194" text-anchor="middle">单例试跑 · 已移除</text>
+
+        <rect class="node n-vdn n-dash" x="854" y="230" width="172" height="64" rx="8"/>
+        <text class="t-name" x="940" y="250" text-anchor="middle">VDN v3</text>
+        <text class="t-delta" x="940" y="267" text-anchor="middle">Q_i(o_i,a_i) 局部观测</text>
+        <text class="t-res" x="940" y="284" text-anchor="middle">未跑完 · 119/147</text>
+
+        <rect class="node n-vdn" x="854" y="320" width="172" height="64" rx="8"/>
+        <text class="t-name" x="940" y="340" text-anchor="middle">VDN v1.1</text>
+        <text class="t-delta" x="940" y="357" text-anchor="middle">虚拟节点访问 2→1</text>
+        <text class="t-res" x="940" y="374" text-anchor="middle">首优 131 · 终优 138</text>
+
+        <!-- LangMARL series -->
+        <rect class="node n-lang" x="434" y="400" width="172" height="64" rx="8"/>
+        <text class="t-name" x="520" y="420" text-anchor="middle">MLAQ+LangMARL v1</text>
+        <text class="t-delta" x="520" y="437" text-anchor="middle">+ 轨迹评估，按需建议</text>
+        <text class="t-res" x="520" y="454" text-anchor="middle">首优 130 · 终优 145</text>
+
+        <rect class="node n-lang n-key" x="644" y="400" width="172" height="64" rx="8"/>
+        <text class="t-name" x="730" y="420" text-anchor="middle">MLAQ+LangMARL v2</text>
+        <text class="t-delta" x="730" y="437" text-anchor="middle">每人恰好一条反馈</text>
+        <text class="t-res" x="730" y="454" text-anchor="middle">首优 134 · 终优 148</text>
+
+        <!-- kitchen -->
+        <rect class="node n-base n-dash" x="224" y="536" width="172" height="64" rx="8"/>
+        <text class="t-name" x="310" y="556" text-anchor="middle">Act-only</text>
+        <text class="t-delta" x="310" y="573" text-anchor="middle">独立基线，直接行动</text>
+        <text class="t-res" x="310" y="590" text-anchor="middle">260 分 · 582 请求</text>
+
+        <rect class="node n-base" x="434" y="536" width="172" height="64" rx="8"/>
+        <text class="t-name" x="520" y="556" text-anchor="middle">MLAQ 厨房版</text>
+        <text class="t-delta" x="520" y="573" text-anchor="middle">宏指令 + 累计奖励</text>
+        <text class="t-res" x="520" y="590" text-anchor="middle">260 分 · 1142 请求</text>
+
+        <rect class="node n-lang" x="644" y="536" width="172" height="64" rx="8"/>
+        <text class="t-name" x="730" y="556" text-anchor="middle">LangMARL v2 厨房</text>
+        <text class="t-delta" x="730" y="573" text-anchor="middle">+ 建议优先扩展</text>
+        <text class="t-res" x="730" y="590" text-anchor="middle">260 / 240 分</text>
+      </svg>
+    </div>
+    <div class="legend" aria-hidden="true">
+      <span><i class="sw-box" style="border-color: var(--base)"></i>基线</span>
+      <span><i class="sw-box" style="border-color: var(--vdn)"></i>VDN 系列：分解 Q_tot</span>
+      <span><i class="sw-box" style="border-color: var(--lang)"></i>MLAQ + LangMARL 系列：语言反馈</span>
+      <span><i class="sw-box" style="border-color: var(--faint); border-style: dashed"></i>已弃用、未跑完或独立基线</span>
+      <span><i class="sw-box" style="border-color: var(--lang); border-width: 3px"></i>对两次基线都显著</span>
+    </div>
+    <figcaption>Act-only 不从 MLAQ 派生，是厨房里的直接行动对照。P1 的“固定队友、只换一人”思路后来并入 v2 和 v4。</figcaption>
+  </figure>
+</section>
+
+<section aria-labelledby="h-versions">
+  <h2 id="h-versions">各版本做了什么</h2>
+
+  <div class="series">
+    <div class="series-head"><span class="series-tag tag-base">基线</span><p class="note">所有改进都和这一组比。基线用与改进版本相同的模型（deepseek-v4-flash，温度 0）、相同任务顺序。</p></div>
+    <div class="cards">
+      <article class="card">
+        <div class="card-top"><i class="dot" style="background: var(--base)"></i><h3>MLAQ 基线</h3><span class="chip chip-none">两次完整批次</span></div>
+        <div class="meta">d966ea7 → 3f5088a · 批次 7/29、9/17</div>
+        <dl>
+          <dt>做什么</dt>
+          <dd>三个机械臂对话提出联合动作；LLM 依次检查动作、预测下一状态、检查预测，通过后写入永久图。目标价值为 1，γ=0.995 做价值迭代；临时图上用 UCB 决定何时让 LLM 扩展新动作。本项目只改了 API 适配、用量统计、断点续跑和 Q 对照日志。</dd>
+          <dt>结果</dt>
+          <dd class="res">首优 126 / 125　终优 139 / 140</dd>
+          <dd>两次运行之间有 13 个 case 结果互换，这就是同一算法的波动幅度。</dd>
+        </dl>
+      </article>
+      <article class="card">
+        <div class="card-top"><i class="dot" style="background: var(--base)"></i><h3>MLAQ 厨房版</h3><span class="chip chip-none">1 批 · 2 回合</span></div>
+        <div class="meta">2e9962d、2e2c72a · 批次 11/23</div>
+        <dl>
+          <dt>做什么</dt>
+          <dd>两名厨师各提一条 <code>USE x,y</code> 或 <code>WAIT</code>，控制器用 BFS 展开成网格动作。状态带绝对网格步，按到第 400 步为止的累计奖励逆推路线价值；执行偏离预测时从真实状态重新搜索。</dd>
+          <dt>结果</dt>
+          <dd class="res">260 / 260 分　1142 次请求</dd>
+          <dd>第二回合与第一回合的送达时刻完全相同，实际只有一个样本。</dd>
+        </dl>
+      </article>
+      <article class="card">
+        <div class="card-top"><i class="dot" style="background: var(--act)"></i><h3>Act-only</h3><span class="chip chip-none">1 批 · 2 回合</span></div>
+        <div class="meta">独立实现 · 批次 11/23</div>
+        <dl>
+          <dt>做什么</dt>
+          <dd>每次决策两名厨师各问一次模型：RightChef 先选，LeftChef 看到后再选。不保留历史，不用搜索图、世界模型或评估器。</dd>
+          <dt>结果</dt>
+          <dd class="res">260 / 260 分　582 次请求　无效动作 0</dd>
+        </dl>
+      </article>
+    </div>
+  </div>
+
+  <div class="series">
+    <div class="series-head"><span class="series-tag tag-vdn">VDN 系列</span><p class="note">把 MLAQ 的联合价值拆成个体价值之和 <code>Q_tot = Σ Q_i</code>，再尝试用 <code>Q_i</code> 决定让谁去探索。</p></div>
+    <div class="cards">
+      <article class="card">
+        <div class="card-top"><i class="dot" style="background: var(--vdn)"></i><h3>VDN 原型</h3><span class="chip chip-dash">已弃用</span></div>
+        <div class="meta">64c0724 · 批次 9/3（非标准样本）</div>
+        <dl>
+          <dt>做什么</dt>
+          <dd>每个机械臂一张 Q 表，但表的键仍是完整联合动作。</dd>
+          <dt>为什么放弃</dt>
+          <dd>初始化和反馈都相同，三张表几乎一样，等于没有分解。按可达区域分观测又让不同局面共用条目。</dd>
+        </dl>
+      </article>
+      <article class="card">
+        <div class="card-top"><i class="dot" style="background: var(--vdn)"></i><h3>VDN v1</h3><span class="chip chip-none">完整批次</span></div>
+        <div class="meta">e1d8020、7a20e26 · 批次 9/17</div>
+        <dl>
+          <dt>做什么</dt>
+          <dd>键改为全局状态加自己的动作 <code>Q_i(s, a_i)</code>，<code>Q_tot = Σ Q_i</code>。对每条联合边算团队 TD 误差，每个条目按共享它的边数 k 取平均，以 α=0.3 更新；下一步 max 只取图里已发现的联合边。全局选边、UCB 和执行都改用 <code>Q_tot</code>。</dd>
+          <dt>结果</dt>
+          <dd class="res">首优 136（配对 15:4，p≈0.02）　终优 143（4:1，p≈0.38）</dd>
+        </dl>
+      </article>
+      <article class="card">
+        <div class="card-top"><i class="dot" style="background: var(--vdn)"></i><h3>P1 局部提案</h3><span class="chip chip-dash">单例试跑 · 已移除</span></div>
+        <div class="meta">37d84e1、0f77fe7 · 9/19–9/22</div>
+        <dl>
+          <dt>做什么</dt>
+          <dd>以已知联合动作为基准，固定两名队友，只让一人提出替代；按轮换或随机选人。</dd>
+          <dt>结果</dt>
+          <dd>3 个单例试跑。被选的人常常只能 WAIT、反复重试或绕路。11/2 移除入口，思路并入 v2、v4。</dd>
+        </dl>
+      </article>
+      <article class="card">
+        <div class="card-top"><i class="dot" style="background: var(--vdn)"></i><h3>VDN v2</h3><span class="chip chip-none">完整批次</span></div>
+        <div class="meta">8c3dcd9 · 批次 11/3</div>
+        <dl>
+          <dt>做什么</dt>
+          <dd>v1 加上每个个体动作和“虚拟动作”的 Q 值与访问次数。全局 UCB 选中扩展入口后，个体 UCB 比较“基准动作”和“虚拟动作”，只让虚拟更高的人参与对话，其余人固定。另加循环保护、重试上限和终止状态处理。</dd>
+          <dt>结果</dt>
+          <dd class="res">首优 130　终优 138</dd>
+          <dd>632 次局部选择里，538 次仍是全员参与，92 次全员固定，只有 2 次真正只让部分人想象，两次都把已到位的物体移走了。</dd>
+        </dl>
+      </article>
+      <article class="card">
+        <div class="card-top"><i class="dot" style="background: var(--vdn)"></i><h3>VDN v3</h3><span class="chip chip-warn">◐ 未跑完</span></div>
+        <div class="meta">由 v1 派生 · 批次 11/9</div>
+        <dl>
+          <dt>做什么</dt>
+          <dd>个体表改用局部观测：Alice 看面板 1–3，Bob 看 3–5，Chad 看 5–7，<code>Q_i(o_i, a_i)</code> 跨全局状态共享。LLM 仍看完整状态。</dd>
+          <dt>结果</dt>
+          <dd class="res">147/162 例完成　终优 119/147</dd>
+          <dd>6 步任务完成的 9 例里只有 1 例最优。局部观测会把远端不同的局面混在一起。</dd>
+        </dl>
+      </article>
+      <article class="card">
+        <div class="card-top"><i class="dot" style="background: var(--vdn)"></i><h3>VDN v4</h3><span class="chip chip-none">完整批次</span></div>
+        <div class="meta">由 v2 派生 · 批次 11/9</div>
+        <dl>
+          <dt>做什么</dt>
+          <dd>以 <code>Q_tot</code> 最大的已知联合动作为基准，每 5 次扩展安排 1 次全员想象，其余只让一人提替代。当轮结束后比较新旧分支在图里的最短成功路线，记“改善”或“未改善”；未试过的人优先，然后按“历史改善率 + √(2 ln N / n)”选人。</dd>
+          <dt>结果</dt>
+          <dd class="res">首优 134（配对 10:1，p≈0.01）　终优 142（4:2）</dd>
+          <dd>全批单人冷启动 147 次，按历史改善率选人 48 次，记到改善 9 次。</dd>
+        </dl>
+      </article>
+      <article class="card">
+        <div class="card-top"><i class="dot" style="background: var(--vdn)"></i><h3>VDN v1.1</h3><span class="chip chip-none">完整批次</span></div>
+        <div class="meta">由 v1 派生 · 批次 11/10</div>
+        <dl>
+          <dt>做什么</dt>
+          <dd>单参数对照：新建扩展入口的初始访问次数从 2 改为 1，让 LLM 扩展更容易被选中。</dd>
+          <dt>结果</dt>
+          <dd class="res">首优 131　终优 138（配对 0:2）</dd>
+        </dl>
+      </article>
+    </div>
+
+    <div class="argue">
+      <h3>分解出的 Q_i 提供了什么信息</h3>
+      <p>这是 VDN 系列的核心问题。现有证据两个方向都有，目前更准确的说法是：<code>Q_i</code> 的作用还没有被有效检验。</p>
+      <div class="two">
+        <div>
+          <p><b>支持 Q_i 有用的证据</b></p>
+          <ol>
+            <li>已见搭配上，固定两人只比较第三人的动作，175 对中有 70 对有明确优劣，<code>Q_i</code> 70/70 判对。</li>
+            <li>留出 35 个联合搭配后，TD 学到的值平均误差 0.0014，低于“同状态平均”基线的 0.0026，数值上更准。</li>
+            <li>完整符号图（210 个状态、9,191 条合法边）上，加性模型选出的最大动作 209/209 都最优，说明加性分解足以支撑 Sort 的动作选择。</li>
+            <li>VDN v1、v4 的首优对基线配对 15:4、10:1，超出 MLAQ 自身重跑的波动（9:8）。</li>
+          </ol>
+        </div>
+        <div>
+          <p><b>限制 Q_i 作用的证据</b></p>
+          <ol>
+            <li>最终 Q 表 663 个个体条目中，490 个（74%）只由一条联合边更新；426/534 个“状态×智能体”只见过一个动作。这样的条目无法把团队价值区分到个人。</li>
+            <li>留出搭配上，<code>Q_i</code> 的排序为 35 对、3 平、1 错，与简单平均基线完全相同；19 个搭配的价值在训练数据下不能唯一确定。</li>
+            <li>用 <code>Q_i</code> 选人的机制很少触发：v2 的 632 次局部选择只有 2 次真正局部化；v4 记到改善 9 次。</li>
+            <li>最终最优与基线没有显著差别，首优提升的来源（<code>Q_tot</code> 选边、批次内记忆路径或模型输出波动）尚未分离。</li>
+          </ol>
+        </div>
+      </div>
+      <p class="note">要回答这个问题，需要让同一个体动作在多种队友搭配下出现，并在相同状态、候选和预算下，比较按 <code>Q_i</code> 选人与随机、轮换选人的效果。</p>
+    </div>
+  </div>
+
+  <div class="series">
+    <div class="series-head"><span class="series-tag tag-lang">MLAQ + LangMARL 系列</span><p class="note">两篇方法的结合：MLAQ 负责外部 Q 规划和候选检查，LangMARL 的集中评估器读真实执行日志，给每个智能体写文字建议，在后续提案时插入提示。模型权重不变。</p></div>
+    <div class="cards">
+      <article class="card">
+        <div class="card-top"><i class="dot" style="background: var(--lang)"></i><h3>MLAQ + LangMARL v1</h3><span class="chip chip-none">完整批次</span></div>
+        <div class="meta">由 MLAQ 基线派生 · 批次 11/12</div>
+        <dl>
+          <dt>做什么</dt>
+          <dd>每次真实执行后，评估器读执行日志，指出哪些动作能并行、交接能否提前，按（目标、动作前状态、智能体）存建议。同一 case 后续生成候选时，把该智能体的建议插进提示。可以只给部分人；建议带版本，可保留、修订或撤回。</dd>
+          <dt>结果</dt>
+          <dd class="res">首优 130　终优 145（配对 8:3，p≈0.23）</dd>
+          <dd>201 次评估，建议进入提示 71 次，带来 36 条新边，其中 16 条后来被执行。</dd>
+        </dl>
+      </article>
+      <article class="card card-key">
+        <div class="card-top"><i class="dot" style="background: var(--lang)"></i><h3>MLAQ + LangMARL v2</h3><span class="chip chip-good">✓ 初步显著</span></div>
+        <div class="meta">由 v1 派生 · Sort 批次 11/16 · 厨房 11/18–11/20</div>
+        <dl>
+          <dt>做什么</dt>
+          <dd>每次有效评估必须给每个智能体恰好一条反馈，缺人或重复则整轮作废；只有旧建议确实被展示且被遵循时，才允许修订。厨房版在遇到有待尝试建议的状态时，优先生成一次联合候选。</dd>
+          <dt>结果</dt>
+          <dd class="res">Sort 首优 134　终优 148　总步数 596（基线 606）</dd>
+          <dd>对 MLAQ 9/17 配对 9:1（p≈0.021），对 7/29 为 12:3（p≈0.035）。赢的 9 个 case 里有 6 个是第一次执行之后才变成最优的。200 次评估，92 次进入提示，34 条新边，20 条被执行。</dd>
+          <dd>厨房 260/260（11/19）和 240/240（11/20），三个厨房批次里建议都没有进入实际执行。</dd>
+        </dl>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-sort">
+  <h2 id="h-sort">Sort 实验结果</h2>
+  <p>所有批次都 100% 完成任务，差别只在是否走了最短步数。下图每行一个完整批次：空心点是首次成功即最优的 case 数，实心点是最终最优的 case 数，两点之间就是重试中修正的 case。</p>
+
+  <figure class="panel">
+    <div class="legend" aria-hidden="true">
+      <span><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>首次成功即最优</span>
+      <span><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="currentColor"/></svg>最终最优</span>
+      <span><i class="sw" style="background: var(--base)"></i>基线</span>
+      <span><i class="sw" style="background: var(--vdn)"></i>VDN 系列</span>
+      <span><i class="sw" style="background: var(--lang)"></i>MLAQ + LangMARL 系列</span>
+    </div>
+    <div class="scroll"><div id="dumbbell"></div></div>
+    <figcaption>横轴从 120 开始，只为看清差别。灰色竖带是两次 MLAQ 运行的终优范围。VDN 系列首优高，但重试中只修正 7–8 个；基线和 LangMARL 系列修正 13–15 个。</figcaption>
+  </figure>
+
+  <figure class="panel">
+    <div class="scroll"><div id="diverging"></div></div>
+    <figcaption>逐 case 配对，对照组是 MLAQ 9/17。条形向右是只有该方法最优的 case 数，向左是只有基线最优的 case 数；右侧数字后是双侧符号检验 p 值，加粗表示 p&lt;0.05。第一行是 MLAQ 自己重跑一次的结果，可以当作噪声参照。</figcaption>
+  </figure>
+
+  <figure class="panel">
+    <h3>真正有区分度的 case 只有 21 个</h3>
+    <div class="stack" role="img" aria-label="162 个 case 中，130 个在 8 个完整批次里都最优，21 个随方法变化，11 个从未最优。">
+      <div class="s-always" style="flex: 130">130</div>
+      <div class="s-vary" style="flex: 21">21</div>
+      <div class="s-never" style="flex: 11">11</div>
+    </div>
+    <div class="stack-legend">
+      <span><i class="sw" style="background: var(--seg-always)"></i>8 个完整批次都最优</span>
+      <span><i class="sw" style="background: var(--seg-vary)"></i>结果随方法变化</span>
+      <span><i class="sw" style="background: repeating-linear-gradient(135deg, var(--faint) 0 2px, transparent 2px 7px); border: 1px solid var(--faint)"></i>没有任何方法做到最优</span>
+    </div>
+    <figcaption>从未最优的 11 个 case 都在 4–5 步难度。LangMARL v2 的增益主要在 2–3 步任务（+4、+2）。</figcaption>
+  </figure>
+
+  <details>
+    <summary>查看批次数据表</summary>
+    <div class="scroll" style="margin-top: 10px">
+      <table>
+        <thead><tr><th>版本</th><th>批次</th><th class="n">首优</th><th class="n">终优</th><th class="n">终步数合计</th><th class="n">终优配对（新:基线）</th></tr></thead>
+        <tbody>
+          <tr><td>MLAQ 基线</td><td class="mono">mlaq/20260729_1906</td><td class="n">126</td><td class="n">139</td><td class="n">607</td><td class="n">6:7</td></tr>
+          <tr><td>MLAQ 基线（对照组）</td><td class="mono">mlaq/20260917_1615</td><td class="n">125</td><td class="n">140</td><td class="n">606</td><td class="n">—</td></tr>
+          <tr><td>VDN v1</td><td class="mono">vdn-mlaq/20260917_1555</td><td class="n">136</td><td class="n">143</td><td class="n">604</td><td class="n">4:1</td></tr>
+          <tr><td>VDN v2</td><td class="mono">vdn-mlaq/20261103_1133</td><td class="n">130</td><td class="n">138</td><td class="n">607</td><td class="n">1:3</td></tr>
+          <tr><td>VDN v3（未跑完）</td><td class="mono">vdn_mlaq_v3/20261109_1741</td><td class="n">111</td><td class="n">119/147</td><td class="n">—</td><td class="n">—</td></tr>
+          <tr><td>VDN v4</td><td class="mono">vdn_mlaq_v4/20261109_2048</td><td class="n">134</td><td class="n">142</td><td class="n">605</td><td class="n">4:2</td></tr>
+          <tr><td>VDN v1.1</td><td class="mono">vdn_mlaq_v1_1/20261110_1551</td><td class="n">131</td><td class="n">138</td><td class="n">608</td><td class="n">0:2</td></tr>
+          <tr><td>MLAQ + LangMARL v1</td><td class="mono">mlaq_langmarl_v1/20261112_1851</td><td class="n">130</td><td class="n">145</td><td class="n">599</td><td class="n">8:3</td></tr>
+          <tr><td>MLAQ + LangMARL v2</td><td class="mono">mlaq_langmarl_v2/20261116_1921</td><td class="n">134</td><td class="n">148</td><td class="n">596</td><td class="n">9:1</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+</section>
+
+<section aria-labelledby="h-kitchen">
+  <h2 id="h-kitchen">厨房实验结果</h2>
+  <p>Overcooked-AI 的 Forced Coordination 地图：两名厨师被台面隔开，一人传材料，一人烹饪送餐，每份汤 20 分，限时 400 个网格步。</p>
+  <div class="two">
+    <figure class="panel">
+      <h3>每回合得分</h3>
+      <div class="scroll"><div id="kscore"></div></div>
+      <figcaption>两个回合得分相同，图中只画一次。虚线是离线束搜索找到的可行路线（17 份汤），用同一套宏指令和模拟器回放，不是理论上界。</figcaption>
+    </figure>
+    <figure class="panel">
+      <h3>两回合模型请求数</h3>
+      <div class="scroll"><div id="kreq"></div></div>
+      <figcaption>LangMARL v2 的请求含规划和 2 次评估。11/20 批首回合实际执行偏离预测，补搜索就用了 959 次请求。</figcaption>
+    </figure>
+  </div>
+  <p class="note">同一地图上，独立的 LangMARL 项目四种配置各跑两回合，得分在 60–240 之间。它用自己的策略和评估器，与本项目的方法不构成同条件对照。</p>
+</section>
+
+<section aria-labelledby="h-diag">
+  <h2 id="h-diag">改进为什么有限</h2>
+  <p>离线诊断把瓶颈定位在候选覆盖：最短路线需要的联合动作从来没有被提出，估值和分解方式都不是主因。</p>
+  <div class="tiles">
+    <div class="tile"><div class="num">19 / 19</div><p>9 月 VDN 的 19 个非最优 case，实际路线都等于当时图里的最短路。估值没有选错，图里本来就没有更短的路。</p></div>
+    <div class="tile"><div class="num">15 / 19</div><p>即使给原路线经过的状态补上全部合法连接，仍有 15 个 case 需要走到原路线以外的状态才能变短。</p></div>
+    <div class="tile"><div class="num">61%</div><p>7 月 MLAQ 的 18 个非最优 case 中，473 次 LLM 探索有 289 次又回到永久图里已有的转移。禁用列表只取临时图的边，永久图里的已知动作 LLM 看不到。</p></div>
+    <div class="tile"><div class="num">0 / 3 批</div><p>厨房三个反馈批次里，建议生成的边都没有被实际执行；厨房上的分数与反馈无关。</p></div>
+  </div>
+</section>
+
+<section aria-labelledby="h-next">
+  <h2 id="h-next">能主张什么，下一步做什么</h2>
+  <div class="cols3">
+    <div class="tile">
+      <span class="chip chip-good">✓ 可以主张</span>
+      <ul>
+        <li>Sort 上的非最优来自候选覆盖不足，不是估值错误（19/19 等于图内最短路）。</li>
+        <li>完整符号图上，加性分解足以选出最优动作（209/209）。</li>
+      </ul>
+    </div>
+    <div class="tile">
+      <span class="chip chip-warn">◐ 值得跟进</span>
+      <ul>
+        <li>MLAQ + LangMARL v2 在 Sort 上对两次基线都显著，但只有一批。</li>
+        <li>VDN v1 / v4 的首优提升从何而来；Q_i 是否提供超出联合价值的信息，现有数据不足以判断。</li>
+      </ul>
+    </div>
+    <div class="tile">
+      <span class="chip chip-none">– 还不能主张</span>
+      <ul>
+        <li>VDN 系列改善了最终团队结果。</li>
+        <li>厨房上任何方法优于直接行动。</li>
+        <li>在整个 RoCoBench 上更好（Sandwich 未跑）。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="argue">
+    <h3>建议的下一步</h3>
+    <ol>
+      <li>从相同初始记忆出发，让 MLAQ 和 MLAQ + LangMARL v2 各再跑 2 批，只跑 21 个有变化和 11 个从未最优的 case，成本约为整批的五分之一。</li>
+      <li>把永久图里该状态的已知动作也加入禁用列表或提示，直接针对 61% 的重复探索。</li>
+      <li>检验 Q_i：设计让同一个体动作出现在多种队友搭配下的实验，在相同预算下比较按 Q_i 选人与随机、轮换选人。</li>
+      <li>厨房上修正 UCB 的数值尺度（已知边价值约 13，探索项约 1.5），并换多张地图或多个随机种子，避免两回合只是同一路线的重放。</li>
+      <li>补一个 Sandwich 批次，才能说“在 RoCoBench 上”。</li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  <p>数据来源：《MLAQ 实验数据 · 逐案例与批次口径（2026-11-24）》《MLAQ 研究完整历程（截至 2026-11-24）》及 VDN-MLAQ 仓库 <code>codex/overcooked-ai</code> 分支代码。</p>
+  <p>配对比较由本页根据逐例步数表计算：双侧符号检验，未做多重比较校正；同一批次内的 case 共享记忆，并不完全独立，p 值偏乐观。模型除特别说明外均为 deepseek-v4-flash，温度 0。</p>
+</footer>
+</div>
+
+<div id="tip" class="tip" hidden></div>
+
+<script>
+(function () {
+  const NS = 'http://www.w3.org/2000/svg';
+  function mk(tag, attrs, parent, text) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+
+  /* ---------- dumbbell: first-optimal -> final-optimal ---------- */
+  const batches = [
+    { name: 'MLAQ 基线 · 7/29', b: 'base', first: 126, fin: 139, steps: 607 },
+    { name: 'MLAQ 基线 · 9/17', b: 'base', first: 125, fin: 140, steps: 606 },
+    { name: 'VDN v1 · 9/17', b: 'vdn', first: 136, fin: 143, steps: 604 },
+    { name: 'VDN v2 · 11/3', b: 'vdn', first: 130, fin: 138, steps: 607 },
+    { name: 'VDN v4 · 11/9', b: 'vdn', first: 134, fin: 142, steps: 605 },
+    { name: 'VDN v1.1 · 11/10', b: 'vdn', first: 131, fin: 138, steps: 608 },
+    { name: 'LangMARL v1 · 11/12', b: 'lang', first: 130, fin: 145, steps: 599 },
+    { name: 'LangMARL v2 · 11/16', b: 'lang', first: 134, fin: 148, steps: 596 }
+  ];
+  (function () {
+    const W = 780, L = 180, R = 50, top = 40, rowH = 36, n = batches.length;
+    const H = top + n * rowH + 44, x0 = 120, x1 = 150;
+    const sx = v => L + (v - x0) / (x1 - x0) * (W - L - R);
+    const svg = mk('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart-wide', role: 'img',
+      'aria-label': '各批次首次成功即最优与最终最优的 case 数，LangMARL v2 最终最优最高，为 148。' });
+    const yb = top + n * rowH;
+    mk('rect', { class: 'refband', x: sx(139), y: top - 10, width: sx(140) - sx(139), height: yb - top + 10 }, svg);
+    mk('text', { class: 't-valm', x: sx(139.5), y: top - 16, 'text-anchor': 'middle' }, svg, 'MLAQ 139–140');
+    for (let v = x0; v <= x1; v += 5) {
+      mk('line', { class: 'grid', x1: sx(v), x2: sx(v), y1: top - 4, y2: yb }, svg);
+      mk('text', { class: 't-tick', x: sx(v), y: yb + 18, 'text-anchor': 'middle' }, svg, v);
+    }
+    mk('text', { class: 't-valm', x: L + (W - L - R) / 2, y: yb + 38, 'text-anchor': 'middle' }, svg, 'case 数（共 162）');
+    batches.forEach((r, i) => {
+      const y = top + i * rowH + rowH / 2;
+      mk('text', { class: 't-row', x: L - 14, y: y + 4.5, 'text-anchor': 'end' }, svg, r.name);
+      mk('line', { class: 'conn c-' + r.b, x1: sx(r.first) + 6, x2: sx(r.fin) - 7, y1: y, y2: y }, svg);
+      mk('circle', { class: 'ring c-' + r.b, cx: sx(r.first), cy: y, r: 5.5, style: 'fill: var(--surface)' }, svg);
+      mk('circle', { class: 'c-' + r.b, cx: sx(r.fin), cy: y, r: 7.5, style: 'stroke: var(--surface); stroke-width: 2' }, svg);
+      mk('text', { class: 't-valm', x: sx(r.first) - 11, y: y + 4, 'text-anchor': 'end' }, svg, r.first);
+      mk('text', { class: 't-val', x: sx(r.fin) + 12, y: y + 4, 'text-anchor': 'start', 'font-weight': 600 }, svg, r.fin);
+      mk('rect', { class: 'hit', x: 0, y: y - rowH / 2, width: W, height: rowH, tabindex: 0,
+        'data-tip': `${r.name}\n首次成功即最优 ${r.first}，最终最优 ${r.fin}（共 162）\n重试中修正 ${r.fin - r.first} 个，最终总步数 ${r.steps}` }, svg);
+    });
+    document.getElementById('dumbbell').appendChild(svg);
+  })();
+
+  /* ---------- diverging paired comparison vs MLAQ 9/17 ---------- */
+  const paired = [
+    { name: 'MLAQ 7/29（重跑）', b: 'base', f: [9, 8, 1.0], e: [6, 7, 1.0] },
+    { name: 'VDN v1', b: 'vdn', f: [15, 4, 0.019], e: [4, 1, 0.375] },
+    { name: 'VDN v2', b: 'vdn', f: [9, 4, 0.267], e: [1, 3, 0.625] },
+    { name: 'VDN v4', b: 'vdn', f: [10, 1, 0.012], e: [4, 2, 0.688] },
+    { name: 'VDN v1.1', b: 'vdn', f: [9, 3, 0.146], e: [0, 2, 0.5] },
+    { name: 'LangMARL v1', b: 'lang', f: [8, 3, 0.227], e: [8, 3, 0.227] },
+    { name: 'LangMARL v2', b: 'lang', f: [13, 4, 0.049], e: [9, 1, 0.021] }
+  ];
+  (function () {
+    const W = 880, L = 170, top = 44, rowH = 34, n = paired.length, k = 6;
+    const H = top + n * rowH + 40, centers = [330, 700];
+    const svg = mk('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart-wide', role: 'img',
+      'aria-label': '与 MLAQ 9/17 的逐 case 配对比较。首次即最优上 VDN v1 和 v4 显著；最终最优上只有 LangMARL v2 显著，9 比 1。' });
+    const titles = ['首次成功即最优', '最终最优'];
+    const yb = top + n * rowH;
+    centers.forEach((c, j) => {
+      mk('text', { class: 't-head', x: c, y: 18, 'text-anchor': 'middle' }, svg, titles[j]);
+      mk('line', { class: 'axis', x1: c, x2: c, y1: top - 8, y2: yb }, svg);
+      mk('text', { class: 't-valm', x: c - 6, y: yb + 22, 'text-anchor': 'end' }, svg, '← 只有基线最优');
+      mk('text', { class: 't-valm', x: c + 6, y: yb + 22, 'text-anchor': 'start' }, svg, '只有该方法最优 →');
+    });
+    paired.forEach((r, i) => {
+      const y = top + i * rowH + rowH / 2;
+      mk('text', { class: 't-row', x: L - 14, y: y + 4.5, 'text-anchor': 'end' }, svg, r.name);
+      if (i > 0) mk('line', { class: 'grid', x1: 20, x2: W - 10, y1: y - rowH / 2, y2: y - rowH / 2 }, svg);
+      [r.f, r.e].forEach((d, j) => {
+        const c = centers[j], [w, l, p] = d;
+        if (l > 0) mk('rect', { class: 'bar-lose', x: c - l * k - 1, y: y - 7, width: l * k, height: 14, rx: 3 }, svg);
+        if (w > 0) mk('rect', { class: 'c-' + r.b, x: c + 1, y: y - 7, width: w * k, height: 14, rx: 3, style: 'stroke: none' }, svg);
+        mk('text', { class: 't-valm', x: c - l * k - 7, y: y + 4, 'text-anchor': 'end' }, svg, l);
+        const pt = p >= 0.995 ? '1' : p.toFixed(3);
+        mk('text', { class: p < 0.05 ? 't-sig' : 't-valm', x: c + w * k + 7, y: y + 4, 'text-anchor': 'start' }, svg, `${w} · p=${pt}`);
+        mk('rect', { class: 'hit', x: c - 150, y: y - rowH / 2, width: 300, height: rowH, tabindex: 0,
+          'data-tip': `${r.name} · ${titles[j]}\n只有该方法最优 ${w} 个，只有 MLAQ 9/17 最优 ${l} 个\n双侧符号检验 p=${pt}` }, svg);
+      });
+    });
+    document.getElementById('diverging').appendChild(svg);
+  })();
+
+  /* ---------- kitchen bars ---------- */
+  const kitchen = [
+    { name: 'Act-only', b: 'act', score: 260, req: 582, tip: '两回合 260 / 260，送达时刻不同\n582 次请求，输出约 3.5M token' },
+    { name: 'MLAQ', b: 'base', score: 260, req: 1142, tip: '两回合 260 / 260，第二回合原样重放\n1142 次规划请求，输出约 5.9M token' },
+    { name: 'LangMARL v2 · 11/19', b: 'lang', score: 260, req: 1475, tip: '两回合 260 / 260\n规划 1473 + 评估 2，执行中补搜索 222 次\n输出约 8.0M token' },
+    { name: 'LangMARL v2 · 11/20', b: 'lang', score: 240, req: 2191, tip: '两回合 240 / 240，首回合预测 260 但执行偏离\n规划 2189 + 评估 2，补搜索 959 次\n输出约 12.1M token' }
+  ];
+  function hbars(id, key, max, ticks, ref, label) {
+    const W = 460, L = 150, R = 56, top = ref ? 34 : 16, rowH = 38, n = kitchen.length;
+    const H = top + n * rowH + 30;
+    const sx = v => L + v / max * (W - L - R);
+    const svg = mk('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': label, style: 'min-width: 380px' });
+    const yb = top + n * rowH;
+    ticks.forEach(v => {
+      mk('line', { class: 'grid', x1: sx(v), x2: sx(v), y1: top - 4, y2: yb }, svg);
+      mk('text', { class: 't-tick', x: sx(v), y: yb + 18, 'text-anchor': 'middle' }, svg, v);
+    });
+    kitchen.forEach((r, i) => {
+      const y = top + i * rowH + rowH / 2;
+      mk('text', { class: 't-row', x: L - 12, y: y + 4.5, 'text-anchor': 'end' }, svg, r.name);
+      mk('rect', { class: 'c-' + r.b, x: L, y: y - 8, width: sx(r[key]) - L, height: 16, rx: 3, style: 'stroke: none' }, svg);
+      mk('text', { class: 't-val', x: sx(r[key]) + 7, y: y + 4, 'text-anchor': 'start' }, svg, r[key]);
+      mk('rect', { class: 'hit', x: 0, y: y - rowH / 2, width: W, height: rowH, tabindex: 0, 'data-tip': `${r.name}\n${r.tip}` }, svg);
+    });
+    if (ref) {
+      mk('line', { class: 'refline', x1: sx(ref), x2: sx(ref), y1: top - 12, y2: yb }, svg);
+      mk('text', { class: 't-val', x: sx(ref) - 6, y: top - 18, 'text-anchor': 'end' }, svg, `${ref} 离线可行路线`);
+    }
+    document.getElementById(id).appendChild(svg);
+  }
+  hbars('kscore', 'score', 360, [0, 120, 240, 360], 340, '厨房每回合得分：Act-only、MLAQ 和 LangMARL v2 11/19 都是 260，LangMARL v2 11/20 是 240，离线可行路线 340。');
+  hbars('kreq', 'req', 2400, [0, 800, 1600, 2400], null, '两回合模型请求数：Act-only 582，MLAQ 1142，LangMARL v2 1475 和 2191。');
+
+  /* ---------- tooltip ---------- */
+  const tip = document.getElementById('tip');
+  function show(text, x, y) {
+    tip.textContent = '';
+    text.split('\n').forEach((line, i) => { if (i) tip.appendChild(document.createElement('br')); tip.appendChild(document.createTextNode(line)); });
+    tip.hidden = false;
+    const r = tip.getBoundingClientRect();
+    let left = x + 14, topp = y + 14;
+    if (left + r.width > window.innerWidth - 8) left = x - r.width - 14;
+    if (topp + r.height > window.innerHeight - 8) topp = y - r.height - 14;
+    tip.style.left = Math.max(8, left) + 'px';
+    tip.style.top = Math.max(8, topp) + 'px';
+  }
+  document.addEventListener('pointermove', e => {
+    const t = e.target.closest && e.target.closest('[data-tip]');
+    if (t) show(t.getAttribute('data-tip'), e.clientX, e.clientY); else tip.hidden = true;
+  });
+  document.addEventListener('focusin', e => {
+    const t = e.target.closest && e.target.closest('[data-tip]');
+    if (t) { const b = t.getBoundingClientRect(); show(t.getAttribute('data-tip'), b.left + b.width / 2, b.top + b.height / 2); }
+  });
+  document.addEventListener('focusout', () => { tip.hidden = true; });
+  window.addEventListener('scroll', () => { tip.hidden = true; }, { passive: true });
+})();
+</script>
+</body>
+</html>

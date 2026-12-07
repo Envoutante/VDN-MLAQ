@@ -1,0 +1,250 @@
+% 第一部分（上）：读法、整体结构、标题与摘要、引言、相关工作。由 c2_outline.tex \input。
+\part{论文逐段大纲}
+
+\PSec{读法与整体结构}
+本部分按论文的实际顺序，逐节、逐段写出每一段应该叙述什么。每一段由四项组成：
+\begin{itemize}
+\item \textbf{主旨}：这一段第一句话的草稿。读者只读这一句，也应知道这一段在说什么。
+\item \textbf{展开}：段内依次要讲的几点，按写作顺序排列。
+\item \textbf{证据}：这一段用到的数字、定理和图表，以及第三部分实验清单中的编号（如 \ex{a1}，可点击跳转）。数字全部由 \texttt{numbers.tex} 读入。
+\item \textbf{衔接}：这一段怎样引出下一段。只在不明显的地方给出。
+\end{itemize}
+每节开头的灰框写明本节的目的、篇幅，以及读完本节后读者应当接受的结论。证据不足的地方标为 \todo{}。
+正文不出现内部版本代号，显示名称与代号的对照见附录~\ref{app:codes}。
+
+\medskip
+\begin{center}
+\small
+\begin{tabular}{L{3.3cm}C{1.0cm}C{0.9cm}L{9.9cm}}
+\toprule
+节 & 页数 & 段数 & 这一节要让读者接受的结论 \\
+\midrule
+标题与摘要 & 0.2 & 1 & 原样移植失效；保留原则、重设形式；有理论保证；\Nb{v5c_final}/\allowbreak\Nb{v5c2_final} 对 \Nb{base_final}（公平基线 \Nb{fb_final}） \\
+1 引言 & 1.3 & 8 & LLM × MARL 的机制错配造成信用分配与探索两个困境，\Csq 用两个组件分别回应 \\
+2 相关工作 & 0.6 & 4 & 已有工作要么沿用 MARL 的形式，要么只在单智能体或可枚举动作下成立 \\
+3 问题设定 & 0.7 & 5 & 确定性合作到达问题；LLM 的四种冻结角色；价值即记忆图上的最短距离；三条可检验的假设 \\
+4 为什么原样移植会失败 & 1.2 & 12 & 两个困境都可以证明，也都在数据中出现；由此得到三条设计要求 \\
+5 方法 & 1.5 & 12 & 两个组件是对实现框架的最小改动，每一步对应一条设计要求和一条保证 \\
+6 理论 & 1.0 & 9 & 新形式重新满足 Bellman 原则：证书正确且永久、剪枝无损、修正不倒退、一轮修复 \\
+7 实验 & 2.5 & 17 & 两个组件缺一不可；提升集中在多次交接的 case；理论假设在数据上成立 \\
+8 讨论与局限 & 0.3 & 3 & 可迁移的是模板；局限明确，并有补救计划 \\
+9 结论 & 0.15 & 1 & 原则不变、形式重设 \\
+附录 & 不限 & --- & 完整证明、实现与提示、补充结果、实验清单、复现 \\
+\bottomrule
+\end{tabular}
+\end{center}
+正文合计约 9.5 页（含图表）。如果超出页数限制，先把 §4.4 的去重对照和 §7.9 的离线下界移到附录。
+
+% ======================================================================
+\PSec{标题与摘要}
+\secgoal{用一段话讲清问题、方法、理论和结果，让审稿人决定是否读下去。}
+{约 0.2 页，一段，六句。}
+{这篇论文研究 LLM × MARL 的一个普遍问题，而不是对某个框架的修补。}
+
+\noindent\textbf{标题候选}
+\begin{enumerate}[label=(\alph*),leftmargin=2.4em]
+\item \Csq: Verified Counterfactual Corrections and Value-Certified Exploration for Frozen LLM Agents
+\item Keep the Principle, Redesign the Form: Making MARL Work for Frozen LLM Agents
+\item When MARL Meets Frozen LLMs: Credit Assignment by Verified Counterfactuals, Exploration by Certificates
+\end{enumerate}
+推荐 (b) 作主标题、(a) 作副标题：(b) 直接说出论点，(a) 说出方法。
+
+\PH{0}{摘要}{六句，约 200 词}
+\begin{DV}
+\item \textbf{方向。}把 LLM 智能体放进 MARL 框架，有望同时得到 LLM 的先验和 MARL 关于价值、信用分配与探索的理论。
+\item \textbf{困境。}但 MARL 的机制默认样本便宜、动作可以枚举、策略可以用梯度更新，冻结的 LLM 智能体三条都不满足。结果是数值信用推不动冻结的提议者，语言反馈说了却没有做到，按访问次数分配的探索把 LLM 调用持续漏进已经解决的状态。
+\item \textbf{方法。}我们提出 \Csq，保留 MARL 的原则，重新设计其形式。组件 A 把评审的反事实修正编译成经过验证的联合转移，只有 Bellman 价值严格变好时才采纳。组件 B 用上下界代替访问次数，上下界相等的状态被证书关闭，不再调用 LLM。
+\item \textbf{理论。}我们证明原样移植的两类失败（支撑受限；计数探索永不停止）。我们还证明 \Csq 的四条保证：证书正确且永久、剪枝无损、修正不倒退、多步计划一轮修复。
+\item \textbf{结果。}在 RoCoBench Sort 的 \Nb{n_cases} 个 case 上，\Csq 两次运行分别有 \Nb{v5c_final} 和 \Nb{v5c2_final} 个 case 达到最优步数，基线为 \Nb{base_final}，改正提示规则的公平基线为 \Nb{fb_final}（\Csq 对它 \Nb{pw_v5c_fb}:\Nb{pl_v5c_fb}、\Nb{pw_v5c2_fb}:\Nb{pl_v5c2_fb}），同时 LLM 调用比公平基线少 \Nb{v5c2_save_fb}--\Nb{v5c_save_fb}；在开发中没有用过的 \Nb{lib_untested} 个 case 上解出 \Nb{n47_v5c_final}/\allowbreak\Nb{n47_v5c2_final} 个（公平基线 \Nb{n47_fb_final}）。
+\item \textbf{消融。}2$\times$2 消融显示两个组件互补：单独加任何一个都不显著，两者一起时显著。
+\end{DV}
+\EV{\ex{b8}\ex{b10}（值分解反例）；\ex{f9}（预算泄漏）；\ex{d4}\ex{d5}（主结果）；\ex{c9}\ex{c12}\ex{d3}（2$\times$2）。}
+
+% ======================================================================
+\PSec{论文第 1 节　引言}
+\secgoal{让读者在第一页接受两件事：“机制错配”是 LLM × MARL 方向本身的问题；\Csq 用“保留原则、重设形式”回应它。}
+{约 1.3 页，8 段加贡献列表；图 1（阶梯）放在第 2 页顶部，表 1（机制错配）可放在本节或 §4.1。}
+{原样移植 MARL 的机制会在信用分配与探索上失效，原因在形式而不在原则；\Csq 的两个组件分别对应这两个困境，并且互补。}
+
+\PH{1.1}{方向与前景}{约 150 字}
+\TS{把大语言模型智能体放进多智能体强化学习的框架，是让它们从经验中学会协作的一条自然路线。}
+\begin{DV}
+\item LLM 智能体不经训练就能通过对话协商、合作完成多机器人任务，这来自它的常识先验和语言能力。
+\item 零样本能力有上限。需要精确协调的动作（例如同一步交接）它很少主动想到，失败之后它也不会自己改进。
+\item MARL 研究的正是多个智能体怎样从经验中改进联合行为：价值函数与 Bellman 回传给出长期评价，信用分配回答“谁该改”，探索与利用的权衡回答“在哪里试”。
+\item 因此“MARL 赋能 LLM”的目标是：不训练 LLM，也让这些原则在 LLM 智能体上成立。
+\end{DV}
+\EV{基线首次执行就有 \Nb{base_first}/\allowbreak\Nb{n_cases}（\Nb{base_first_pct}）的 case 达到最优 \ex{a1}。但最优路线必须交接的 \Nb{n_hand} 个 case 中，基线最终只解出 \Nb{base_hand} 个 \ex{a1}\ex{f10}。}
+\TR{方向明确之后，自然的问题是：现有工作是怎样把 MARL 交给 LLM 的？}
+
+\PH{1.2}{现有的两条路线}{约 150 字}
+\TS{现有工作大致沿两条路线，把 MARL 的机制交给 LLM 智能体。}
+\begin{DV}
+\item \textbf{数值路线}：把 LLM 当作提议者和世界模型，在它想象出的状态图上维护价值，按价值选动作。MLAQ 在 LLM 想象出的记忆图上做 Q 学习，其上可以再加值分解等多智能体信用分配。单智能体方面的对应工作有 ICPI、QLASS 和逐步 Q 值引导。
+\item \textbf{语言路线}：集中评审读完整条联合轨迹，用自然语言告诉每个智能体哪里该改。LangMARL 是多智能体的代表，Reflexion 是单智能体的代表。
+\item 两条路线的共同做法是保留 MARL 机制原有的形式（数值形式的信用、按次数分配的探索、写进提示的反馈），只把执行者换成 LLM。
+\item 本文以 MLAQ 作为实现框架和基线，以值分解和 LangMARL 式评审作为两条路线的代表，在同一框架内比较（§7）。
+\end{DV}
+\EV{\citep{mlaq,langmarl,brooks2023icpi,lin2025qlass,zhai2024steplevelq,shinn2023reflexion}。}
+\TR{这种原样移植是否成立？下一段给出我们的论点。}
+
+\PH{1.3}{论点：机制错配}{约 180 字}
+\TS{我们的论点是：MARL 的机制为另一种学习者而设计，原样移植到冻结的 LLM 智能体上会失效；需要保留的是原则，而不是形式。}
+\begin{DV}
+\item MARL 的机制有三条默认前提：样本便宜，可以大量试错；动作可以枚举，可以计数，也可以对每个动作估值；策略可以用梯度更新，信用信号最终变成参数的改变。
+\item LLM 智能体在这三条上都相反：每次提议是一次昂贵的 LLM 调用；动作由语言开放生成，无法枚举；策略被冻结，接收不到梯度。
+\item 因此 MARL 的两根支柱，信用分配和探索，在原来的形式下失去了作用对象。
+\item 预告表 1：价值估计、信用分配、探索三种机制，在传统条件和 LLM 条件下各取什么形式，以及 \Csq 采用的形式。
+\end{DV}
+\EV{表 1（论文 §4.1 详细解读）。}
+\TR{后两段分别说明两根支柱怎样失效。}
+
+\PH{1.4}{困境一：信用分配}{约 200 字}
+\TS{第一根支柱是信用分配。它在冻结的 LLM 上表现为两种失败。}
+\begin{DV}
+\item \textbf{数值信用推不动冻结的提议者。}价值和值分解只能在 LLM 已经提出的动作中排序，无法让 LLM 提出它没想到的动作。定理~\ref{thm:support}：若 LLM 在关键状态提出最优动作的概率不超过 $\varepsilon$，展开 $K$ 次后找到最优路线的概率不超过 $K\varepsilon$，与用什么价值函数无关。
+\item 实证：在实现框架上原样移植值分解，两个版本最终最优分别为 \Nb{vdn4_final} 和 \Nb{v7_final}，都没有超过基线 \Nb{base_final}，LLM 调用反而多 \Nb{v7_calls_more}--\Nb{vdn4_calls_more}。
+\item \textbf{语言信用说了，却没有做到。}评审能说出该怎么改：在必须交接的状态上，按它的建议拼出的联合动作有 \Nb{must_L4_advice} 是交接。但建议只写进提示时，\Nb{f_v2_added} 条建议最后只被执行了 \Nb{f_v2_executed_edges} 次。
+\end{DV}
+\EV{定理~\ref{thm:support}；\ex{b8}\ex{b10}\ex{f6}\ex{c5}\ex{f7}。}
+
+\PH{1.5}{困境二：探索}{约 150 字}
+\TS{第二根支柱是探索与利用的权衡。它在开放的动作空间里失去了停止条件。}
+\begin{DV}
+\item 按访问次数分配的探索（UCB）默认动作可以枚举完：访问够多以后，它自然转向利用。
+\item LLM 的动作空间是开放的，没有一个状态会被“探索完”。所以 UCB 会在已经解决的状态上一次又一次地调用 LLM（定理~\ref{thm:ucb}）。
+\item 实证：基线有 \Nb{leak_base} 的 LLM 展开落在已知最优路线上的状态；没有达到最优的 case 中，\Nb{capfail_base} 是因为临时搜索树撞到节点上限而提前结束。
+\end{DV}
+\EV{定理~\ref{thm:ucb}；表 5；\ex{f9}。}
+
+\PH{1.6}{两个困境互相放大}{约 100 字}
+\TS{这两个困境并不独立，而是互相放大。}
+\begin{DV}
+\item 修正越多，越需要预算去验证和执行它们。预算漏进已解决的状态，修正就来不及生效。
+\item 反过来，只省预算而没有好的修正，省下的预算也用不上。
+\item 由此可以预先推断：只解决其中一个，收益有限（命题~\ref{prop:mult}，§7.6 检验）。
+\end{DV}
+
+\PH{1.7}{我们的回答：\Csq}{约 200 字}
+\TS{我们提出 \Csq：保留 MARL 的三条原则（Bellman 一致性、信用分配、探索与利用的权衡），按 LLM 的条件重新设计它们的实现形式。}
+\begin{DV}
+\item \textbf{组件 A：经验证的反事实修正。}评审读完整条联合轨迹，提出两种反事实修正：哪个智能体在哪一步换成什么动作；以及一条从第一处偏离直到目标的多步计划。修正被编译成联合转移，逐步验证后写入记忆，是否采用由 Bellman 价值决定。信用分配的形式由“给数值”变为“给可以验证的反事实”。
+\item \textbf{组件 B：价值认证探索。}记忆中的最短路线给出到目标步数的上界，已知的最优步数沿记忆边传播出下界。上下界相等的状态被证书关闭，不再调用 LLM。探索的依据由“访问了几次”变为“价值确定到什么程度”。
+\item 一句话原则：LLM 提出反事实修正，Bellman 价值决定取舍，证书决定在哪里停止探索。
+\item 两个组件都不训练 LLM，也不训练价值网络。
+\end{DV}
+\EV{图 3（回路示意）。}
+
+\PH{1.8}{理论与结果预告}{约 150 字}
+\TS{理论上，新的形式重新满足了 Bellman 原则；实验上，两个组件合在一起，带来任何一个单独组件都达不到的提升。}
+\begin{DV}
+\item \textbf{理论。}四条保证：
+  \begin{itemize}
+  \item 证书等于 Bellman 最优值，并且永久有效（定理~\ref{thm:cert}）；
+  \item 在已认证的状态上停止调用 LLM，不会损失任何最短路线（定理~\ref{thm:prune}）；
+  \item 修正不会让执行变差（定理~\ref{thm:mono}）；
+  \item 评审给出正确的多步计划时，一轮就能修到最优（定理~\ref{thm:oneround}）。
+  \end{itemize}
+\item \textbf{主结果。}\Csq 两次运行分别有 \Nb{v5c_final} 和 \Nb{v5c2_final} 个 case 达到最优，基线为 \Nb{base_final}。逐 case 配对为 \Nb{pair_v5c_base} 和 \Nb{pair_v5c2_base}，LLM 调用少 \Nb{v5c2_save_base}--\Nb{v5c_save_base}。对改正提示规则的公平基线（\Nb{fb_final}）仍为 \Nb{pw_v5c_fb}:\Nb{pl_v5c_fb} 和 \Nb{pw_v5c2_fb}:\Nb{pl_v5c2_fb}；开发中没有用过的 \Nb{lib_untested} 个 case 上 \Nb{n47_v5c_final}/\allowbreak\Nb{n47_v5c2_final} 对公平基线 \Nb{n47_fb_final}（不显著）。
+\item \textbf{2$\times$2 消融。}单加一个组件只多 \Nb{gain_B}--\Nb{gain_A} 个 case，两个都加多 \Nb{gain_AB2}--\Nb{gain_AB1} 个。
+\item 每条理论假设都在数据上逐条检验（§7.8）。
+\end{DV}
+\EV{表 6、表 7、表 8；图 1、图 5；\ex{d4}\ex{d5}\ex{c9}\ex{c12}\ex{d3}。}
+
+\medskip\noindent\textbf{贡献列表}（紧接 ¶1.8，四条）
+\begin{enumerate}[label=(\roman*),leftmargin=2.4em]
+\item \textbf{诊断：}指出 LLM × MARL 的机制错配，并给出形式化证明：冻结提议者下价值造不出新候选（定理~\ref{thm:support}，命题~\ref{prop:joint}）；计数式探索在已解决的状态上永不停止（定理~\ref{thm:ucb}）。
+\item \textbf{方法：}\Csq，包括经验证的反事实修正（组件 A）和价值认证探索（组件 B）。
+\item \textbf{保证：}
+  \begin{itemize}
+  \item 证书正确且永久（定理~\ref{thm:cert}）；
+  \item 剪枝无损（定理~\ref{thm:prune}）；
+  \item 修正不倒退（定理~\ref{thm:mono}）；
+  \item 多步计划一轮修复（定理~\ref{thm:oneround}）；
+  \item 修复深度与互补性的刻画（命题~\ref{prop:depth}、\ref{prop:mult}）；
+  \item 不用标注的推广（命题~\ref{prop:pdb}）。
+  \end{itemize}
+\item \textbf{实验：}
+  \begin{itemize}
+  \item 九个配置、十次完整实验（含公平基线，\Csq 运行两次）；
+  \item 在开发中没有用过的 \Nb{lib_untested} 个 case 上补测基线、公平基线与 \Csq；
+  \item 2$\times$2 消融和公平性对照；
+  \item 对每条理论假设的逐条数据检验。
+  \end{itemize}
+\end{enumerate}
+\gaps{\todo{引言里关于“方向”的论断，至少需要两个环境才能站稳；目前只有 Sort（见第五部分 P0）。}}
+
+% ======================================================================
+\PSec{论文第 2 节　相关工作}
+\secgoal{为 \Csq 定位：说明它与每一类工作的区别。每段都以“我们与之不同之处”收尾。}
+{约 0.6 页，4 段；表 2（定位对比）可放在本节末尾或附录。}
+{已有工作要么沿用 MARL 的形式（因此会遇到第 4 节的困境），要么只在单智能体或动作可以枚举的条件下成立。\Csq 的两个组件，分别是“反事实信用分配”和“已解标记”这两个经典思想，在开放动作、冻结提议者条件下的重新设计。}
+
+\PH{2.1}{MARL 中的信用分配}{约 120 字}
+\TS{合作 MARL 用值分解和反事实基线解决信用分配，但两者的终点都是梯度更新。}
+\begin{DV}
+\item VDN 与 QMIX 把联合价值分解为个体价值之和或单调组合；COMA 用反事实基线衡量单个智能体的贡献。
+\item 它们都需要枚举个体动作，并把信用转换成策略梯度。
+\item \textbf{不同之处：}我们保留“反事实”的思想，但由评审直接用语言写出反事实动作，验证后在记忆图上精确评估，不需要梯度，也不需要枚举（注~1）。
+\end{DV}
+\EV{\citep{sunehag2018vdn,rashid2018qmix,foerster2018coma}。}
+
+\PH{2.2}{探索、已解标记与上下界}{约 150 字}
+\TS{“什么时候停止探索一个状态”，在规划领域已有成熟答案：已解标记和上下界。}
+\begin{DV}
+\item UCB 与 UCT 按访问次数分配探索。
+\item 已解标记与上下界方法：
+  \begin{itemize}
+  \item LRTDP 给已经收敛的状态打上“已解”标记；
+  \item Bounded RTDP 同时维护价值的上下界；
+  \item MCTS-Solver 在树中传播已证明的值。
+  \end{itemize}
+\item A* 与模式数据库提供可采纳的启发式下界。
+\item \textbf{不同之处：}
+  \begin{itemize}
+  \item 这些方法的子节点可以枚举，“已解”要靠检查所有动作才能得到；我们的动作空间是开放的，证书来自“外部下界 + 真实走出的匹配路线”。
+  \item 证书跨 case 复用。
+  \item 省下的是 LLM 调用，而不是计算量。
+  \end{itemize}
+\end{DV}
+\EV{\citep{auer2002ucb,kocsis2006uct,bonet2003lrtdp,mcmahan2005brtdp,winands2008mctssolver,hart1968astar,culberson1998pdb}。}
+
+\PH{2.3}{LLM 智能体与上下文中的强化学习}{约 150 字}
+\TS{单智能体方面，已有许多工作让冻结的 LLM 从反馈中改进，它们同样可以分成数值和语言两类。}
+\begin{DV}
+\item \textbf{数值类：}
+  \begin{itemize}
+  \item ICPI 在上下文中做策略迭代；
+  \item QLASS 与逐步 Q 值方法用学到的 Q 值引导逐步搜索；
+  \item JitRL 与 Reward Is Enough 在推理时用奖励改进。
+  \end{itemize}
+\item \textbf{语言类：}Reflexion 用语言反思改写下一次尝试。
+\item LLM 的自我验证和自我批评并不可靠。这正是我们让验证器与价值裁决修正、而不让 LLM 自己判断的原因。
+\item \textbf{不同之处：}
+  \begin{itemize}
+  \item 我们处理多智能体联合动作；
+  \item 不训练价值模型，价值就是记忆图上的精确距离；
+  \item 语言反馈只负责提议，不负责裁决。
+  \end{itemize}
+\end{DV}
+\EV{\citep{brooks2023icpi,lin2025qlass,zhai2024steplevelq,li2026jitrl,song2026rewardenough,shinn2023reflexion,stechly2024selfverification}。}
+
+\PH{2.4}{LLM 多机器人协作与 LLM-MARL}{约 150 字}
+\TS{与本文最接近的，是把 LLM 放进多机器人协作或 MARL 框架的几项工作。}
+\begin{DV}
+\item \textbf{RoCo}：LLM 通过对话协商联合动作。本文的任务和对话式提议者都来自它。
+\item \textbf{MLAQ}：在 LLM 想象出的记忆图上做 Q 学习。它是本文的实现框架和基线。
+\item \textbf{LangMARL}：集中评审用语言做信用分配。它是本文语言路线的代表。
+\item \textbf{不同之处：}我们指出这两条路线各缺一半：数值路线缺新的候选，语言路线缺落地和停止。\Csq 给出统一的修正与停止机制。
+\item \textbf{表 2} 按六项对比各方法：
+  \begin{itemize}
+  \item 是否免训练；
+  \item 是否支持多智能体；
+  \item 价值从哪里来；
+  \item 修正是否经过验证；
+  \item 剪枝是否有保证；
+  \item 是否报告 LLM 成本。
+  \end{itemize}
+\end{DV}
+\EV{\citep{mandi2024roco,mlaq,langmarl}；表 2。}
+\gaps{\todo{核实 MLAQ、LangMARL、Stechly 等的书目信息（refs.bib 中标为“待核实”）；补充近两年 LLM-MARL 的代表工作。}}

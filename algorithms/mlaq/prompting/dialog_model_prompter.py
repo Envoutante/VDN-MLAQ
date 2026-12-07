@@ -12,7 +12,9 @@ from datetime import datetime
 
 from prompting.lang_tree import LangTree, preprocess_state, preprocess_action
 from prompting.paths import exp_output_dir
+from llm_options import request_kwargs
 from tools.minimax_quota import handle_api_error
+from tools.llm_retry import stream_failed, wait_before_retry
 from tools.q_consistency import QConsistencyRecorder
 from rocobench.envs import EnvState
 
@@ -150,7 +152,7 @@ class DialogModelPrompter:
         self.imagination_failure = 0
         self.env_replans = 0
 
-        assert llm_source in ["gpt-4", "gpt-3.5-turbo", 'gpt-4-1106-preview', 'gpt-4-0125-preview',  "claude", "deepseek-v4-flash", "deepseek-v4-pro", "MiniMax-M3"], \
+        assert llm_source in ["gpt-4", "gpt-3.5-turbo", 'gpt-4-1106-preview', 'gpt-4-0125-preview',  "claude", "deepseek-v4-flash", "deepseek-v4-pro", "MiniMax-M3", "gpt-6.1-sol"], \
             f"llm_source must be one of [gpt4, gpt-3.5-turbo, gpt-4-1106-preview, gpt-4-0125-preview, claude, deepseek-v4-flash, deepseek-v4-pro, MiniMax-M3], got {llm_source}"
 
     """
@@ -723,25 +725,36 @@ class DialogModelPrompter:
         start_time = time.time()
         usage = None
         if use_stream:
-            for _ in range(max_query):
-                response, usage = '', None
+            # 12/03：无 finish_reason 或无内容的流式回复视为传输失败，与异常一样退避重试（见 tools/llm_retry.py）；
+            # 流式分支不再用 max_query，重试次数由 RETRY_WAITS 决定
+            attempt = 0
+            while True:
+                response, usage, finish_reason = '', None, None
+                attempt_start = time.time()
                 try:
                     stream = openai.ChatCompletion.create(
                         model=self.llm_source,
                         messages=messages,
-                        temperature=0.0,
+                        **request_kwargs(self.llm_source, temperature=0.0),  # 推理模型改用默认温度与推理强度
                         stream=True,
                         stream_options={'include_usage': True})  # 让流式也返回真实 usage
                     for chunk in stream:
                         if 'usage' in chunk and chunk['usage']:
                             usage = chunk['usage']  # 末个 choices 为空的 chunk 携带 usage
                         if len(chunk['choices']) > 0:
-                            if chunk['choices'][0]['delta'].get('content') is not None:
-                                response += chunk['choices'][0]['delta']['content']
-                    break
+                            # 部分接口的流式分片不带 delta（如仅含 finish_reason），跳过而不是整次重试
+                            choice = chunk['choices'][0]
+                            delta = choice.get('delta') or {}
+                            if delta.get('content') is not None:
+                                response += delta['content']
+                            finish_reason = choice.get('finish_reason') or finish_reason
+                    failure = stream_failed(response, finish_reason)
                 except Exception as e:
                     handle_api_error(e)
-                    continue
+                    failure = f'{type(e).__name__} raised'
+                if failure is None or not wait_before_retry(attempt, failure, time.time() - attempt_start):
+                    break
+                attempt += 1
         else:
             response, usage = None, None
             for _ in range(max_query):
@@ -749,8 +762,8 @@ class DialogModelPrompter:
                     resp = openai.ChatCompletion.create(
                         model=self.llm_source,
                         messages=messages,
-                        max_tokens=self.max_tokens,
-                        temperature=self.temperature,
+                        **request_kwargs(self.llm_source, temperature=self.temperature,
+                                         max_tokens=self.max_tokens),
                     )
                     response = resp['choices'][0]['message']["content"]
                     usage = resp['usage'] if 'usage' in resp else None

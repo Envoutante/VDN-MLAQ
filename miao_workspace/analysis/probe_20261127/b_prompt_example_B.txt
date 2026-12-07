@@ -1,0 +1,80 @@
+[Task Description]
+Task: Cooperative Sorting in a Multi-Agent System
+
+Agents: Alice, Bob and Chad
+Alice - Can only PICK and PLACE cube items on zone1=[panel1, panel2, panel3].
+Bob - Can only PICK and PLACE cube items on zone2=[panel3, panel4, panel5].
+Chad - Can only PICK and PLACE cube items on zone3=[panel5, panel6, panel7].
+
+Objective: Collaboratively place the cubes on the panels as follows: place blue_square on panel2, place pink_polygon on panel4, place yellow_trapezoid on panel6. The cube items will be placed randomly on all panels of the table at the beginning of an episode. 
+
+Instructions:
+1. Agent can only perform actions described in [Action Space Definition]. Please do not imagine other actions.
+2. Some items can be beyond the reach range of certain agents. In this case, other agents might do it a favor by moving the item closer to it.
+3. This is a Markov Decision Process (MDP). There exists an external environment interacting with the agents. 
+
+NOTICE!!! The robots DO NOT need to perform actions one by one. They can perform actions simultaneously, as long as the actions do not conflict with each other.
+
+Constraints:
+1. The state of the multi-agent system must adhere to the prescribed [State Space Definition]! 
+2. Each agent selects one action from the provided [Action Space Definition].
+
+[Action Space Definition]
+Detail the action space for each robot with the stipulated actions: PICK PLACE, WAIT. All robots are executing actions simultaneously, with no distinction in the order of their actions.
+- PICK <object> PLACE <target>: Execute if the gripper is empty. Pick up <object> and place it onto <target>, where <object> is a cube and <target> is a panel
+- WAIT: Do nothing.
+
+[Action Template]
+EXECUTE
+NAME Alice ACTION <action>
+NAME Bob ACTION <action>
+NAME Chad ACTION <action>
+
+[Action Output Instructions]
+1. Commence the output with 'EXECUTE
+'. Follow with one distinct action per robot on separate lines. 
+2. Alice's action should be listed first, followed by Bob's action, and then Chad's action.
+3. Agents' reach ranges are as follows:   
+  + Alice: zone1=[panel1, panel2, panel3]
+  + Bob: zone2=[panel3, panel4, panel5]
+  + Chad: zone3=[panel5, panel6, panel7]
+
+[Action Planning Instructions]
+Constraints: A robot can only do one action at a time. Do not choose the joint action listed in the [Forbidden Actions]. A robot can only PICK and PLACE items in its reach range specified in [Robot Reach Range], DO NOT try to PICK and PLACE items outside reach range. There can only be up to one object on a panel. Remember that all robots are executing actions simultaneously, with no distinction in the order of their actions.
++ [Tip 1]: if there is a cube on intersection (panel3 or panel5). You have to first move it to other empty panel (like panel1, panel7 ...). Note that the target panel must be empty.
+  - For example, if blue_square is on panel3 and you want to move pink_polygon from panel2 to panel4, you can first move blue_square to panel1 first and then move pink_polygon to panel3 and finally to panel4, thus avoiding collision.
++ [Tip 2]: move the objects to another zone through multiple movements by placing cubes at the intersection (panel3 and panel5). 
++ [Tip 3]: do not choose actions for each agent separately, and plan the action jointly by considering the multi-agent system as a whole.
++ [Tip 4]: try to merge the actions in [Forbidden Actions] to reduce the number of steps, but do not break the action constraints.
++ [Occupied Panels]: the occupied panels cannot be robots' target, unless the cube on it will be picked by one robot in your planning action.
+
+[Current State]
+[State]
+[Cube States]
+blue_square is on panel5
+pink_polygon is on panel7
+yellow_trapezoid is on panel6
+
+[Target State]
+[State]
+[Cube States]
+blue_square is on panel2
+pink_polygon is on panel4
+yellow_trapezoid is on panel6
+
+[Lessons from previous tasks]
+Rules:
+1. Allow a placement onto an occupied location when another robot picks its occupant in the same step; require distinct picked cubes and distinct destinations, and keep every pick and placement within the acting robot's reach.
+2. Route cubes through shared reach locations toward their goals, but let the receiving robot pick a transferred cube only in a later step, never concurrently with its sender.
+3. Choose joint actions that minimize the remaining completion time: parallelize useful transfers and direct deliveries, avoid unnecessary detours, and wait when moving would not accelerate the plan.
+Examples:
+1. State: blue_square on panel5, pink_polygon on panel6, yellow_trapezoid on panel7. Joint action: Alice: WAIT; Bob: PICK blue_square PLACE panel3; Chad: PICK pink_polygon PLACE panel5. Bob frees panel5 for Chad in the same step, enabling all three cubes to reach their goals in the next step.
+2. State: blue_square on panel3, pink_polygon on panel5, yellow_trapezoid on panel4. Joint action: Alice: PICK blue_square PLACE panel2; Bob: PICK pink_polygon PLACE panel3; Chad: WAIT. Alice's delivery frees panel3 for Bob's temporary placement, clearing the route for the remaining cubes to finish in two more steps.
+
+[Request]
+Give the single next joint action that reaches the goal in the fewest total steps.
+Reply with only the action, in this format:
+EXECUTE
+NAME Alice ACTION <action>
+NAME Bob ACTION <action>
+NAME Chad ACTION <action>

@@ -1,0 +1,357 @@
+% 第一部分（中）：问题设定、为什么原样移植会失败、方法。由 c2_outline.tex \input。
+
+% ======================================================================
+\PSec{论文第 3 节　问题设定}
+\secgoal{给出最小而够用的形式化，使第 4、6 节的定理可以陈述；说明实现框架只是载体。}
+{约 0.7 页，5 段；表 3（记号）、图 2（Sort 与同一步交接）。}
+{我们研究的是确定性、合作、动作由语言开放生成的到达问题。LLM 以四种冻结的角色参与。价值就是记忆图上的最短距离。全部结论依赖三条可以检验的假设。}
+
+\PH{3.1}{合作多智能体确定性到达问题}{约 120 字}
+\TS{我们考虑这样的问题：$n$ 个智能体合作，从起点出发，用尽量少的步数到达目标；转移是确定的。}
+\begin{DV}
+\item 定义：$M=(\cN,\cS,\{\cA_i\},T,g)$；联合动作 $a=(a_1,\dots,a_n)$；每个 $\cA_i$ 可数、开放；$T$ 确定，不合法记为 $\bot$；每步代价为 1。
+\item 最优剩余步数 $\dstar$、价值 $\Vstar=\gamma^{\dstar}$，以及对应的 Bellman 方程。
+\item 评价标准：是否以 $\dstar(s_0)$ 步完成。
+\end{DV}
+\EV{第二部分定义 1、§\ref{sec:setting}。}
+
+\PH{3.2}{LLM 的四种冻结角色}{约 130 字}
+\TS{LLM 不经训练，以四种角色参与：提议者、检查器、预测器和评审。}
+\begin{DV}
+\item 提议者 $\pi(a\mid s,c)$ 通过对话给出联合动作，其中 $c$ 是上下文。
+\item 检查器 $\chi$ 判断动作是否合法，预测器 $f$ 预测后继状态，两者合称\emph{验证器}。
+\item 评审 $\kappa$ 读一次执行轨迹，输出修正。
+\item 验证器的两个性质：
+  \begin{itemize}
+  \item \textbf{可靠}：保证不会写入错误的转移；
+  \item \textbf{完备}：保证正确的修正能够进入记忆。
+  \end{itemize}
+  后文的定理分别用到它们。
+\end{DV}
+\EV{表 3（记号）。}
+
+\PH{3.3}{记忆图、价值与预算}{约 150 字}
+\TS{LLM 想象出的转移保存在一张只增不删的记忆图上，图上的价值迭代等价于求最短路。}
+\begin{DV}
+\item 记忆图 $G_t$ 的边有三个来源：经过验证的展开、经过验证的修正、真实执行。
+\item 引理~\ref{lem:vi}：价值迭代收敛到 $\gamma^{U_t}$，其中 $U_t$ 是记忆中到目标的最短距离；贪心动作沿着最短路走。
+\item 每个 case 有一棵临时 UCB 搜索树，虚拟子节点表示“再请 LLM 提一个新动作”。预算：
+  \begin{itemize}
+  \item 至多 \Nb{budget_nodes} 个节点，几次执行共用；
+  \item 至多 \Nb{budget_rounds} 轮想象，每轮至多 \Nb{budget_expand} 次展开；
+  \item 至多 \Nb{budget_execs} 次执行。
+  \end{itemize}
+\item 这个框架（MLAQ）只是载体。两个组件只依赖“记忆图 + 价值迭代 + 临时树”这三样东西，可以移植到其他满足这三点的框架。
+\end{DV}
+\EV{引理~\ref{lem:vi}。}
+
+\PH{3.4}{三条假设}{约 120 字}
+\TS{我们的结论依赖三条假设，每一条都可以在数据上检验。}
+\begin{DV}
+\item \ref{as:det} 确定性与单位代价。
+\item \ref{as:sound} 记忆可靠：记忆中的边都是真实转移。验证器可靠时这一条成立；执行写入的边按构造就成立。
+\item \ref{as:lb} 可采纳下界：每个起点都有一个不超过最优步数的下界。基准中用标注的最优步数；一般情形可以用可采纳的启发式。
+\item 预告 §7.8 的检验结果：
+  \begin{itemize}
+  \item A1：\Nb{chk_replay_total} 条执行轨迹重放全部一致；
+  \item A2：\Nb{chk_edges_all} 条记忆边全部为真；
+  \item A3：标注最优步数在 \Nb{label_ok}/\allowbreak\Nb{n_cases} 个 case 上等于 BFS 最优。
+  \end{itemize}
+\end{DV}
+\EV{表 8；\ex{f10}\ex{f11}\ex{f12}。}
+
+\PH{3.5}{实例：RoCoBench Sort 与同一步交接}{约 150 字}
+\TS{我们在 RoCoBench Sort 上实例化这一设定：三台机械臂把三个方块分别送到各自的目标面板。}
+\begin{DV}
+\item 共七块面板，每台机械臂够得到三块，相邻两台共享一块。
+\item \textbf{同一步交接}：一台机械臂拿走某块面板上的方块的同一步，另一台把方块放上这块面板（图 2）。这是 LLM 最容易忽略的协调。
+\item 口径：三个方块在七块面板上共 \Nb{lib_states} 种放法，Sort 只有 \Nb{lib_states} 个状态；用例库把每个状态各列一次作为起点（最优步数 1--6 各 \Nb{lib_per_d} 个）。按实现框架默认设置每个难度取前 \Nb{lib_cap} 个，共 \Nb{n_cases} 个 case，分为 \Nb{n_diff} 个难度，全部开发都在这些 case 上进行；其余 \Nb{lib_untested} 个（\Nb{lib_untested_per_d}）在方法确定后才补测，作为留出集（§7.10）。精确 BFS 表明：
+  \begin{itemize}
+  \item \Nb{n_hand} 个 case 的最优路线必须交接；
+  \item 其中 \Nb{n_h2} 个至少要交接两次。
+  \end{itemize}
+\item 后面的提升主要就出现在这些 case 上（§7.7）。
+\end{DV}
+\EV{图 2；\ex{f10}。}
+
+% ======================================================================
+\PSec{论文第 4 节　为什么原样移植会失败}
+\secgoal{全文的问题陈述。先给出机制错配表，再分别证明两个困境，并用数据说明它们确实发生，最后归纳出三条设计要求。}
+{约 1.2 页，12 段，分 6 小节；表 1、表 4、表 5。}
+{失败来自形式，而不是原则。修正必须绕过提议者；采纳修正不能倒退；探索需要一个可证无损的停止信号。}
+
+\PSub{4.1　机制错配}
+\PH{4.1}{逐行解读表 1}{约 150 字}
+\TS{表 1 把 MARL 的三种核心机制放在两种条件下对比。}
+\begin{DV}
+\item \textbf{价值估计}：传统做法用 TD 从大量样本中学习。LLM 条件下样本昂贵，但环境是确定的，LLM 也能预测转移，所以可以在记忆图上精确计算。这一项保留。
+\item \textbf{信用分配}：传统做法把联合回报分给个体，再变成梯度。LLM 被冻结，梯度无处可去。
+\item \textbf{探索}：传统做法按访问次数分配。LLM 的动作是开放的，计数永远不会饱和。
+\item 表 1 第三列预告 \Csq 的形式。下面两小节分别展开第二、三行。
+\end{DV}
+\EV{表 1。}
+
+\PSub{4.2　数值信用造不出新候选}
+\PH{4.2}{定理 1：支撑受限}{约 150 字}
+\TS{提议者被冻结时，任何价值函数都只能在 LLM 已经提出的动作中做选择。}
+\begin{DV}
+\item \textbf{设定：}在最优路线必须经过的状态集合（割集）上，提议者给出最优动作的概率至多为 $\varepsilon$。
+\item \textbf{结论：}在割集上至多展开 $K$ 次时，记忆中出现最优路线的概率至多为 $1-(1-\varepsilon)^K\le K\varepsilon$。这一点与选择规则无关，也与价值函数是联合的还是分解的无关。
+\item \textbf{直观：}价值和选择规则只决定在哪里展开、执行哪条边，不改变提议的分布。冻结的 $\pi$ 也接收不到数值信用的梯度。
+\end{DV}
+\EV{定理~\ref{thm:support}（证明见第二部分）。}
+
+\PH{4.3}{命题 2 与值分解的完整实验}{约 150 字}
+\TS{不仅如此：在同一份记忆上，值分解最多与联合价值打平。}
+\begin{DV}
+\item \textbf{命题~\ref{prop:joint}}：只沿记忆边执行的任何规则，走出的路线都不短于 $U_t(s_0)$；联合价值的贪心规则恰好达到这个下界。
+\item \textbf{实证一}：值分解修复版在 \Nb{vdn_dec} 次真实决策中，只有 \Nb{vdn_dis} 次与联合价值的选择不同。
+\item \textbf{实证二}：两次完整实验的结果如下。
+  \begin{itemize}
+  \item 最终最优 \Nb{vdn4_final} 和 \Nb{v7_final}，基线 \Nb{base_final}。
+  \item 逐 case 对基线 \Nb{pw_vdn4_base}:\Nb{pl_vdn4_base}（\Nb{pp_vdn4_base}，显著变差）和 \Nb{pw_v7_base}:\Nb{pl_v7_base}（\Nb{pp_v7_base}）。
+  \item LLM 调用多 \Nb{vdn4_calls_more} 和 \Nb{v7_calls_more}，因为值分解要逐个智能体请求提议。
+  \end{itemize}
+\end{DV}
+\EV{\ex{f17}\ex{b8}\ex{b10}。}
+
+\PH{4.4}{支撑受限确实发生}{约 120 字}
+\TS{数据表明，在关键状态上，LLM 提议者确实几乎不提出最优动作。}
+\begin{DV}
+\item 在必须交接的状态上，对话提出的动作中交接动作只占 \Nb{must_L4_dialog}（逐人修正实验）和 \Nb{must_base_dialog}（基线）。
+\item 值分解按固定队友逐个询问：
+  \begin{itemize}
+  \item \Nb{pq_single_n} 次单体请求只有 \Nb{pq_single_roompct} 落在仍有改进余地的状态；
+  \item 每次请求的 token 约为联合请求的 \Nb{pq_tok_ratio} 倍。
+  \end{itemize}
+\item 所以关键状态上的 $\varepsilon$ 确实很小，选择规则再好也无济于事。
+\end{DV}
+\EV{\ex{f6}\ex{f4}。}
+
+\PSub{4.3　语言信用说了，却没有做到}
+\PH{4.5}{评审知道该做什么}{约 120 字}
+\TS{语言路线绕开了梯度：集中评审读完轨迹后，往往知道该怎么改。}
+\begin{DV}
+\item 在必须交接的状态上，按评审建议拼出的联合动作有 \Nb{must_L4_advice} 是交接。
+\item \Nb{aq_n} 次定向展开中：
+  \begin{itemize}
+  \item \Nb{aq_roompct} 落在有改进余地的状态；
+  \item 其中 \Nb{aq_roomoptpct} 是最优动作。
+  \end{itemize}
+\item 知识本身也不缺：单次直接询问时，在必须交接的状态上有 \Nb{prB_nolesson_must_optpct} 给出最优动作；再加入跨 case 的经验条目，并不提高（\Nb{prB_lesson_must_optpct}）。问题在于对话式提议很少走到这一步。
+\end{DV}
+\EV{\ex{f6}\ex{f5}\ex{f2}。}
+
+\PH{4.6}{漏斗：建议很少变成被执行的转移}{约 150 字}
+\TS{但从写下建议到真正执行，中间是一个很窄的漏斗。}
+\begin{DV}
+\item \textbf{只写进提示}：\Nb{f_v2_added} 条建议，\Nb{f_v2_prompt_uses} 次出现在提议时的提示里，产生 \Nb{f_v2_new_edges} 条新转移，最后 \Nb{f_v2_executed_edges} 次被执行。
+\item \textbf{按建议定向展开、仍由对话决定动作}：\Nb{f_v3_directed_expansions} 次定向展开，产生 \Nb{f_v3_new_edges} 条新转移，\Nb{f_v3_executed_edges} 次被执行。
+\item \textbf{对照（预告 §5）}：把建议直接编译成联合动作并验证，\Nb{f_v4_directed_expansions} 次产生 \Nb{f_v4_new_edges} 条新转移，\Nb{f_v4_executed_edges} 次被执行。
+\item 瓶颈不在评审，而在于由谁把建议变成动作。
+\end{DV}
+\EV{表 4；\ex{c5}\ex{c6}\ex{c8}\ex{f7}。}
+
+\PH{4.7}{为什么写进提示不够}{约 120 字}
+\TS{这一现象正是定理 1 在语言信用上的表现。}
+\begin{DV}
+\item 写进提示只改变了上下文 $c$。而定理~\ref{thm:support} 对方法可能构造的所有 $c$ 都成立：只要 $\pi(\Astar\mid b,c)$ 仍然很小，建议就进不了记忆。
+\item 定向展开仍由对话生成最终动作，评审的意思在对话中被改写。
+\item 因此修正必须绕过提议者，直接成为候选转移（要求 R1，见 ¶4.12）。
+\end{DV}
+
+\PSub{4.4　计数探索永不停止}
+\PH{4.8}{定理 3}{约 130 字}
+\TS{探索这一侧的问题是：在开放的动作空间里，UCB 没有“这个状态已经解决”的概念。}
+\begin{DV}
+\item 实现框架用一个虚拟子节点表示“再请 LLM 提一个新动作”，它的 Q 值和计数固定（\Nb{virt_q}，\Nb{virt_n}）。
+\item 定理~\ref{thm:ucb}：只要状态没有被标记为“动作已穷尽”，而访问次数趋于无穷，虚拟子节点就会被选中无穷多次。
+\item 推论~\ref{cor:leak}：在已经解决的状态上，每次展开都不改变任何状态的上界，这些调用纯属浪费。
+\end{DV}
+\EV{定理~\ref{thm:ucb}、推论~\ref{cor:leak}。}
+
+\PH{4.9}{预算泄漏的数据}{约 120 字}
+\TS{这种浪费在实验中占了 LLM 展开的大头。}
+\begin{DV}
+\item 落在已有最优路线状态上的展开比例（表 5）：基线 \Nb{leak_base}（\Nb{leak_base_n}），逐人修正 \Nb{leak_L4}，+多步修正 \Nb{leak_v5}。
+\item 未达最优的 case 中撞上节点上限的比例：基线 \Nb{capfail_base}，逐人修正 \Nb{capfail_L4}，+多步修正 \Nb{capfail_v5}。
+\item 失败的 case 往往不是想不到正确动作，而是预算在想到之前就用完了。
+\end{DV}
+\EV{表 5；\ex{f9}。}
+
+\PH{4.10}{只去重不够}{约 100 字}
+\TS{一个直接的补救是禁止 LLM 重复提出记忆中已有的动作，但这并不能解决问题。}
+\begin{DV}
+\item 排除已知动作的热启动对照：最终最优 \Nb{ws_exk_f} 对 \Nb{ws_exk_rf}（\Nb{ws_exk_w}:\Nb{ws_exk_l}），没有变化。
+\item 原因：去重只能避免重复，不能告诉 UCB 何时停止。LLM 仍在已解决的状态上提出新的、更差的动作。
+\item 需要的是一个可证无损的停止信号（要求 R3）。
+\end{DV}
+\EV{\ex{e1}。正文篇幅紧张时这一段可以移到附录。}
+
+\PSub{4.5　两个困境互相放大}
+\PH{4.11}{只解决一个，收益有限}{约 120 字}
+\TS{两个困境互相放大，所以只解决其中一个，收益有限。}
+\begin{DV}
+\item 修正需要预算：每条修正计划都要验证若干步，再执行一次，才能生效。
+\item 泄漏吃掉的正是这部分预算：只加多步修正时，\Nb{v5_fail} 个失败全部撞上上限。
+\item 反过来，只省预算而修正不够好，省下的预算无处可用：单加认证，在逐人修正之上只多 \Nb{gain_B} 个 case。
+\item 预测：两个组件的效果相乘，而不是相加（命题~\ref{prop:mult}）；§7.6 检验这一预测。
+\end{DV}
+\EV{\ex{f16}\ex{d3}。}
+
+\PSub{4.6　设计要求}
+\PH{4.12}{三条设计要求}{约 120 字}
+\TS{综上，要在冻结的 LLM 上保留 MARL 的原则，需要满足三条设计要求。}
+\begin{DV}
+\item \textbf{R1}：修正必须绕过提议者，直接成为经过验证的候选转移。
+\item \textbf{R2}：采纳修正不能让执行变差；是否采纳由 Bellman 价值决定，而不是由 LLM 自己判断。
+\item \textbf{R3}：探索需要一个外部的停止信号，而且停止必须可证无损。
+\end{DV}
+\TR{第 5 节的组件 A 满足 R1、R2，组件 B 满足 R3。}
+
+% ======================================================================
+\PSec{论文第 5 节　方法}
+\secgoal{描述 \Csq 的两条回路和三个算法，使读者能够复现。}
+{约 1.5 页，12 段，分 5 小节；图 3（回路）、图 4（实例）、算法 1--3。}
+{两个组件都是对实现框架的最小改动，每一步设计都对应一条设计要求和一条理论保证。}
+
+\PSub{5.1　总览}
+\PH{5.1}{两条回路}{约 150 字}
+\TS{\Csq 在实现框架的“想象—执行”循环上增加了两条回路（图 3）。}
+\begin{DV}
+\item \textbf{原循环}：从记忆中把最优路线复制到临时树，沿 UCB 下降并调用 LLM 展开，最后执行贪心路线。
+\item \textbf{评审回路（组件 A）}：执行日志 → 评审给出反事实修正 → 编译与验证 → 写入记忆 → 价值迭代决定是否采用。
+\item \textbf{认证回路（组件 B）}：以最优步数完成 → 认证路线上的状态 → 刷新临时树时关闭这些状态。
+\item 一句话原则：LLM 提出反事实修正，Bellman 价值决定取舍，证书决定在哪里停止探索。
+\end{DV}
+\EV{图 3。}
+
+\PH{5.2}{原则与形式的对应}{约 120 字}
+\TS{每个组件保留一条 MARL 原则，只换掉它的形式。}
+\begin{DV}
+\item \textbf{信用分配}：从“分给个体的数值”变为“指出个体该怎样做、可以验证的反事实”，满足 R1。
+\item \textbf{Bellman 一致性}：是否采用修正、执行哪条路线，都由价值迭代决定，满足 R2。
+\item \textbf{探索与利用}：依据从“访问次数”变为“价值的确定程度”，也就是上下界之差，满足 R3。
+\item 这就是表 1 的第三列。
+\end{DV}
+
+\PSub{5.2　组件 A：经验证的反事实修正}
+\PH{5.3}{评审的输入与输出}{约 130 字}
+\TS{每次执行之后，评审读取整条联合轨迹，给出两类反事实修正。}
+\begin{DV}
+\item \textbf{输入}：任务规则（可达范围、联合动作规则）；每一步的联合动作和状态；执行步数与结局；此前在这些状态上仍有效的建议。评审\emph{看不到}标注的最优步数，只被要求判断能否用更少的步数到达（12-02 按代码核对后改正）。
+\item \textbf{逐人修正}：某台机械臂在某一步应该换成的确切动作。
+\item \textbf{多步修正计划}：从第一处应该修改的步骤起直到目标，最多 8 步的联合动作序列。
+\item 输出采用结构化格式，可以直接解析成联合动作（附录 B）。
+\end{DV}
+\EV{第一次运行中，\Nb{v5c_reviews} 次评审给出了 \Nb{v5c_plans} 条计划 \ex{d4}。}
+
+\PH{5.4}{编译与验证（算法 2）}{约 150 字}
+\TS{修正不写进提示，而是被编译成联合转移，并逐步验证。}
+\begin{DV}
+\item 对计划的每一步：记忆中已有这条转移就直接沿用；否则先由检查器判断是否合法，再由预测器给出后继状态，然后写入记忆和临时树。
+\item 任何一步被否决或预测失败就停下，只保留此前已验证的部分。
+\item 整个过程不调用提议者，因此产生新边的来源从 $\operatorname{supp}\pi$ 扩展到 $\operatorname{supp}\pi\cup\operatorname{supp}\kappa$（命题~\ref{prop:compile}）。
+\item 逐人修正同样编译成联合动作，在 UCB 展开时优先于对话提议被尝试。
+\end{DV}
+\EV{第一次运行的计划处理情况 \ex{d4}：
+  \begin{itemize}
+  \item 处理计划 \Nb{v5c_plan_tried} 条；
+  \item 新验证 \Nb{v5c_plan_steps_verified} 步，沿用已知 \Nb{v5c_plan_known_steps} 步；
+  \item \Nb{v5c_plan_reached_goal} 条到达目标，\Nb{v5c_plan_rejected} 条被否决。
+  \end{itemize}
+  理论：命题~\ref{prop:compile}；算法 2。}
+
+\PH{5.5}{由 Bellman 价值决定是否采用}{约 150 字}
+\TS{写入记忆并不等于被采用：是否改变执行，完全由价值迭代决定。}
+\begin{DV}
+\item 新边加入后重新做价值迭代。只有当新边让某个状态到目标的最短距离严格变短时，贪心执行才会改道。
+\item 因此一条错误的修正（例如更长的计划）最多浪费几次验证调用，不会让执行变差（定理~\ref{thm:mono}）。
+\item 这对应 COMA 的反事实思想：比较“换成这个动作之后”的价值。不同的是，反事实动作由评审直接写出，价值由记忆图精确计算（注~1）。
+\item 不需要 LLM 评价自己的修正好不好，这避开了 LLM 自我验证不可靠的问题。
+\end{DV}
+\EV{定理~\ref{thm:mono}；注~1。}
+
+\PH{5.6}{为什么需要多步计划}{约 150 字}
+\TS{逐人修正挂在已经执行过的状态上：第一处修正改变路线之后，后面的修正就对不上新的状态了。}
+\begin{DV}
+\item 需要两次以上交接的 case，最优路线和执行路线在多步上都不同，而逐人修正每轮实际上只修好一步。
+\item 命题~\ref{prop:depth}：每轮至多写入 $m$ 条边时，修复至少需要 $\lceil D/m\rceil$ 轮。\Nb{budget_execs} 次执行只有 2 轮修复，所以 $m=1$ 时，缺 3 条以上最优边的 case 修不完。
+\item 多步计划一次给出整条后缀；计划正确时，一轮就能修好（定理~\ref{thm:oneround}）。
+\item 动机实验（探针 A）：\Nb{prA_cases} 个多次交接 case 中，\Nb{prA_cases_optplan} 个至少得到一条最优计划。
+\end{DV}
+\EV{\ex{f1}；命题~\ref{prop:depth}、定理~\ref{thm:oneround}。}
+
+\PSub{5.3　组件 B：价值认证探索}
+\PH{5.7}{上界、下界与证书}{约 130 字}
+\TS{组件 B 为每个状态维护“到目标还要几步”的上下界；上下界相等，就得到证书。}
+\begin{DV}
+\item \textbf{上界} $U_t(s)$：记忆中从 $s$ 到目标的最短路线长度。在 \ref{as:sound} 下，这是一条真实可走的路线。
+\item \textbf{下界} $L_t(s)$：起点的可采纳下界（标注的最优步数）沿记忆边传播得到。若 $u$ 到 $s$ 有 $k$ 步，则 $\dstar(s)\ge\dstar(u)-k$。
+\item \textbf{已认证集合} $\cC_t=\{s:U_t(s)=L_t(s)\}$。
+\item 证书一旦成立，就等于 Bellman 最优值，并且永久有效（定理~\ref{thm:cert}）。
+\end{DV}
+\EV{定义~\ref{def:lb}、引理~\ref{lem:ub}--\ref{lem:lb}、定理~\ref{thm:cert}。}
+
+\PH{5.8}{证书从哪里来}{约 120 字}
+\TS{在实现中，证书来自真实执行：一个 case 以标注的最优步数完成时，它路线上的每个状态都得到认证。}
+\begin{DV}
+\item 推论~\ref{cor:exec}：一次真实执行恰好用了 $\ell(s_0)$ 步时，路线上第 $k$ 个状态的最优剩余步数就是 $\ell-k$。这不依赖 LLM 的预测。
+\item 实现中，把记忆里的贪心路线写入证书表。
+\item 证书跨 case 保留：记忆图是共享的，后面的 case 经过这些状态时直接受益。
+\item 认证本身不调用 LLM。
+\end{DV}
+\EV{第一次运行累计 \Nb{v5c_certs} 条证书，覆盖最终记忆中 \Nb{v5c_certshare} 的状态 \ex{d4}。}
+
+\PH{5.9}{关闭已认证的状态（算法 3）}{约 130 字}
+\TS{每次刷新临时树时，已认证的状态都被关闭，不再在它上面调用 LLM。}
+\begin{DV}
+\item 删除它的虚拟子节点，并标记“动作已穷尽”。这正是定理~\ref{thm:ucb} 中缺少的停止信号。
+\item 如果它在临时树中没有其他子节点，就把记忆中长度等于证书的路线接入临时树，沿途的状态一并认证。
+\item 定理~\ref{thm:prune}：这样剪枝，不会让任何状态能找到的最短路线变长。
+\item 省下的预算留给尚未解决的状态，以及组件 A 的修正。
+\end{DV}
+\EV{第一次运行删去 \Nb{v5c_vremoved} 个虚拟子节点，接入 \Nb{v5c_spliced} 条记忆边 \ex{d4}；算法 3。}
+
+\PH{5.10}{下界从哪里来}{约 120 字}
+\TS{认证需要一个可采纳的下界。基准中我们用标注的最优步数，但也可以不用标注。}
+\begin{DV}
+\item 实现框架原本就用标注的最优步数判断“已经最优，停止搜索”，所以组件 B 没有引入新的监督。
+\item 一般情形只需要一个可采纳的启发式 $h\le\dstar$。
+\item 命题~\ref{prop:pdb}：Sort 上的两两模式数据库下界是可采纳的；离线评估中，可认证的状态约为标注版的 \Nb{pdb_share}，没有错误（§7.9）。
+\item 下界越紧，认证越早。下界为 0 时，组件 B 退化为只在目标处认证，也就是不剪枝。
+\end{DV}
+\EV{\ex{f15}；表 10。}
+
+\PSub{5.4　完整算法与开销}
+\PH{5.11}{算法 1}{约 120 字}
+\TS{算法 1 给出 \Csq 处理一个 case 的完整流程；两个组件各只插入两三行。}
+\begin{DV}
+\item 每次执行前刷新临时树并剪枝；第一轮想象之前，先验证尚未处理的修正计划。
+\item UCB 展开时，优先尝试由逐人修正拼成的联合动作。
+\item 执行后调用评审；若以最优步数完成，则认证。
+\item \textbf{额外开销}：
+  \begin{itemize}
+  \item 每次执行一次评审调用；
+  \item 计划中每个新步两次验证调用；
+  \item 认证不调用 LLM。
+  \end{itemize}
+  净效果是总调用减少 \Nb{v5c2_save_base}--\Nb{v5c_save_base}（§7.2）。
+\end{DV}
+\EV{算法 1。}
+
+\PSub{5.5　一个例子}
+\PH{5.12}{case 25：两个组件如何配合}{约 150 字}
+\TS{图 4 用 4 步难度的 case 25 展示两个组件如何配合。}
+\begin{DV}
+\item 首次执行用了 \Nb{ex_first_len} 步：对话没有想到同一步交接。
+\item 评审把两次同一步交接合进一条 \Nb{ex_final_len} 步的计划，其中 \Nb{ex_known} 步记忆中已有，\Nb{ex_new} 步是新验证的转移。
+\item 价值迭代采纳这条计划，第二次执行 \Nb{ex_final_len} 步完成。路线上的状态被认证：新增 \Nb{ex_cert_new} 个，另有 \Nb{ex_cert_old} 个此前已认证。
+\item 同一个 case 上：
+  \begin{itemize}
+  \item 逐人修正与 +多步修正分别用了 \Nb{ex_calls_L4} 和 \Nb{ex_calls_v5} 次调用，并撞上上限；
+  \item \Csq 两次运行只用了 \Nb{ex_calls_v5c} 和 \Nb{ex_calls_v5c2} 次。
+  \end{itemize}
+\end{DV}
+\EV{图 4、图 6（上下界随步骤变化）；\ex{c10}\ex{d4}。}
+\gaps{\todo{附录 B 给出评审提示与回复格式的全文（代码中已有，需整理）；图 4、图 6 需从方法页转成 TikZ。}}

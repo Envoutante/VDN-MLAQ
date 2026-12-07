@@ -1,0 +1,107 @@
+\begin{thebibliography}{20}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[mla()]{mlaq}
+{MLAQ}：在 {LLM} 想象的记忆图上做多智能体 {Q} 学习.
+\newblock 待核实：作者、标题与出处.
+
+\bibitem[lan()]{langmarl}
+{LangMARL}：语言形式的多智能体信用分配.
+\newblock GitHub: DaRL-GenAI/LangMARL.
+\newblock 待核实：论文作者、标题与出处.
+
+\bibitem[Brooks et~al.(2023)Brooks, Walls, Lewis, and Singh]{brooks2023icpi}
+Ethan Brooks, Logan Walls, Richard~L. Lewis, and Satinder Singh.
+\newblock Large language models can implement policy iteration.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2023.
+
+\bibitem[Lin et~al.(2025)Lin, Tang, Yao, Yin, Hu, Sun, and Chang]{lin2025qlass}
+Zongyu Lin, Yao Tang, Xingcheng Yao, Da~Yin, Ziniu Hu, Yizhou Sun, and Kai-Wei Chang.
+\newblock {QLASS}: Boosting language agent inference via {Q}-guided stepwise search.
+\newblock In \emph{Proceedings of the 42nd International Conference on Machine Learning (ICML)}, 2025.
+
+\bibitem[Zhai et~al.(2024)Zhai, Yang, Xu, Feng, Yang, Ding, and Wang]{zhai2024steplevelq}
+Yuanzhao Zhai, Tingkai Yang, Kele Xu, Dawei Feng, Cheng Yang, Bo~Ding, and Huaimin Wang.
+\newblock Enhancing decision-making for {LLM} agents via step-level {Q}-value models.
+\newblock arXiv:2409.09345, 2024.
+
+\bibitem[Shinn et~al.(2023)Shinn, Cassano, Gopinath, Narasimhan, and Yao]{shinn2023reflexion}
+Noah Shinn, Federico Cassano, Ashwin Gopinath, Karthik Narasimhan, and Shunyu Yao.
+\newblock Reflexion: Language agents with verbal reinforcement learning.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2023.
+
+\bibitem[Sunehag et~al.(2018)Sunehag, Lever, Gruslys, Czarnecki, Zambaldi, Jaderberg, Lanctot, Sonnerat, Leibo, Tuyls, and Graepel]{sunehag2018vdn}
+Peter Sunehag, Guy Lever, Audrunas Gruslys, Wojciech~Marian Czarnecki, Vinicius Zambaldi, Max Jaderberg, Marc Lanctot, Nicolas Sonnerat, Joel~Z. Leibo, Karl Tuyls, and Thore Graepel.
+\newblock Value-decomposition networks for cooperative multi-agent learning based on team reward.
+\newblock In \emph{Proceedings of the 17th International Conference on Autonomous Agents and MultiAgent Systems (AAMAS)}, 2018.
+
+\bibitem[Rashid et~al.(2018)Rashid, Samvelyan, Schroeder~de Witt, Farquhar, Foerster, and Whiteson]{rashid2018qmix}
+Tabish Rashid, Mikayel Samvelyan, Christian Schroeder~de Witt, Gregory Farquhar, Jakob Foerster, and Shimon Whiteson.
+\newblock {QMIX}: Monotonic value function factorisation for deep multi-agent reinforcement learning.
+\newblock In \emph{Proceedings of the 35th International Conference on Machine Learning (ICML)}, 2018.
+
+\bibitem[Foerster et~al.(2018)Foerster, Farquhar, Afouras, Nardelli, and Whiteson]{foerster2018coma}
+Jakob Foerster, Gregory Farquhar, Triantafyllos Afouras, Nantas Nardelli, and Shimon Whiteson.
+\newblock Counterfactual multi-agent policy gradients.
+\newblock In \emph{Proceedings of the AAAI Conference on Artificial Intelligence}, 2018.
+
+\bibitem[Auer et~al.(2002)Auer, Cesa-Bianchi, and Fischer]{auer2002ucb}
+Peter Auer, Nicol{\`o} Cesa-Bianchi, and Paul Fischer.
+\newblock Finite-time analysis of the multiarmed bandit problem.
+\newblock \emph{Machine Learning}, 47\penalty0 (2--3):\penalty0 235--256, 2002.
+
+\bibitem[Kocsis and Szepesv{\'a}ri(2006)]{kocsis2006uct}
+Levente Kocsis and Csaba Szepesv{\'a}ri.
+\newblock Bandit based {Monte-Carlo} planning.
+\newblock In \emph{Proceedings of the 17th European Conference on Machine Learning (ECML)}, 2006.
+
+\bibitem[Bonet and Geffner(2003)]{bonet2003lrtdp}
+Blai Bonet and H{\'e}ctor Geffner.
+\newblock Labeled {RTDP}: Improving the convergence of real-time dynamic programming.
+\newblock In \emph{Proceedings of the 13th International Conference on Automated Planning and Scheduling (ICAPS)}, 2003.
+
+\bibitem[McMahan et~al.(2005)McMahan, Likhachev, and Gordon]{mcmahan2005brtdp}
+H.~Brendan McMahan, Maxim Likhachev, and Geoffrey~J. Gordon.
+\newblock Bounded real-time dynamic programming: {RTDP} with monotone upper bounds and performance guarantees.
+\newblock In \emph{Proceedings of the 22nd International Conference on Machine Learning (ICML)}, 2005.
+
+\bibitem[Winands et~al.(2008)Winands, Bj{\"o}rnsson, and Saito]{winands2008mctssolver}
+Mark H.~M. Winands, Yngvi Bj{\"o}rnsson, and Jahn-Takeshi Saito.
+\newblock {Monte-Carlo} tree search solver.
+\newblock In \emph{Computers and Games (CG 2008)}, volume 5131 of \emph{Lecture Notes in Computer Science}, 2008.
+
+\bibitem[Hart et~al.(1968)Hart, Nilsson, and Raphael]{hart1968astar}
+Peter~E. Hart, Nils~J. Nilsson, and Bertram Raphael.
+\newblock A formal basis for the heuristic determination of minimum cost paths.
+\newblock \emph{IEEE Transactions on Systems Science and Cybernetics}, 4\penalty0 (2):\penalty0 100--107, 1968.
+
+\bibitem[Culberson and Schaeffer(1998)]{culberson1998pdb}
+Joseph~C. Culberson and Jonathan Schaeffer.
+\newblock Pattern databases.
+\newblock \emph{Computational Intelligence}, 14\penalty0 (3):\penalty0 318--334, 1998.
+
+\bibitem[Li et~al.(2026)Li, Lin, Deng, Zhang, He, Ji, Cao, and Hooi]{li2026jitrl}
+Yibo Li, Zijie Lin, Ailin Deng, Xuan Zhang, Yufei He, Shuo Ji, Tri Cao, and Bryan Hooi.
+\newblock Just-in-time reinforcement learning: Continual learning in {LLM} agents without gradient updates.
+\newblock In \emph{Proceedings of the 43rd International Conference on Machine Learning (ICML)}, 2026.
+
+\bibitem[Song et~al.(2026)Song, Moeini, Wang, Gong, Chandra, Zhang, and Qi]{song2026rewardenough}
+Kefan Song, Amir Moeini, Peng Wang, Lei Gong, Rohan Chandra, Shangtong Zhang, and Yanjun Qi.
+\newblock Reward is enough: {LLMs} are in-context reinforcement learners.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}, 2026.
+
+\bibitem[Stechly et~al.(2024)Stechly, Valmeekam, and Kambhampati]{stechly2024selfverification}
+Kaya Stechly, Karthik Valmeekam, and Subbarao Kambhampati.
+\newblock On the self-verification limitations of large language models on reasoning and planning tasks, 2024.
+\newblock 待核实：发表会议与年份.
+
+\bibitem[Mandi et~al.(2024)Mandi, Jain, and Song]{mandi2024roco}
+Zhao Mandi, Shreeya Jain, and Shuran Song.
+\newblock {RoCo}: Dialectic multi-robot collaboration with large language models.
+\newblock In \emph{IEEE International Conference on Robotics and Automation (ICRA)}, 2024.
+
+\end{thebibliography}

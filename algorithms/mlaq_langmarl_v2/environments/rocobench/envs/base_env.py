@@ -370,6 +370,8 @@ class MujocoSimEnv:
         return True
 
     def export_render_to_video(self, output_name="task_video", out_type="gif", fps=20, concat=True, video_duration=0):
+        if not getattr(self, "record_video", True):
+            return
         render_steps = len(self.render_buffers[self.render_cameras[0]])
         assert render_steps > 0 and all([len(self.render_buffers[cam]) == render_steps for cam in self.render_cameras]), \
             "Render buffers are not all the same length, got lengths: {}".format(
@@ -421,6 +423,8 @@ class MujocoSimEnv:
         return img_arr
 
     def render_all_cameras(self, save_img=False, output_name="render.jpg", show=False):
+        if not getattr(self, "record_video", True) and not (save_img or show):
+            return None  # --no_video：回放画面只用于视频，不影响物理状态
         imgs = []
         for cam_id in self.render_cameras:
             img_arr = self.render_camera(cam_id, height=self.image_hw[0], width=self.image_hw[1])

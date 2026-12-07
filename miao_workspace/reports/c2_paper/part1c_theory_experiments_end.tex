@@ -1,0 +1,416 @@
+% 第一部分（下）：理论、实验、讨论与局限、结论、附录规划。由 c2_outline.tex \input。
+
+% ======================================================================
+\PSec{论文第 6 节　理论}
+\secgoal{证明新形式重新满足 Bellman 原则。正文只给陈述和直观，证明放在附录 A（即本大纲第二部分）。}
+{约 1.0 页，9 段，分 3 小节。}
+{证书正确且永久；剪枝无损；修正不倒退；正确的多步计划一轮修好；两个组件互补；组件 B 可以不用标注。}
+
+\PH{6.1}{本节路线图}{约 80 字}
+\TS{本节证明：在 \ref{as:det}--\ref{as:lb} 下，\Csq 的两个新形式重新满足 Bellman 原则，并且恰好弥补第 4 节的两类失败。}
+\begin{DV}
+\item 三组结论：证书（§6.1）、修正（§6.2）、互补与推广（§6.3）。
+\item 每组结论对应一条设计要求：证书与剪枝对应 R3，修正的保证对应 R1、R2。
+\end{DV}
+
+\PSub{6.1　证书}
+\PH{6.2}{上下界与证书的正确性}{约 130 字}
+\TS{上界只降不升，下界只升不降；两者相等时，就是 Bellman 最优值。}
+\begin{DV}
+\item 引理~\ref{lem:ub}：$U_t\ge\dstar$，并随记忆增长单调不增。
+\item 引理~\ref{lem:lb}：$L_t\le\dstar$，并单调不减。
+\item 定理~\ref{thm:cert}：若 $s\in\cC_t$，则 $U_t(s)=\dstar(s)$；贪心执行恰好用 $\dstar(s)$ 步到达目标；此后 $s$ 永远保持认证。
+\item 含义：证书是永久的。一个状态一旦关闭，以后任何 case 都不需要再在它上面探索。
+\end{DV}
+
+\PH{6.3}{由执行得到的证书不依赖 LLM 的预测}{约 100 字}
+\TS{由真实执行得到的证书，甚至不需要假设 \ref{as:sound}。}
+\begin{DV}
+\item 推论~\ref{cor:exec}：真实执行恰好用 $\ell(s_0)$ 步时，路线上第 $k$ 个状态的最优剩余步数是 $\ell-k$。
+\item 证明只用到确定性和下界。
+\item 意义：即使预测器偶尔出错，证书仍然正确。实测 \Nb{chk_certs_all} 条证书全部与 BFS 一致。
+\end{DV}
+\EV{\ex{f13}。}
+
+\PH{6.4}{剪枝无损}{约 120 字}
+\TS{在已认证的状态上停止调用 LLM，不会让任何状态能找到的最短路线变长。}
+\begin{DV}
+\item 定理~\ref{thm:prune}：删去从已认证状态出发的任何新边，所有状态到目标的最短距离不变。
+\item 证明思路：最短路第一次进入已认证状态以后，可以换成记忆中那条最优路线。
+\item 与定理~\ref{thm:ucb} 合起来：停止探索既是必要的（否则预算无界地泄漏），又是无损的。
+\end{DV}
+
+\PSub{6.2　修正}
+\PH{6.5}{突破支撑限制}{约 130 字}
+\TS{编译后的修正绕过提议者，因而可以突破定理 1 的支撑限制。}
+\begin{DV}
+\item 命题~\ref{prop:compile}：如果修正是真实转移、被算法 2 处理，且验证器在它上面完备，它就以概率 1 进入记忆，与 $\pi$ 无关。
+\item 推论~\ref{cor:break}：若评审每次至少以概率 $\eta$ 在割集上给出最优修正，$R$ 次评审后，记忆含有最优边的概率至少为 $1-(1-\eta)^R$。
+\item 与定理~\ref{thm:support} 对照：成功概率由上界 $K\varepsilon$ 变为下界 $1-(1-\eta)^R$。关键在于经验上 $\eta$ 远大于 $\varepsilon$：按建议拼出的动作 \Nb{must_L4_advice} 是交接，而对话提议只有 \Nb{must_L4_dialog}。
+\end{DV}
+\EV{\ex{f6}。}
+
+\PH{6.6}{修正不倒退}{约 120 字}
+\TS{是否采用修正由价值迭代决定，所以修正不会让执行变差。}
+\begin{DV}
+\item 加入经过验证的边，不会让任何状态的 $U$ 变大。
+\item 贪心执行的长度等于 $U_t(s_0)$，因此各次执行的路线长度单调不增。
+\item $U_t(s_0)$ 至多严格下降 $U-\dstar$ 次。
+\item 它不保证收敛到最优：那还需要评审给出最优路线上的转移（下一段）。
+\end{DV}
+\EV{定理~\ref{thm:mono}。}
+
+\PH{6.7}{一轮修复与修复深度}{约 130 字}
+\TS{多步计划的价值在于修复深度：一条正确的计划，可以在一轮内修好整条后缀。}
+\begin{DV}
+\item 定理~\ref{thm:oneround}：若评审从执行前缀上的状态 $s_j$ 给出一条长为 $\dstar(s_j)\le8$ 的真实路线，且 $j+\dstar(s_j)=\dstar(s_0)$，那么下一次执行就是最优的。
+\item 命题~\ref{prop:depth}：每轮至多写入 $m$ 条边时，至少需要 $\lceil D/m\rceil$ 轮修复，而 $E$ 次执行只有 $E-1$ 轮。
+\item 二者合起来解释了：逐人修正在多次交接的 case 上不够，多步计划够（数据见 §7.7）。
+\end{DV}
+
+\PSub{6.3　互补与推广}
+\PH{6.8}{乘法模型}{约 100 字}
+\TS{一个风格化的乘法模型，可以解释两个组件为什么互补。}
+\begin{DV}
+\item 修好一个失败的 case 需要两个条件：有正确的修正（概率 $p$），且有足够的预算去验证并执行它（概率 $q$）。
+\item 组件 A 提高 $p$，组件 B 提高 $q$。联合增益等于各自增益之和，再加一个为正的交互项 $(p'-p)(q'-q)$。
+\item 这个模型只预测交互项为正，不预测它的大小。§7.6 观察到的交互项为 +\Nb{inter1} 和 +\Nb{inter2}。
+\end{DV}
+\EV{命题~\ref{prop:mult}。}
+
+\PH{6.9}{不用标注的下界与理论的边界}{约 130 字}
+\TS{最后，组件 B 并不依赖标注；理论与实现之间的差距也可以明确列出。}
+\begin{DV}
+\item 命题~\ref{prop:pdb}：投影到方块子集的模式数据库给出可采纳的下界，前面的结论在 $h=h_{\mathrm{PDB}}$ 下全部成立。
+\item 注~2，$\varepsilon$-认证：若 $U-L\le\varepsilon$，记忆中的路线至多比最优多 $\varepsilon$ 步。
+\item 注~3：
+  \begin{itemize}
+  \item 验证器不完备，只会让修正较少进入记忆。它不影响定理~\ref{thm:cert}、\ref{thm:prune}、\ref{thm:mono} 的正确性，但会削弱推论~\ref{cor:break} 和定理~\ref{thm:oneround} 的前提。
+  \item \ref{as:det} 在随机环境中需要换成概率版本。
+  \end{itemize}
+\end{DV}
+
+% ======================================================================
+\PSec{论文第 7 节　实验}
+\secgoal{用逐 case 配对的完整实验回答五个问题：
+\begin{enumerate}[label=Q\arabic*,leftmargin=2.6em,itemsep=0pt,topsep=1pt]
+\item \Csq 是否优于基线和两条路线的代表？
+\item 每一步重新设计各贡献多少？
+\item 第 4 节的两个困境是否真的发生，又是否被两个组件消除？
+\item 两个组件是否互补？提升出现在哪里？
+\item 理论假设是否成立？结果是否来自提示措辞或标注？能否推广到开发中没有用过的 case？
+\end{enumerate}}
+{约 2.5 页，17 段，分 9 小节；表 4--10，图 1、5、7、8。}
+{\Csq 在更少的调用下解出最多的 case；原样移植无效；“编译为验证动作”这一处改动就带来显著提升；两个组件缺一不可；理论假设在数据上成立。}
+
+\PSub{7.1　实验设置}
+\PH{7.1}{任务、模型与预算}{约 120 字}
+\TS{所有完整实验都在 Sort 的 \Nb{n_cases} 个 case 上进行：从空记忆开始，按难度顺序运行。}
+\begin{DV}
+\item 记忆跨 case 累积。这是实现框架的原有设定，也让证书可以复用。Sort 只有 \Nb{lib_states} 个状态，各次运行结束时记忆覆盖其中 \Nb{mem_cover_lo}--\Nb{mem_cover_hi}（第 8 节讨论其影响）。
+\item 口径：每个难度取用例库中的前 \Nb{lib_cap} 个，共 \Nb{n_cases} 个，全部开发都只用这些 case；另 \Nb{lib_untested} 个非目标起点在方法确定后补测（§7.10）。
+\item 所有角色使用同一个 LLM：\Nb{llm}，推理强度 low。
+\item 预算同 §3.3；不生成回放视频。
+\item 全部实验累计 API 花费 \$\Nb{spend_total}（附录 F）。
+\end{DV}
+\EV{\ex{a1}。}
+
+\PH{7.2}{对比的配置}{约 150 字}
+\TS{我们比较九个配置（共十次完整实验，\Csq 运行两次）；除公平基线外，它们沿两条路线排成一个阶梯，相邻两级只差一处改动。}
+\begin{DV}
+\item 基线：MLAQ；公平基线：只改正对话提示中一条与环境不一致的规则（§7.9）。
+\item 数值路线：VDN 值分解；值分解修复版（个体探索 + 联合价值选路）。
+\item 语言路线：
+  \begin{itemize}
+  \item LangMARL 式评审：建议写进提示，并据此定向展开；
+  \item 逐人修正：唯一的改动是把建议编译为经过验证的动作。
+  \end{itemize}
+\item \Csq 的消融：
+  \begin{itemize}
+  \item +多步修正：只有组件 A；
+  \item +认证：逐人修正加组件 B；
+  \item \Csq：两个组件都有，独立运行两次。
+  \end{itemize}
+\end{DV}
+\EV{附录~\ref{app:codes}（代号对照）；\ex{b8}\ex{b10}\ex{c7}\ex{c9}\ex{c12}\ex{d3}\ex{d4}\ex{d5}。}
+
+\PH{7.3}{指标与统计}{约 120 字}
+\TS{主指标是最终达到最优步数的 case 数；统计检验用逐 case 配对的符号检验。}
+\begin{DV}
+\item 首次最优：第一次执行就达到最优。最终最优：在 \Nb{budget_execs} 次执行之内达到最优。
+\item 按最少交接次数（0 次、1 次、至少 2 次）分组。分组由精确 BFS 得到。
+\item 成本：LLM 调用次数、输入与输出 token、撞上限的次数。
+\item 符号检验只计只有一方做到的 case，报告双侧 $p$ 值。
+\end{DV}
+\EV{\ex{f10}。}
+
+\PSub{7.2　主结果}
+\PH{7.4}{表 6}{约 130 字}
+\TS{\Csq 两次运行的最终最优分别为 \Nb{v5c_final}/\allowbreak\Nb{n_cases} 和 \Nb{v5c2_final}/\allowbreak\Nb{n_cases}，是所有配置中最高的。}
+\begin{DV}
+\item 基线 \Nb{base_final}；只用一个组件的配置最高 \Nb{v5_final}。
+\item 至少交接两次的 case：\Csq \Nb{v5c_h2}/\allowbreak\Nb{n_h2} 和 \Nb{v5c2_h2}/\allowbreak\Nb{n_h2}，基线 \Nb{base_h2}，公平基线 \Nb{fb_h2}。
+\item 公平基线 \Nb{fb_final}；\Csq 对它 \Nb{pw_v5c_fb}:\Nb{pl_v5c_fb} 和 \Nb{pw_v5c2_fb}:\Nb{pl_v5c2_fb}（\Nb{pp_v5c_fb}），没有输掉任何 case。
+\item 各配置的首次最优相近（\Nb{vdn4_first}--\Nb{v5c2_first}）。提升几乎全部来自之后几次执行中的修复，这与方法的设计一致。
+\end{DV}
+\EV{表 6；\ex{d4}\ex{d5}。}
+
+\PH{7.5}{配对检验与重复}{约 120 字}
+\TS{在逐 case 配对检验中，\Csq 对其他配置几乎没有输掉的 case。}
+\begin{DV}
+\item 第一次和第二次运行的配对结果：
+  \begin{itemize}
+  \item 对基线：\Nb{pair_v5c_base}、\Nb{pair_v5c2_base}；
+  \item 对逐人修正：\Nb{pair_v5c_L4}、\Nb{pair_v5c2_L4}；
+  \item 对 +多步修正：\Nb{pair_v5c_v5}、\Nb{pair_v5c2_v5}；
+  \item 对 +认证：\Nb{pair_v5c_L4c}、\Nb{pair_v5c2_L4c}。
+  \end{itemize}
+  所有比较中只输掉 1 个 case。
+\item 两次运行之间为 \Nb{pair_v5c2_v5c}（\Nb{pp_v5c2_v5c}），差异在噪声范围内。
+\item 噪声底：基线从同一快照热启动重跑，结果为 \Nb{ws_rep_f} 对 \Nb{ws_rep_rf}（\Nb{ws_rep_w}:\Nb{ws_rep_l}）。
+\end{DV}
+\EV{配对检验全表放附录 C；\ex{a3}\ex{d4}\ex{d5}。}
+
+\PH{7.6}{成本}{约 100 字}
+\TS{这些提升是在更少的 LLM 调用下取得的。}
+\begin{DV}
+\item \Csq 调用 \Nb{v5c_callsfmt} 和 \Nb{v5c2_callsfmt} 次，基线 \Nb{base_callsfmt} 次，分别少 \Nb{v5c_save_base} 和 \Nb{v5c2_save_base}；比公平基线（\Nb{fb_callsfmt}）少 \Nb{v5c_save_fb} 和 \Nb{v5c2_save_fb}。
+\item 与逐人修正相比，输入 token 少 \Nb{v5c_tokin_save} 和 \Nb{v5c2_tokin_save}，输出 token 少 \Nb{v5c_tokout_save} 和 \Nb{v5c2_tokout_save}。
+\item 数值路线反而更贵：值分解的调用多 \Nb{vdn4_calls_more} 和 \Nb{v7_calls_more}。
+\item 节省主要来自组件 B：单加认证就少 \Nb{L4c_save_L4}。
+\end{DV}
+\EV{表 6；\ex{d3}。}
+
+\PSub{7.3　从原样移植到重新设计}
+\PH{7.7}{数值路线：原样移植没有提升}{约 100 字}
+\TS{图 1 的阶梯从数值路线开始：把值分解原样移植过来，没有任何提升。}
+\begin{DV}
+\item 值分解：\Nb{vdn4_final}，对基线显著变差（\Nb{pp_vdn4_base}）。修复版：\Nb{v7_final}（\Nb{pp_v7_base}）。
+\item 这与命题~\ref{prop:joint} 一致：在同一份记忆上，值分解只能与联合价值打平；而 LLM 的提议并没有因此改变（§4.2）。
+\end{DV}
+\EV{图 1；\ex{b8}\ex{b10}。}
+
+\PH{7.8}{语言路线：逐级重新设计}{约 150 字}
+\TS{语言路线上，每一级重新设计都带来提升；而第一处显著的提升，来自把建议编译成经过验证的动作。}
+\begin{DV}
+\item LangMARL 式评审（建议写进提示）：\Nb{L3_final}，对基线 \Nb{pp_L3_base}。
+\item 唯一改动是把建议编译为验证动作：\Nb{L4_final}，对前一级 \Nb{pair_L4_L3}（\Nb{pp_L4_L3}）。这直接检验了“说了却没有做到”。
+\item 加多步修正：\Nb{v5_final}，对逐人修正 \Nb{pair_v5_L4}，不显著。
+\item 再加认证，即 \Csq：\Nb{v5c_final}/\allowbreak\Nb{v5c2_final}。
+\end{DV}
+\EV{图 1；\ex{c7}\ex{c9}\ex{c12}\ex{d4}\ex{d5}。}
+
+\PSub{7.4　说了却没有做到：漏斗}
+\PH{7.9}{表 4}{约 120 字}
+\TS{表 4 的漏斗说明了编译为什么有效：被执行的转移从 \Nb{f_v2_executed_edges} 次、\Nb{f_v3_executed_edges} 次提高到 \Nb{f_v4_executed_edges} 次。}
+\begin{DV}
+\item 三个版本从同一份基线记忆出发，在 4 步和 6 步难度上热启动。
+\item 只写进提示：\Nb{f_v2_added}$\to$\Nb{f_v2_prompt_uses}$\to$\Nb{f_v2_new_edges}$\to$\Nb{f_v2_executed_edges}。
+\item 定向展开：\Nb{f_v3_directed_expansions}$\to$\Nb{f_v3_new_edges}$\to$\Nb{f_v3_executed_edges}。
+\item 编译并验证：\Nb{f_v4_directed_expansions}$\to$\Nb{f_v4_new_edges}$\to$\Nb{f_v4_executed_edges}，被执行的转移是定向展开的 \Nb{f_v4_exec_ratio} 倍。
+\item 对应命题~\ref{prop:compile}：编译后的修正不再经过提议者。
+\end{DV}
+\EV{表 4；\ex{c5}\ex{c6}\ex{c8}\ex{f7}。}
+
+\PSub{7.5　预算泄漏与认证}
+\PH{7.10}{泄漏消失，撞上限的失败随之消失}{约 120 字}
+\TS{组件 B 消除了预算泄漏，撞上限导致的失败也随之消失。}
+\begin{DV}
+\item 表 5：不带认证的三个配置，有 \Nb{leak_L4}--\Nb{leak_base} 的 LLM 展开落在已解决的状态上。\Csq 按设计为 0；这一项只用来核对机制确实生效，不算实验结果。
+\item 撞上限：\Csq 第一次运行没有失败；第二次的失败中撞上限的为 \Nb{capfail_v5c2}。
+\item 在逐人修正上单加认证：调用少 \Nb{L4c_save_L4}，撞上限从 \Nb{L4_capraw} 降到 \Nb{L4c_capraw}。
+\end{DV}
+\EV{表 5；\ex{f9}\ex{d3}。}
+
+\PH{7.11}{证书的累积}{约 100 字}
+\TS{证书随 case 累积：越往后，越多的状态在进入时就已经解决。}
+\begin{DV}
+\item 第一次运行共 \Nb{v5c_certs} 条证书，覆盖最终记忆中 \Nb{v5c_certshare} 的状态；第二次为 \Nb{v5c2_certs} 条、\Nb{v5c2_certshare}。
+\item 删去 \Nb{v5c_vremoved} 个虚拟子节点，接入 \Nb{v5c_spliced} 条记忆边。
+\item 图 8：证书数随 case 顺序增长。图 7：各配置的累计调用曲线在中后段分开。
+\end{DV}
+\EV{图 7、图 8；\ex{d4}\ex{d5}。}
+\gaps{\todo{补一个统计：每个 case 起点“进入时已认证”的比例随难度的变化（数据已有，需写脚本）；图 7、图 8 从方法页转成 pgfplots。}}
+
+\PSub{7.6　\texorpdfstring{2$\times$2}{2×2} 消融}
+\PH{7.12}{两个组件互补}{约 130 字}
+\TS{2$\times$2 消融显示两个组件互补：单加任何一个都不显著，两个一起时显著。}
+\begin{DV}
+\item 以逐人修正（\Nb{L4_final}）为起点：
+  \begin{itemize}
+  \item 单加多步修正：\Nb{v5_final}（+\Nb{gain_A}，\Nb{pair_v5_L4}，\Nb{pp_v5_L4}）；
+  \item 单加认证：\Nb{L4c_final}（+\Nb{gain_B}，\Nb{pair_L4c_L4}，\Nb{pp_L4c_L4}）。
+  \end{itemize}
+\item 两个都加：\Nb{v5c_final}/\allowbreak\Nb{v5c2_final}（+\Nb{gain_AB1}/+\Nb{gain_AB2}，\Nb{pair_v5c_L4}、\Nb{pair_v5c2_L4}）。
+\item 交互项为 +\Nb{inter1}/+\Nb{inter2}，与命题~\ref{prop:mult} 的预测一致。图 5 中两条线不平行。
+\end{DV}
+\EV{表 7、图 5；\ex{c9}\ex{c12}\ex{d3}\ex{d4}\ex{d5}。}
+
+\PH{7.13}{互补的机制}{约 130 字}
+\TS{互补的原因，可以直接在失败的 case 上看到。}
+\begin{DV}
+\item 只加多步修正时，\Nb{mech_n} 个失败全部撞上上限，用了 \Nb{v5_fail_calls_lo}--\Nb{v5_fail_calls_hi} 次调用：修正有了，预算没了。
+\item \Csq 在这 \Nb{mech_n} 个 case 上分别解出 \Nb{mech_v5c_ok} 个和 \Nb{mech_v5c2_ok} 个，平均只用 \Nb{v5c_fail_calls_mean} 和 \Nb{v5c2_fail_calls_mean} 次调用。
+\item 只加认证时预算够了，但逐人修正修不完多次交接的 case：解出数仍是 \Nb{L4c_h2}/\allowbreak\Nb{n_h2}，与不加认证时相同。
+\item 这正是命题~\ref{prop:mult} 中 $p$ 与 $q$ 的分工。
+\end{DV}
+\EV{\ex{f16}\ex{d3}。}
+
+\PSub{7.7　提升出现在哪里}
+\PH{7.14}{按交接次数分组}{约 130 字}
+\TS{按最少交接次数分组后，需要多次交接的 case 最能区分各个配置。}
+\begin{DV}
+\item \textbf{不需要交接（\Nb{n_h0} 个）}：基线 \Nb{base_hg0}，公平基线 \Nb{fb_hg0}，\Csq \Nb{v5c_hg0}/\allowbreak\Nb{v5c2_hg0}。
+\item 公平基线在交接一次、至少两次的组上为 \Nb{fb_hg1}、\Nb{fb_hg2}。
+\item 注意：这一节的结论只在开发所用的 case 上成立；新 case 中至少交接两次的 \Nb{n47_hsize2} 个，\Csq 与公平基线相当（§7.10）。
+\item \textbf{交接一次（\Nb{n_h1} 个）}：基线 \Nb{base_hg1}，建议写进提示 \Nb{L3_hg1}，逐人修正起都是 \Nb{L4_hg1}。
+\item \textbf{至少交接两次（\Nb{n_h2} 个）}：
+  \begin{itemize}
+  \item 基线 \Nb{base_hg2}，建议写进提示 \Nb{L3_hg2}；
+  \item 逐人修正 \Nb{L4_hg2}，+认证 \Nb{L4c_hg2}；
+  \item +多步修正 \Nb{v5_hg2}；
+  \item \Csq \Nb{v5c_hg2}/\allowbreak\Nb{v5c2_hg2}。
+  \end{itemize}
+\item 多步计划解决“修什么”，认证解决“有没有预算去修”；在多次交接的 case 上，两者缺一不可。
+\end{DV}
+\EV{附表（按交接分组与按难度的全表）；\ex{f10}。}
+
+\PSub{7.8　理论假设的逐条检验}
+\PH{7.15}{表 8}{约 130 字}
+\TS{第 6 节的定理依赖的每条假设，我们都在六次完整运行的数据上逐条检验。}
+\begin{DV}
+\item \ref{as:det}：\Nb{chk_replay_total} 条执行轨迹用精确模拟器重放，全部一致。
+\item \ref{as:sound}：最终记忆共 \Nb{chk_edges_all} 条边，全部是真实转移，没有纠错或删除。
+\item \ref{as:lb}：标注最优步数在 \Nb{label_ok}/\allowbreak\Nb{n_cases} 个 case 上等于 BFS 最优。
+\item 证书：\Nb{chk_certs_ok}/\allowbreak\Nb{chk_certs_all} 条与 BFS 一致，并且恰好等于真实执行中的最优状态。
+\item 验证器不完备：\Nb{rej_n} 次否决中，\Nb{rej_false} 次误拒了合法动作（多为交接）。这会削弱推论~\ref{cor:break} 和定理~\ref{thm:oneround} 的前提，但不影响正确性。
+\end{DV}
+\EV{表 8；\ex{f8}\ex{f10}\ex{f11}\ex{f12}\ex{f13}。}
+
+\PSub{7.9　公平性与不用标注}
+\PH{7.16}{提示措辞的公平性对照}{约 150 字}
+\TS{为了排除提升来自提示措辞，我们做了两组公平性对照，并如实报告基线提示中的一处问题。}
+\begin{DV}
+\item \textbf{基线提示中的问题。}基线的对话提示有一条与环境不一致的规则：“目标面板必须为空”。这条规则会抑制交接。所有配置（包括 \Csq）沿用同一份对话提示。
+\item \textbf{改正这条规则后的基线}（4、5 步热启动，\Nb{fc_tipfix_n} 例）：
+  \begin{itemize}
+  \item 最终最优 \Nb{fc_tipfix_final} 对 \Nb{fc_tipfix_reffinal}（\Nb{fc_tipfix_w}:\Nb{fc_tipfix_l}）；
+  \item \Nb{fc_tipfix_nh} 个交接 case 中解出 \Nb{fc_tipfix_h} 个，原来为 \Nb{fc_tipfix_refh} 个；
+  \item 同一组 case 上，+多步修正解出 \Nb{fc_v5ws_h} 个。
+  \end{itemize}
+  结论：主表中基线的差距有一部分来自这条规则，但机制带来的提升更大。
+\item \textbf{删去评审提示中的交接规则}：逐人修正 \Nb{fc_nohint_final} 对 \Nb{fc_nohint_reffinal}，交接 case \Nb{fc_nohint_h} 对 \Nb{fc_nohint_refh}，没有变化。评审的作用并不来自“被告知规则”。
+\end{DV}
+\EV{表 9；\ex{e2}\ex{e3}\ex{c11}。}
+
+\PH{7.16b}{公平基线的完整实验（12/04 新增）}{约 150 字}
+\TS{改正这条规则后从空记忆跑完整实验，公平基线比基线好，但只补回 \Csq 与基线差距的一部分。}
+\begin{DV}
+\item 首优 \Nb{fb_first}、终优 \Nb{fb_final}；对基线 \Nb{pw_fb_base}:\Nb{pl_fb_base}（\Nb{pp_fb_base}）；多次交接 \Nb{fb_h2}/\allowbreak\Nb{n_h2}；调用少 \Nb{fb_save_base}；撞上限 \Nb{base_capraw} $\to$ \Nb{fb_capraw}。
+\item \Csq 对它 \Nb{pw_v5c_fb}:\Nb{pl_v5c_fb}、\Nb{pw_v5c2_fb}:\Nb{pl_v5c2_fb}（\Nb{pp_v5c_fb}）；首次最优相当（\Nb{pfw_v5c_fb}:\Nb{pfl_v5c_fb}、\Nb{pfw_v5c2_fb}:\Nb{pfl_v5c2_fb}）。
+\item 副作用：输给基线的 \Nb{pl_fb_base} 个 case（\Nb{fbreg_d}）全不需交接，各比最优多一步，调用 \Nb{fbreg_calls_lo}--\Nb{fbreg_calls_hi} 次（基线 \Nb{fbreg_basecalls_lo}--\Nb{fbreg_basecalls_hi} 次）。赢基线的 \Nb{pw_fb_base} 个中，不需交接、交接一次、至少两次分别 \Nb{fbwin_h0}、\Nb{fbwin_h1}、\Nb{fbwin_h2} 个。
+\item \Csq 对公平基线的胜例：\Nb{v5cfb_win_fbreg} 个是上述退步的 case，\Nb{v5cfb_win_h1} 个交接一次，\Nb{v5cfb_win_h2} 个至少交接两次（第二次运行 \Nb{v5c2fb_win_fbreg}、\Nb{v5c2fb_win_h1}、\Nb{v5c2fb_win_h2}）。
+\end{DV}
+\EV{表 6、表 9；\ex{e4}。}
+\gaps{\todo{诊断公平基线在不需要交接的 case 上退步的原因（第五部分 P0，只需分析日志）。}}
+
+\PH{7.17}{不用标注的下界（离线）}{约 100 字}
+\TS{最后，我们离线检验组件 B 是否离不开标注。}
+\begin{DV}
+\item 两两模式数据库在 \Nb{pdb_tight_total} 个状态中有 \Nb{pdb_tight_n} 个精确（\Nb{pdb_tight}）；简单松弛只有 \Nb{simple_tightpct}。
+\item 用它代替标注时，三次带认证运行的记忆中可认证的状态数为 \Nb{pdb_v5c_free}/\allowbreak\Nb{pdb_v5c2_free}/\allowbreak\Nb{pdb_L4c_free}（标注版为 \Nb{pdb_v5c_label}/\allowbreak\Nb{pdb_v5c2_label}/\allowbreak\Nb{pdb_L4c_label}），没有错误。
+\item 在线运行尚缺（第五部分 P1）。
+\end{DV}
+\EV{表 10；\ex{f14}\ex{f15}。正文篇幅紧张时可以移到附录。}
+
+\PSub{7.10　开发中没有用过的 case（12/04 新增）}
+\PH{7.18}{留出集上的结果}{约 200 字}
+\TS{在开发中没有用过的 \Nb{lib_untested} 个 case 上，\Csq 仍明显优于基线，对公平基线的优势变小且不显著；效率优势依然存在。}
+\begin{DV}
+\item 协议：每个难度从源完整实验跑完前 \Nb{lib_cap} 个 case 时的快照出发，跑完剩下的 case；后面的难度看不到它们。基线、公平基线、\Csq 两次各一次。
+\item 终优：基线 \Nb{n47_base_final}，公平基线 \Nb{n47_fb_final}，\Csq \Nb{n47_v5c_final}/\allowbreak\Nb{n47_v5c2_final}；\Csq 对基线 \Nb{pwn47_v5c_base}:\Nb{pln47_v5c_base}、\Nb{pwn47_v5c2_base}:\Nb{pln47_v5c2_base}（\Nb{ppn47_v5c_base}），对公平基线 \Nb{pwn47_v5c_fb}:\Nb{pln47_v5c_fb}（\Nb{ppn47_v5c_fb}）、\Nb{pwn47_v5c2_fb}:\Nb{pln47_v5c2_fb}（\Nb{ppn47_v5c2_fb}）。
+\item 调用：\Csq \Nb{n47_v5c_callsfmt}/\allowbreak\Nb{n47_v5c2_callsfmt}，公平基线 \Nb{n47_fb_callsfmt}，基线 \Nb{n47_base_callsfmt}；撞上限 0/0/\Nb{n47_fb_capraw}/\Nb{n47_base_capraw}。
+\item 多次交接：新 case 只有 \Nb{n47_hsize2} 个，\Csq \Nb{n47_v5c_hg2}/\allowbreak\Nb{n47_v5c2_hg2}，公平基线 \Nb{n47_fb_hg2}，公平基线在其中各有 \Nb{n47_fbover_v5c_h2} 个胜过 \Csq。正文据此收窄“\Csq 解决多次交接”的表述。
+\item 合并全部 \Nb{lib_nongoal} 个：\Nb{all_base_final}/\allowbreak\Nb{all_fb_final}/\allowbreak\Nb{all_v5c_final}/\allowbreak\Nb{all_v5c2_final}；\Csq 对公平基线 \Nb{pwall_v5c_fb}:\Nb{plall_v5c_fb}、\Nb{pwall_v5c2_fb}:\Nb{plall_v5c2_fb}（\Nb{ppall_v5c_fb}），调用少 \Nb{all_v5c2_save_fb}--\Nb{all_v5c_save_fb}。
+\end{DV}
+\EV{表 11；\ex{e5}\ex{e6}。}
+
+% ======================================================================
+\PSec{论文第 8 节　讨论与局限}
+\secgoal{说明哪些东西可以迁移，诚实列出局限，并把局限和补救计划对应起来。}
+{约 0.3 页，3 段。}
+{\Csq 的价值在于一个模板，而不是 Sort 上的具体规则；局限都是明确的，并且有可行的补救办法。}
+
+\PH{8.1}{可迁移的是模板}{约 100 字}
+\TS{\Csq 的要点不是 Sort 上的具体规则，而是一个模板：LLM 提出修正，验证把它编译成转移，Bellman 价值裁决，证书停止探索。}
+\begin{DV}
+\item 模板需要三样东西：可以验证的转移（检查器与预测器）、一个可采纳的下界、近似确定的环境。
+\item 许多 LLM 智能体任务的符号层满足这些条件，例如工具调用、网页操作、具身规划中的高层动作。这一点需要第二个环境来支撑。
+\item 随机环境需要概率版本的证书。
+\end{DV}
+\gaps{\todo{第二个环境（第五部分 P0）。}}
+
+\PH{8.2}{局限}{约 150 字}
+\TS{本文有以下局限，每条都有对应的补救计划。}
+\begin{DV}
+\item 只有一个任务。补救：第二个环境。
+\item 状态空间小（\Nb{lib_states} 个状态，记忆最终覆盖 \Nb{mem_cover_lo}--\Nb{mem_cover_hi}），开发只用了每个难度前 \Nb{lib_cap} 个。补测其余 \Nb{lib_untested} 个后，\Csq 对公平基线的优势不显著，多次交接上与公平基线相当（§7.10）。补救：在状态空间更大的第二个环境中报告终优、证书覆盖率与节省，专门检验多次交接。
+\item 公平基线在不需要交接的 case 上退步，原因未诊断；\Csq 本身用原提示，改正提示后的 \Csq 未测试。
+\item \Csq 只运行两次，其他配置各一次。补救：补充重复运行。
+\item 认证用到了标注；不用标注的版本只做了离线评估。补救：在线运行模式数据库版本。
+\item 验证器不完备，\Nb{rej_n} 次否决中有 \Nb{rej_false} 次误拒。补救：用环境的符号规则做检查器的消融。
+\item 缺少等预算对照。不过，只加多步修正时失败的 case 用了 \Nb{v5_fail_calls_lo}--\Nb{v5_fail_calls_hi} 次调用仍然撞上上限，而 \Csq 平均只用 \Nb{v5c_fail_calls_mean} 次，说明问题不只是预算多少。
+\end{DV}
+
+\PH{8.3}{对数值路线的再认识}{约 100 字}
+\TS{我们并不认为数值信用在 LLM-MARL 中没有用处。}
+\begin{DV}
+\item 定理~\ref{thm:support} 的前提是提议者被冻结。如果允许微调，值分解给出的信用可以变成训练信号。
+\item 在冻结条件下，数值价值最合适的角色是裁决和停止（组件 A 的取舍、组件 B 的证书），而不是生成候选。
+\item 由此得到“MARL 赋能 LLM”的一种分工：LLM 负责生成，MARL 负责评价与停止。
+\end{DV}
+
+% ======================================================================
+\PSec{论文第 9 节　结论}
+\secgoal{收束全文，回到研究方向。}{约 0.15 页，1 段。}{原则不变、形式重设，是 MARL 赋能冻结 LLM 智能体的一条可行路径。}
+
+\PH{9.1}{结论}{约 120 字}
+\TS{MARL 赋能 LLM 智能体，需要保留原则，重设形式。}
+\begin{DV}
+\item 回顾两个困境：数值信用推不动冻结的提议者，计数探索在开放动作空间里不会停止。
+\item 回顾两个组件：经验证的反事实修正，价值认证探索。
+\item 回顾理论保证和主要实验结果，各用一句话。
+\item 下一步：第二个环境，不用标注的在线认证，以及允许微调时数值信用与语言修正的结合。
+\end{DV}
+
+% ======================================================================
+\PSec{论文附录规划}
+\secgoal{放下正文放不下、但审稿人可能会查的内容。}{不限篇幅。}{每个正文论断都能在附录中找到完整证据。}
+\begin{itemize}[leftmargin=1.6em]
+\item \textbf{A　完整证明}： 引理 1--3，定理 1、3、4、5、7、8，命题 2、6、9、10、11 及推论（本大纲第二部分与附录~\ref{app:proofs}）。
+\item \textbf{B　实现细节}
+  \begin{itemize}
+  \item B.1 实现框架回顾：临时树、虚拟节点、预算；
+  \item B.2 评审提示与回复格式全文；
+  \item B.3 计划的解析与编译规则；
+  \item B.4 证书表的数据结构与跨 case 复用；
+  \item B.5 超参数表。
+  \end{itemize}
+\item \textbf{C　补充结果}
+  \begin{itemize}
+  \item C.1 按难度的最终最优；
+  \item C.2 按交接次数分组的全表与配对检验全表；
+  \item C.3 热启动实验（\ex{c5}\ex{c6}\ex{c8}\ex{c11}\ex{d1}\ex{d2}\ex{e1}）；
+  \item C.4 噪声底（\ex{a3}）；
+  \item C.5 另一个模型上的历史结果（\ex{a4}\ex{b2}\ex{c1}\ex{c2}，标注为记录）。
+  \end{itemize}
+\item \textbf{D　诊断与探针}
+  \begin{itemize}
+  \item 探针 A、B、C（\ex{f1}\ex{f2}\ex{f3}）；
+  \item 提议质量与建议质量（\ex{f4}\ex{f5}）；
+  \item 必须交接状态上的提议（\ex{f6}）；
+  \item 检查器否决复核（\ex{f8}）。
+  \end{itemize}
+\item \textbf{E　实验清单}：本大纲第三部分的精简版。
+\item \textbf{F　复现与成本}：脚本、数据目录、数字的生成方式；各实验的 API 花费。
+\end{itemize}

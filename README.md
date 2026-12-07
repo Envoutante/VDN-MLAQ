@@ -12,6 +12,18 @@
 | [vdn_mlaq_v2](algorithms/vdn_mlaq_v2/README.md) | v1 + 局部虚拟动作、个体 UCB 选人 | 8c3dcd9 的 VDN 分支 |
 | [vdn_mlaq_v3](algorithms/vdn_mlaq_v3/README.md) | v1 + 局部观测个体 Q 表，跨全局状态共享价值 | 由隔离后的 v1 派生，仅支持 sort_dialog |
 | [vdn_mlaq_v4](algorithms/vdn_mlaq_v4/README.md) | v2 + 固定队友比较个体动作，按历史改善率分配探索 | 由隔离后的 v2 派生 |
+| [vdn_mlaq_v5](algorithms/vdn_mlaq_v5/README.md) | v4 + 改善率按单人/两人组合汇总并跨状态共享，所有扩展排除已知动作 | 由 v4 派生（2026-11-25） |
+| [mlaq_langmarl_v3](algorithms/mlaq_langmarl_v3/README.md) | v2 + 评估超时 180 秒并重试、按建议定向扩展、排除已知动作 | 由 mlaq_langmarl_v2 派生（2026-11-25） |
+| [mlaq_exclude_known](algorithms/mlaq_exclude_known/README.md) | MLAQ 基线只加“扩展时排除已知动作”，消融对照 | 由 mlaq 派生（2026-11-25） |
+| [vdn_mlaq_v6](algorithms/vdn_mlaq_v6/README.md) | v4 + 有“同一步交接”机会时优先单独问那个人，提示中写明队友本步腾空/占用的面板 | 由 v4 派生（2026-11-25），不含 v5 改动 |
+| [mlaq_langmarl_v4](algorithms/mlaq_langmarl_v4/README.md) | v3 + 评审给出确切动作，按建议定向扩展时先直接验证建议的联合动作 | 由 mlaq_langmarl_v3 派生（2026-11-25） |
+| [vdn_mlaq_v7](algorithms/vdn_mlaq_v7/README.md) | v4 的个体探索不变；选路、路径判断与执行改回 MLAQ 联合状态价值（ΣQ_i 只做记录）；想象预算只数调用过 LLM 的轮 | 由 v4 派生（2026-11-26），不含 v5、v6 改动 |
+| [mlaq_cert](algorithms/mlaq_cert/README.md) | MLAQ 基线 + 价值认证的探索分配：已认证最优的状态不再调用 LLM，接入记忆中的最短路线 | 由 mlaq 派生（2026-11-27） |
+| [mlaq_langmarl_v4_cert](algorithms/mlaq_langmarl_v4_cert/README.md) | LangMARL v4 + 价值认证的探索分配 | 由 mlaq_langmarl_v4 派生（2026-11-27） |
+| [mlaq_langmarl_v5](algorithms/mlaq_langmarl_v5/README.md) | v4 + 评审给出多步修正路线，按预测状态逐步验证后写入记忆 | 由 mlaq_langmarl_v4 派生（2026-11-27） |
+| [mlaq_langmarl_v5_cert](algorithms/mlaq_langmarl_v5_cert/README.md) | 最终算法候选：v5 + 价值认证的探索分配（效率模块） | 由 mlaq_langmarl_v5 派生（2026-11-28） |
+| [mlaq_tipfix](algorithms/mlaq_tipfix/README.md) | 公平性对照：MLAQ 基线只把对话提示 Tip 1 改为与环境一致（目标面板可在同一步被别人腾空） | 由 mlaq 派生（2026-11-27） |
+| [mlaq_langmarl_v4_nohint](algorithms/mlaq_langmarl_v4_nohint/README.md) | 公平性对照：LangMARL v4 删去评审提示中的"同一步可腾空目标"一句 | 由 mlaq_langmarl_v4 派生（2026-11-27） |
 
 ```bash
 python algorithms/mlaq/run_benchmark.py --compare_q
