@@ -434,12 +434,18 @@ class LangTree:
         if not state_exist:
             raise ValueError('Target state does not exist in the tree')
 
-        for _ in range(loop):  # 迭代更新 loop 次
+        # 迭代到收敛。12/17 修复：原来固定迭代 loop 次，价值每轮只沿插入顺序回传一步，
+        # check_path_exist（loop=10）因此认不出超过 10 步的已知路线；已收敛时提前结束，短路线的结果不变。
+        for _ in range(max(loop, len(self.nodes))):
+            changed = False
             for node in self.nodes:
                 if node.state != target_state:
                     temp_value = node.compute_value()  # 计算每个节点的 value 值
-                    if temp_value is not None:
+                    if temp_value is not None and temp_value != node.value:
                         node.value = temp_value  # 更新每个节点的 value 值
+                        changed = True
+            if not changed:
+                break
 
         self.q_time['total'] += time.perf_counter() - _t0
         self.q_time['calls'] += 1

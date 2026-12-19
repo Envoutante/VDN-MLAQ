@@ -1045,6 +1045,7 @@ class DialogModelPrompter:
         # 循环尝试直至找到一个 ready_to_execute 的动作
         trial = 0
         ready_to_execute, failed = False, False
+        action, llm_plans = None, None  # 12/17 修复：首次尝试就终止决策时二者未赋值，原代码在返回处崩溃
         while not ready_to_execute:
             """
             --------------------------------------- 上一轮动作校验失败则尝试 LLM 想象探索 ---------------------------------------

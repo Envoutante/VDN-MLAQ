@@ -1,0 +1,79 @@
+{
+ "task": "mapf",
+ "map": "ring5",
+ "seed": 20261217,
+ "cases": [
+  {
+   "start": [
+    6,
+    9,
+    10,
+    7,
+    4
+   ],
+   "goal": [
+    9,
+    10,
+    4,
+    8,
+    1
+   ],
+   "optimal_steps": 8,
+   "needs_coordination": true
+  },
+  {
+   "start": [
+    10,
+    2,
+    4,
+    8,
+    5
+   ],
+   "goal": [
+    9,
+    10,
+    4,
+    8,
+    1
+   ],
+   "optimal_steps": 8,
+   "needs_coordination": true
+  },
+  {
+   "start": [
+    4,
+    3,
+    10,
+    7,
+    5
+   ],
+   "goal": [
+    9,
+    10,
+    4,
+    8,
+    1
+   ],
+   "optimal_steps": 8,
+   "needs_coordination": true
+  },
+  {
+   "start": [
+    9,
+    4,
+    1,
+    5,
+    3
+   ],
+   "goal": [
+    9,
+    10,
+    4,
+    8,
+    1
+   ],
+   "optimal_steps": 8,
+   "needs_coordination": true
+  }
+ ]
+}

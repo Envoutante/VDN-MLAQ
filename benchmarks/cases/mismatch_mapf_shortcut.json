@@ -1,0 +1,149 @@
+{
+ "task": "mapf",
+ "kind": "shortcut",
+ "map": "bays",
+ "change": "bays 图上 8-9 之间说明书没有通道、实际有",
+ "seed": 20261218,
+ "cases": [
+  {
+   "start": [
+    7,
+    9,
+    2
+   ],
+   "goal": [
+    7,
+    1,
+    4
+   ],
+   "optimal_steps": 4,
+   "stated_steps": 5
+  },
+  {
+   "start": [
+    8,
+    3,
+    2
+   ],
+   "goal": [
+    7,
+    1,
+    4
+   ],
+   "optimal_steps": 4,
+   "stated_steps": 6
+  },
+  {
+   "start": [
+    8,
+    5,
+    6
+   ],
+   "goal": [
+    7,
+    1,
+    4
+   ],
+   "optimal_steps": 4,
+   "stated_steps": 7
+  },
+  {
+   "start": [
+    8,
+    7,
+    1
+   ],
+   "goal": [
+    7,
+    1,
+    4
+   ],
+   "optimal_steps": 6,
+   "stated_steps": 8
+  },
+  {
+   "start": [
+    2,
+    7,
+    6
+   ],
+   "goal": [
+    7,
+    1,
+    4
+   ],
+   "optimal_steps": 6,
+   "stated_steps": 9
+  },
+  {
+   "start": [
+    8,
+    2,
+    3
+   ],
+   "goal": [
+    7,
+    1,
+    4
+   ],
+   "optimal_steps": 4,
+   "stated_steps": 5
+  },
+  {
+   "start": [
+    4,
+    9,
+    3
+   ],
+   "goal": [
+    7,
+    1,
+    4
+   ],
+   "optimal_steps": 4,
+   "stated_steps": 6
+  },
+  {
+   "start": [
+    3,
+    5,
+    9
+   ],
+   "goal": [
+    7,
+    1,
+    4
+   ],
+   "optimal_steps": 5,
+   "stated_steps": 7
+  },
+  {
+   "start": [
+    8,
+    9,
+    2
+   ],
+   "goal": [
+    7,
+    1,
+    4
+   ],
+   "optimal_steps": 5,
+   "stated_steps": 8
+  },
+  {
+   "start": [
+    8,
+    7,
+    5
+   ],
+   "goal": [
+    7,
+    1,
+    4
+   ],
+   "optimal_steps": 6,
+   "stated_steps": 9
+  }
+ ]
+}

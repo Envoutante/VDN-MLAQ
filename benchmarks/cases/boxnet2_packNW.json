@@ -1,0 +1,199 @@
+{
+ "task": "boxnet2",
+ "map": "packNW",
+ "seed": 20261217,
+ "cases": [
+  {
+   "start": [
+    2,
+    7,
+    3,
+    9
+   ],
+   "goal": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "optimal_steps": 3,
+   "needs_coordination": true
+  },
+  {
+   "start": [
+    4,
+    1,
+    7,
+    5
+   ],
+   "goal": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "optimal_steps": 3,
+   "needs_coordination": true
+  },
+  {
+   "start": [
+    3,
+    9,
+    5,
+    6
+   ],
+   "goal": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "optimal_steps": 3,
+   "needs_coordination": true
+  },
+  {
+   "start": [
+    3,
+    1,
+    7,
+    4
+   ],
+   "goal": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "optimal_steps": 3,
+   "needs_coordination": true
+  },
+  {
+   "start": [
+    2,
+    4,
+    5,
+    7
+   ],
+   "goal": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "optimal_steps": 3,
+   "needs_coordination": true
+  },
+  {
+   "start": [
+    9,
+    3,
+    4,
+    8
+   ],
+   "goal": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "optimal_steps": 3,
+   "needs_coordination": true
+  },
+  {
+   "start": [
+    7,
+    4,
+    5,
+    6
+   ],
+   "goal": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "optimal_steps": 4,
+   "needs_coordination": true
+  },
+  {
+   "start": [
+    4,
+    2,
+    5,
+    1
+   ],
+   "goal": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "optimal_steps": 4,
+   "needs_coordination": true
+  },
+  {
+   "start": [
+    6,
+    5,
+    2,
+    8
+   ],
+   "goal": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "optimal_steps": 4,
+   "needs_coordination": true
+  },
+  {
+   "start": [
+    8,
+    7,
+    9,
+    4
+   ],
+   "goal": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "optimal_steps": 4,
+   "needs_coordination": true
+  },
+  {
+   "start": [
+    6,
+    8,
+    1,
+    2
+   ],
+   "goal": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "optimal_steps": 4,
+   "needs_coordination": true
+  },
+  {
+   "start": [
+    6,
+    9,
+    3,
+    2
+   ],
+   "goal": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "optimal_steps": 4,
+   "needs_coordination": true
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "task": "mapf",
+ "map": "tee4",
+ "seed": 20261217,
+ "cases": [
+  {
+   "start": [
+    2,
+    3,
+    7,
+    1
+   ],
+   "goal": [
+    7,
+    1,
+    10,
+    4
+   ],
+   "optimal_steps": 10,
+   "needs_coordination": true
+  },
+  {
+   "start": [
+    4,
+    10,
+    7,
+    9
+   ],
+   "goal": [
+    7,
+    1,
+    10,
+    4
+   ],
+   "optimal_steps": 10,
+   "needs_coordination": true
+  },
+  {
+   "start": [
+    1,
+    4,
+    7,
+    9
+   ],
+   "goal": [
+    7,
+    1,
+    10,
+    4
+   ],
+   "optimal_steps": 10,
+   "needs_coordination": true
+  },
+  {
+   "start": [
+    1,
+    9,
+    5,
+    4
+   ],
+   "goal": [
+    7,
+    1,
+    10,
+    4
+   ],
+   "optimal_steps": 10,
+   "needs_coordination": true
+  }
+ ]
+}

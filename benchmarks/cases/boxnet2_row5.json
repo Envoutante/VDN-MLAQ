@@ -1,0 +1,151 @@
+{
+ "task": "boxnet2",
+ "map": "row5",
+ "seed": 20261217,
+ "cases": [
+  {
+   "start": [
+    6,
+    7,
+    3,
+    8,
+    5
+   ],
+   "goal": [
+    1,
+    5,
+    2,
+    6,
+    3
+   ],
+   "optimal_steps": 6,
+   "needs_coordination": true
+  },
+  {
+   "start": [
+    6,
+    4,
+    7,
+    2,
+    1
+   ],
+   "goal": [
+    1,
+    5,
+    2,
+    6,
+    3
+   ],
+   "optimal_steps": 6,
+   "needs_coordination": true
+  },
+  {
+   "start": [
+    7,
+    6,
+    3,
+    8,
+    5
+   ],
+   "goal": [
+    1,
+    5,
+    2,
+    6,
+    3
+   ],
+   "optimal_steps": 6,
+   "needs_coordination": true
+  },
+  {
+   "start": [
+    2,
+    5,
+    6,
+    8,
+    1
+   ],
+   "goal": [
+    1,
+    5,
+    2,
+    6,
+    3
+   ],
+   "optimal_steps": 6,
+   "needs_coordination": true
+  },
+  {
+   "start": [
+    4,
+    7,
+    3,
+    2,
+    1
+   ],
+   "goal": [
+    1,
+    5,
+    2,
+    6,
+    3
+   ],
+   "optimal_steps": 7,
+   "needs_coordination": true
+  },
+  {
+   "start": [
+    3,
+    4,
+    7,
+    8,
+    5
+   ],
+   "goal": [
+    1,
+    5,
+    2,
+    6,
+    3
+   ],
+   "optimal_steps": 7,
+   "needs_coordination": true
+  },
+  {
+   "start": [
+    8,
+    3,
+    6,
+    7,
+    1
+   ],
+   "goal": [
+    1,
+    5,
+    2,
+    6,
+    3
+   ],
+   "optimal_steps": 7,
+   "needs_coordination": true
+  },
+  {
+   "start": [
+    3,
+    7,
+    2,
+    6,
+    5
+   ],
+   "goal": [
+    1,
+    5,
+    2,
+    6,
+    3
+   ],
+   "optimal_steps": 7,
+   "needs_coordination": true
+  }
+ ]
+}

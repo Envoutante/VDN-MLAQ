@@ -4,6 +4,7 @@ MiniMax Token Plan 查询余量 + 反应式等待
 import os
 import re
 import time
+from urllib.parse import urlparse
 
 import requests
 
@@ -24,12 +25,20 @@ class LLMQuotaExceeded(Exception):
     """配额耗尽且无法靠等待区间重置恢复（周额度耗尽 / 余额不足）。"""
 
 
+def _endpoint_is_minimax():
+    """当前接口（run_MLAQ.py 写入的 OPENAI_API_BASE）是否就是 MiniMax。"""
+    return "minimax" in (urlparse(os.environ.get("OPENAI_API_BASE", "")).hostname or "")
+
+
 def query_minimax_quota(api_key=None, timeout=15):
     """查询 MiniMax 区间余量；成功返回 dict，失败返回 None（调用方应放行不阻塞）。
 
     返回: {'remaining_percent', 'status', 'remains_ms', 'weekly_remaining_percent'}
     """
-    api_key = api_key or os.environ.get("LLM_API_KEY", "")
+    if not api_key and _endpoint_is_minimax():
+        # LLM_API_KEY 是当前模型的 key，只有当前接口就是 MiniMax 时才能用来查询；
+        # 2026-12-17 前没有这个判断，其他厂商的 key 会在接口报错时发给 MiniMax。
+        api_key = os.environ.get("LLM_API_KEY", "")
     if not api_key:
         return None
     try:

@@ -1,0 +1,149 @@
+{
+ "task": "sort",
+ "kind": "blocked",
+ "map": "1",
+ "change": "Alice 实际够不到 1 号位置",
+ "seed": 20261218,
+ "cases": [
+  {
+   "start": [
+    3,
+    2,
+    6
+   ],
+   "goal": [
+    2,
+    4,
+    6
+   ],
+   "optimal_steps": 4,
+   "stated_steps": 3
+  },
+  {
+   "start": [
+    5,
+    3,
+    4
+   ],
+   "goal": [
+    2,
+    4,
+    6
+   ],
+   "optimal_steps": 5,
+   "stated_steps": 4
+  },
+  {
+   "start": [
+    5,
+    4,
+    2
+   ],
+   "goal": [
+    2,
+    4,
+    6
+   ],
+   "optimal_steps": 6,
+   "stated_steps": 5
+  },
+  {
+   "start": [
+    3,
+    2,
+    7
+   ],
+   "goal": [
+    2,
+    4,
+    6
+   ],
+   "optimal_steps": 4,
+   "stated_steps": 3
+  },
+  {
+   "start": [
+    3,
+    4,
+    2
+   ],
+   "goal": [
+    2,
+    4,
+    6
+   ],
+   "optimal_steps": 6,
+   "stated_steps": 4
+  },
+  {
+   "start": [
+    7,
+    5,
+    4
+   ],
+   "goal": [
+    2,
+    4,
+    6
+   ],
+   "optimal_steps": 6,
+   "stated_steps": 5
+  },
+  {
+   "start": [
+    3,
+    2,
+    5
+   ],
+   "goal": [
+    2,
+    4,
+    6
+   ],
+   "optimal_steps": 4,
+   "stated_steps": 3
+  },
+  {
+   "start": [
+    5,
+    2,
+    4
+   ],
+   "goal": [
+    2,
+    4,
+    6
+   ],
+   "optimal_steps": 5,
+   "stated_steps": 4
+  },
+  {
+   "start": [
+    6,
+    5,
+    4
+   ],
+   "goal": [
+    2,
+    4,
+    6
+   ],
+   "optimal_steps": 6,
+   "stated_steps": 5
+  },
+  {
+   "start": [
+    3,
+    2,
+    4
+   ],
+   "goal": [
+    2,
+    4,
+    6
+   ],
+   "optimal_steps": 5,
+   "stated_steps": 3
+  }
+ ]
+}

@@ -1,0 +1,169 @@
+{
+ "task": "hospital",
+ "map": "pockets",
+ "seed": 20261217,
+ "cases": [
+  {
+   "start": [
+    4,
+    2,
+    6,
+    10,
+    3
+   ],
+   "goal": [
+    6,
+    2,
+    4,
+    7,
+    1
+   ],
+   "optimal_steps": 8,
+   "needs_coordination": true
+  },
+  {
+   "start": [
+    4,
+    3,
+    8,
+    7,
+    2
+   ],
+   "goal": [
+    6,
+    2,
+    4,
+    7,
+    1
+   ],
+   "optimal_steps": 9,
+   "needs_coordination": true
+  },
+  {
+   "start": [
+    4,
+    8,
+    10,
+    6,
+    1
+   ],
+   "goal": [
+    6,
+    2,
+    4,
+    7,
+    1
+   ],
+   "optimal_steps": 10,
+   "needs_coordination": true
+  },
+  {
+   "start": [
+    10,
+    8,
+    3,
+    5,
+    9
+   ],
+   "goal": [
+    6,
+    2,
+    4,
+    7,
+    1
+   ],
+   "optimal_steps": 8,
+   "needs_coordination": true
+  },
+  {
+   "start": [
+    4,
+    8,
+    1,
+    5,
+    9
+   ],
+   "goal": [
+    6,
+    2,
+    4,
+    7,
+    1
+   ],
+   "optimal_steps": 9,
+   "needs_coordination": true
+  },
+  {
+   "start": [
+    7,
+    4,
+    10,
+    9,
+    8
+   ],
+   "goal": [
+    6,
+    2,
+    4,
+    7,
+    1
+   ],
+   "optimal_steps": 10,
+   "needs_coordination": true
+  },
+  {
+   "start": [
+    6,
+    3,
+    10,
+    7,
+    1
+   ],
+   "goal": [
+    6,
+    2,
+    4,
+    7,
+    1
+   ],
+   "optimal_steps": 8,
+   "needs_coordination": true
+  },
+  {
+   "start": [
+    5,
+    1,
+    7,
+    6,
+    2
+   ],
+   "goal": [
+    6,
+    2,
+    4,
+    7,
+    1
+   ],
+   "optimal_steps": 9,
+   "needs_coordination": true
+  },
+  {
+   "start": [
+    7,
+    5,
+    10,
+    9,
+    6
+   ],
+   "goal": [
+    6,
+    2,
+    4,
+    7,
+    1
+   ],
+   "optimal_steps": 10,
+   "needs_coordination": true
+  }
+ ]
+}

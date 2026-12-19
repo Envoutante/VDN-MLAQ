@@ -1,0 +1,486 @@
+{
+ "task": "blocksworld",
+ "map": "12",
+ "cases": [
+  {
+   "start": [
+    "red block",
+    "blue block",
+    "table",
+    "orange block"
+   ],
+   "goal": [
+    "orange block",
+    "yellow block",
+    "table",
+    "red block"
+   ],
+   "optimal_steps": 12,
+   "source": "instance-207.pddl"
+  },
+  {
+   "start": [
+    "orange block",
+    "yellow block",
+    "table",
+    "red block"
+   ],
+   "goal": [
+    "yellow block",
+    "blue block",
+    "orange block",
+    "table"
+   ],
+   "optimal_steps": 12,
+   "source": "instance-323.pddl"
+  },
+  {
+   "start": [
+    "table",
+    "blue block",
+    "orange block",
+    "red block"
+   ],
+   "goal": [
+    "red block",
+    "table",
+    "orange block",
+    "blue block"
+   ],
+   "optimal_steps": 12,
+   "source": "instance-342.pddl"
+  },
+  {
+   "start": [
+    "yellow block",
+    "red block",
+    "table",
+    "orange block"
+   ],
+   "goal": [
+    "red block",
+    "table",
+    "orange block",
+    "blue block"
+   ],
+   "optimal_steps": 12,
+   "source": "instance-399.pddl"
+  },
+  {
+   "start": [
+    "table",
+    "yellow block",
+    "orange block",
+    "blue block"
+   ],
+   "goal": [
+    "table",
+    "yellow block",
+    "blue block",
+    "red block"
+   ],
+   "optimal_steps": 12,
+   "source": "instance-270.pddl"
+  },
+  {
+   "start": [
+    "red block",
+    "table",
+    "yellow block",
+    "orange block"
+   ],
+   "goal": [
+    "table",
+    "blue block",
+    "yellow block",
+    "orange block"
+   ],
+   "optimal_steps": 12,
+   "source": "instance-113.pddl"
+  },
+  {
+   "start": [
+    "table",
+    "yellow block",
+    "orange block",
+    "blue block"
+   ],
+   "goal": [
+    "yellow block",
+    "red block",
+    "blue block",
+    "table"
+   ],
+   "optimal_steps": 12,
+   "source": "instance-280.pddl"
+  },
+  {
+   "start": [
+    "table",
+    "blue block",
+    "yellow block",
+    "orange block"
+   ],
+   "goal": [
+    "yellow block",
+    "table",
+    "blue block",
+    "orange block"
+   ],
+   "optimal_steps": 12,
+   "source": "instance-354.pddl"
+  },
+  {
+   "start": [
+    "table",
+    "red block",
+    "yellow block",
+    "blue block"
+   ],
+   "goal": [
+    "red block",
+    "yellow block",
+    "orange block",
+    "table"
+   ],
+   "optimal_steps": 12,
+   "source": "instance-102.pddl"
+  },
+  {
+   "start": [
+    "red block",
+    "yellow block",
+    "orange block",
+    "table"
+   ],
+   "goal": [
+    "yellow block",
+    "table",
+    "orange block",
+    "red block"
+   ],
+   "optimal_steps": 12,
+   "source": "instance-87.pddl"
+  },
+  {
+   "start": [
+    "yellow block",
+    "table",
+    "orange block",
+    "red block"
+   ],
+   "goal": [
+    "red block",
+    "yellow block",
+    "orange block",
+    "table"
+   ],
+   "optimal_steps": 12,
+   "source": "instance-408.pddl"
+  },
+  {
+   "start": [
+    "yellow block",
+    "red block",
+    "blue block",
+    "table"
+   ],
+   "goal": [
+    "table",
+    "blue block",
+    "orange block",
+    "red block"
+   ],
+   "optimal_steps": 12,
+   "source": "instance-111.pddl"
+  },
+  {
+   "start": [
+    "table",
+    "blue block",
+    "orange block",
+    "red block"
+   ],
+   "goal": [
+    "red block",
+    "yellow block",
+    "table",
+    "blue block"
+   ],
+   "optimal_steps": 12,
+   "source": "instance-339.pddl"
+  },
+  {
+   "start": [
+    "yellow block",
+    "blue block",
+    "table",
+    "red block"
+   ],
+   "goal": [
+    "orange block",
+    "red block",
+    "yellow block",
+    "table"
+   ],
+   "optimal_steps": 12,
+   "source": "instance-57.pddl"
+  },
+  {
+   "start": [
+    "orange block",
+    "table",
+    "blue block",
+    "red block"
+   ],
+   "goal": [
+    "red block",
+    "table",
+    "yellow block",
+    "orange block"
+   ],
+   "optimal_steps": 12,
+   "source": "instance-267.pddl"
+  },
+  {
+   "start": [
+    "red block",
+    "blue block",
+    "yellow block",
+    "table"
+   ],
+   "goal": [
+    "table",
+    "red block",
+    "yellow block",
+    "blue block"
+   ],
+   "optimal_steps": 12,
+   "source": "instance-119.pddl"
+  },
+  {
+   "start": [
+    "orange block",
+    "table",
+    "yellow block",
+    "blue block"
+   ],
+   "goal": [
+    "table",
+    "blue block",
+    "orange block",
+    "red block"
+   ],
+   "optimal_steps": 12,
+   "source": "instance-104.pddl"
+  },
+  {
+   "start": [
+    "red block",
+    "yellow block",
+    "table",
+    "blue block"
+   ],
+   "goal": [
+    "yellow block",
+    "blue block",
+    "table",
+    "red block"
+   ],
+   "optimal_steps": 12,
+   "source": "instance-230.pddl"
+  },
+  {
+   "start": [
+    "yellow block",
+    "table",
+    "blue block",
+    "orange block"
+   ],
+   "goal": [
+    "table",
+    "red block",
+    "blue block",
+    "orange block"
+   ],
+   "optimal_steps": 12,
+   "source": "instance-84.pddl"
+  },
+  {
+   "start": [
+    "orange block",
+    "table",
+    "yellow block",
+    "blue block"
+   ],
+   "goal": [
+    "yellow block",
+    "red block",
+    "table",
+    "orange block"
+   ],
+   "optimal_steps": 12,
+   "source": "instance-314.pddl"
+  },
+  {
+   "start": [
+    "table",
+    "yellow block",
+    "blue block",
+    "red block"
+   ],
+   "goal": [
+    "table",
+    "yellow block",
+    "orange block",
+    "blue block"
+   ],
+   "optimal_steps": 12,
+   "source": "instance-40.pddl"
+  },
+  {
+   "start": [
+    "red block",
+    "yellow block",
+    "table",
+    "blue block"
+   ],
+   "goal": [
+    "table",
+    "yellow block",
+    "blue block",
+    "red block"
+   ],
+   "optimal_steps": 12,
+   "source": "instance-244.pddl"
+  },
+  {
+   "start": [
+    "orange block",
+    "yellow block",
+    "blue block",
+    "table"
+   ],
+   "goal": [
+    "yellow block",
+    "blue block",
+    "table",
+    "red block"
+   ],
+   "optimal_steps": 12,
+   "source": "instance-329.pddl"
+  },
+  {
+   "start": [
+    "orange block",
+    "yellow block",
+    "table",
+    "red block"
+   ],
+   "goal": [
+    "yellow block",
+    "red block",
+    "table",
+    "orange block"
+   ],
+   "optimal_steps": 12,
+   "source": "instance-427.pddl"
+  },
+  {
+   "start": [
+    "red block",
+    "yellow block",
+    "table",
+    "blue block"
+   ],
+   "goal": [
+    "yellow block",
+    "red block",
+    "table",
+    "orange block"
+   ],
+   "optimal_steps": 12,
+   "source": "instance-81.pddl"
+  },
+  {
+   "start": [
+    "table",
+    "blue block",
+    "yellow block",
+    "orange block"
+   ],
+   "goal": [
+    "yellow block",
+    "blue block",
+    "orange block",
+    "table"
+   ],
+   "optimal_steps": 12,
+   "source": "instance-309.pddl"
+  },
+  {
+   "start": [
+    "orange block",
+    "table",
+    "blue block",
+    "red block"
+   ],
+   "goal": [
+    "table",
+    "blue block",
+    "yellow block",
+    "orange block"
+   ],
+   "optimal_steps": 12,
+   "source": "instance-200.pddl"
+  },
+  {
+   "start": [
+    "orange block",
+    "red block",
+    "table",
+    "blue block"
+   ],
+   "goal": [
+    "table",
+    "red block",
+    "blue block",
+    "orange block"
+   ],
+   "optimal_steps": 12,
+   "source": "instance-55.pddl"
+  },
+  {
+   "start": [
+    "red block",
+    "table",
+    "orange block",
+    "blue block"
+   ],
+   "goal": [
+    "orange block",
+    "table",
+    "blue block",
+    "red block"
+   ],
+   "optimal_steps": 12,
+   "source": "instance-182.pddl"
+  },
+  {
+   "start": [
+    "yellow block",
+    "table",
+    "orange block",
+    "red block"
+   ],
+   "goal": [
+    "yellow block",
+    "blue block",
+    "table",
+    "red block"
+   ],
+   "optimal_steps": 12,
+   "source": "instance-330.pddl"
+  }
+ ]
+}

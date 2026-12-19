@@ -1,0 +1,287 @@
+{
+ "task": "mapf",
+ "map": "bridge",
+ "seed": 20261217,
+ "cases": [
+  {
+   "start": [
+    5,
+    3,
+    2
+   ],
+   "goal": [
+    8,
+    1,
+    10
+   ],
+   "optimal_steps": 5,
+   "needs_coordination": false
+  },
+  {
+   "start": [
+    4,
+    1,
+    10
+   ],
+   "goal": [
+    8,
+    1,
+    10
+   ],
+   "optimal_steps": 5,
+   "needs_coordination": false
+  },
+  {
+   "start": [
+    7,
+    4,
+    3
+   ],
+   "goal": [
+    8,
+    1,
+    10
+   ],
+   "optimal_steps": 5,
+   "needs_coordination": false
+  },
+  {
+   "start": [
+    10,
+    4,
+    2
+   ],
+   "goal": [
+    8,
+    1,
+    10
+   ],
+   "optimal_steps": 5,
+   "needs_coordination": false
+  },
+  {
+   "start": [
+    9,
+    10,
+    8
+   ],
+   "goal": [
+    8,
+    1,
+    10
+   ],
+   "optimal_steps": 6,
+   "needs_coordination": false
+  },
+  {
+   "start": [
+    10,
+    5,
+    1
+   ],
+   "goal": [
+    8,
+    1,
+    10
+   ],
+   "optimal_steps": 6,
+   "needs_coordination": false
+  },
+  {
+   "start": [
+    10,
+    5,
+    3
+   ],
+   "goal": [
+    8,
+    1,
+    10
+   ],
+   "optimal_steps": 6,
+   "needs_coordination": true
+  },
+  {
+   "start": [
+    4,
+    3,
+    1
+   ],
+   "goal": [
+    8,
+    1,
+    10
+   ],
+   "optimal_steps": 6,
+   "needs_coordination": false
+  },
+  {
+   "start": [
+    9,
+    6,
+    1
+   ],
+   "goal": [
+    8,
+    1,
+    10
+   ],
+   "optimal_steps": 7,
+   "needs_coordination": true
+  },
+  {
+   "start": [
+    1,
+    2,
+    4
+   ],
+   "goal": [
+    8,
+    1,
+    10
+   ],
+   "optimal_steps": 7,
+   "needs_coordination": false
+  },
+  {
+   "start": [
+    1,
+    3,
+    8
+   ],
+   "goal": [
+    8,
+    1,
+    10
+   ],
+   "optimal_steps": 7,
+   "needs_coordination": false
+  },
+  {
+   "start": [
+    10,
+    8,
+    7
+   ],
+   "goal": [
+    8,
+    1,
+    10
+   ],
+   "optimal_steps": 7,
+   "needs_coordination": false
+  },
+  {
+   "start": [
+    3,
+    6,
+    1
+   ],
+   "goal": [
+    8,
+    1,
+    10
+   ],
+   "optimal_steps": 8,
+   "needs_coordination": true
+  },
+  {
+   "start": [
+    10,
+    9,
+    3
+   ],
+   "goal": [
+    8,
+    1,
+    10
+   ],
+   "optimal_steps": 8,
+   "needs_coordination": true
+  },
+  {
+   "start": [
+    8,
+    7,
+    5
+   ],
+   "goal": [
+    8,
+    1,
+    10
+   ],
+   "optimal_steps": 8,
+   "needs_coordination": true
+  },
+  {
+   "start": [
+    3,
+    5,
+    4
+   ],
+   "goal": [
+    8,
+    1,
+    10
+   ],
+   "optimal_steps": 8,
+   "needs_coordination": true
+  },
+  {
+   "start": [
+    3,
+    9,
+    7
+   ],
+   "goal": [
+    8,
+    1,
+    10
+   ],
+   "optimal_steps": 9,
+   "needs_coordination": true
+  },
+  {
+   "start": [
+    4,
+    7,
+    10
+   ],
+   "goal": [
+    8,
+    1,
+    10
+   ],
+   "optimal_steps": 9,
+   "needs_coordination": true
+  },
+  {
+   "start": [
+    9,
+    7,
+    1
+   ],
+   "goal": [
+    8,
+    1,
+    10
+   ],
+   "optimal_steps": 9,
+   "needs_coordination": true
+  },
+  {
+   "start": [
+    6,
+    9,
+    4
+   ],
+   "goal": [
+    8,
+    1,
+    10
+   ],
+   "optimal_steps": 9,
+   "needs_coordination": true
+  }
+ ]
+}
