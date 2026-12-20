@@ -60,3 +60,7 @@ Sort 上的 MLAQ 与 C²（包括 v7）都在原来的仿真环境里运行，�
 自检会用代理环境核对前一点：规划器一读取 `optimal_steps` 就报错。
 
 Sandwich 环境原来的食材描述会把所有接触到的下方食材拼在一起，这里只取最上面的一个（`sandwich.py`），所有方法一致。
+
+Overcooked-AI（厨房）的统一入口是 `benchmarks/overcooked.py`（12/19）：`--algorithm` 可选 MLAQ 系列各版本（按各自的 `run_MLAQ.py --task overcooked_dialog` 启动）或 `act_only`，
+`--endpoint` 选接口（密钥从 `.env` 读，不进仓库），`--selftest` 离线自检。目前地图固定为 Forced Coordination（官方版本里叫 `random0`）。
+v7 的厨房入口原先沿用 v5 的 `review_context` 参数，一启动就报错，12/19 已改为通用评审（只给规则、动作写法和检查要点）。

@@ -144,16 +144,13 @@ def main(args):
         from runner.overcooked_runner import AGENTS, FULL_HORIZON_RULES, run_overcooked
         from prompting.trajectory_feedback import TrajectoryFeedback
 
-        review_context = (
-            f"{FULL_HORIZON_RULES}\n\nReview the actual cooking rollout. "
-            f"Judge changes by the number of soups that can be delivered within {args.grid_horizon} grid steps. "
-            "Check for idle time during cooking and whether the cooks can prepare another soup in parallel. "
-            "Identify changes that can "
-            "reduce grid steps or avoid an unsuccessful handoff. Check if a cook "
-            "can prepare an item while the other moves or the pot cooks. "
-            "Ground feedback in the logged steps and describe alternatives as untested.\n\n"
-        )
-        feedback = TrajectoryFeedback(AGENTS, review_context=review_context)
+        # v7：评审的问题对所有任务相同，任务只给规则说明、动作写法与检查要点（12/19 起；此前沿用 v5 的
+        # review_context 参数，v7 的评审已不接受它，厨房入口一启动就报错）。不加按任务写的评审提示。
+        rules = (f"{FULL_HORIZON_RULES}\nThe episode lasts {args.grid_horizon} grid steps. Delivering the same soups "
+                 "in fewer grid steps leaves time for more soups.")
+        feedback = TrajectoryFeedback(
+            AGENTS, rules=rules, action_format="USE x,y or WAIT",
+            plan_checks="reachability, required held items, interaction timing and the grid-step horizon")
         epoch = args.epoch or f"{ALGORITHM}/{datetime.now():%Y%m%d_%H%M%S}"
         return run_overcooked(args, args.data_dir, epoch, feedback=feedback)
     # 本次实验的输出标识: <算法>/<YYYYMMDD_HHMM>，落到 data/<task>/<epoch_id> 下
